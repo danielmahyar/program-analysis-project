@@ -93,8 +93,8 @@ To print a policy:
 `uv run python solutions/syntactic/src/security_parser.py jpamb.cases.Hospital`
 (add `--json` for JSON).
 
-For confidentiality as sets of compartments, with the rules for constants,
-operators, assignments, branches and join points, see
+For the confidentiality flow rules for constants, operators, assignments,
+branches, and join points over the declared `SecurityLattice`, see
 [flow-rules.md](flow-rules.md) (`jpamb.flow_rules`).
 
 ## Where a leak happens (interpreters)

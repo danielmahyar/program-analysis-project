@@ -133,10 +133,10 @@ def _has_secret_early_return(
     if node.type == "if_statement":
         cond_node = node.child_by_field_name("condition")
         cond_lbl = analysis.expr(cond_node, env, pc)
-        body_pc = rules.enter_branch(pc, cond_lbl)
+        body_pc = analysis.lattice.enter_branch(pc, cond_lbl)
         conseq = node.child_by_field_name("consequence")
         alt = node.child_by_field_name("alternative")
-        if body_pc != rules.PUBLIC and (
+        if body_pc != analysis.bot and (
             analysis._has_abrupt_flow(conseq) or analysis._has_abrupt_flow(alt)
         ):
             return True
@@ -184,9 +184,9 @@ def run_syntactic_analysis(
         body_node = target_node.child_by_field_name("body")
         _extract_ast_constants(body_node, constants)
         secret_early_ret = _has_secret_early_return(
-            body_node, analysis, dict(env), rules.PUBLIC
+            body_node, analysis, dict(env), analysis.bot
         )
-        env = analysis.stmt(body_node, env, rules.PUBLIC)
+        env = analysis.stmt(body_node, env, analysis.bot)
     else:
         env = {}
 
@@ -653,7 +653,7 @@ def analyse():
 
     report = analyze_hybrid(suite, bc, policy, methodid)
 
-    lattice = rules.SetLattice.from_policy(policy)
+    lattice = rules.FlowRules.from_policy(policy)
     print(
         "syntactic labels: "
         + ", ".join(

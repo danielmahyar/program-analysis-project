@@ -84,10 +84,10 @@ import tree_sitter
 import jpamb
 import jvm
 
-ONCO, PSYCH = frozenset({"Oncology"}), frozenset({"Psych"})
+PUBLIC, ONCO, PSYCH, ADMIN = "Public", "Oncology", "Psych", "HospitalAdmin"
 
 
-def analyse(body: str, params: dict[str, frozenset[str]], extra_methods: str = ""):
+def analyse(body: str, params: dict[str, str], extra_methods: str = ""):
     suite, eff = jpamb.setup()
     policy = suite.security_policy(jvm.ClassName("jpamb.cases.Hospital"), eff=eff)
     method = next(
@@ -99,12 +99,12 @@ def analyse(body: str, params: dict[str, frozenset[str]], extra_methods: str = "
     analysis.fixed = dict(params)
     block = tree.root_node.named_children[0].child_by_field_name("body")
     block = block.named_children[0].child_by_field_name("body")
-    env = analysis.stmt(block, dict(params), frozenset())
+    env = analysis.stmt(block, dict(params), PUBLIC)
     return env, list(analysis.leaks)
 
 
 def test_parameter_reassignment_is_certified():
-    # Parameters are fixed: `onco = psych` is checked, and onco stays {Oncology}.
+    # Parameters are fixed: `onco = psych` is checked, and onco stays Oncology.
     env, leaks = analyse("onco = psych;", {"onco": ONCO, "psych": PSYCH})
     assert env["onco"] == ONCO
     assert len(leaks) == 1
@@ -113,7 +113,7 @@ def test_parameter_reassignment_is_certified():
 
 
 def test_unannotated_parameter_is_fixed_public():
-    _, leaks = analyse("open = onco;", {"open": frozenset(), "onco": ONCO})
+    _, leaks = analyse("open = onco;", {"open": PUBLIC, "onco": ONCO})
     assert len(leaks) == 1
 
 
@@ -122,8 +122,8 @@ def test_locals_are_inferred_including_increment():
         "int x = 0; if (onco > 0) { x++; } int y = x + psych;",
         {"onco": ONCO, "psych": PSYCH},
     )
-    assert env["x"] == ONCO  # x = x + 1 under pc {Oncology}
-    assert env["y"] == ONCO | PSYCH
+    assert env["x"] == ONCO  # x = x + 1 under pc Oncology
+    assert env["y"] == ADMIN
     assert leaks == []
 
 
@@ -142,7 +142,7 @@ def test_early_return_inside_public_while_loop_propagates_pc_after_loop():
     # jumps to method EXIT, so `publicDashboard(0)` after the loop is control-dependent on `onco`!
     _, leaks_while = analyse(
         "int i = open; while (i > 0) { if (onco > 0) { return; } i = i - 1; } publicDashboard(0);",
-        {"onco": ONCO, "open": frozenset()},
+        {"onco": ONCO, "open": PUBLIC},
     )
     assert len(leaks_while) == 1
     assert "publicDashboard(0)" in leaks_while[0]
@@ -150,7 +150,7 @@ def test_early_return_inside_public_while_loop_propagates_pc_after_loop():
     # Same for `for` loops:
     _, leaks_for = analyse(
         "for (int i = 0; i < open; i++) { if (onco > 0) { return; } } publicDashboard(0);",
-        {"onco": ONCO, "open": frozenset()},
+        {"onco": ONCO, "open": PUBLIC},
     )
     assert len(leaks_for) == 1
     assert "publicDashboard(0)" in leaks_for[0]
@@ -253,7 +253,7 @@ def test_interprocedural_helper_return_pc_and_recursion():
         ),
     )
     assert env2["a"] == ONCO
-    assert env2["b"] == frozenset()
+    assert env2["b"] == PUBLIC
     assert leaks2 == []
 
     # 3. Recursive helper swapping arguments (`rec(open, onco)` -> `rec(onco, open)`)

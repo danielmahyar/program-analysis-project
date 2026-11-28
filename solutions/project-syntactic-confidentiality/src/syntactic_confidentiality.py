@@ -2,18 +2,19 @@
 """
 Project: syntactic confidentiality analysis (int/boolean, if/while/for).
 
-Walks the AST of the case method and computes a label (a set of compartments)
-for every variable with the rules in `jpamb.flow_rules` (docs/flow-rules.md):
+Walks the AST of the case method and computes a label in the declared finite
+security lattice (L, ⊑, ⊔, ⊓, ⊥, ⊤) with the rules in `jpamb.flow_rules`
+(docs/flow-rules.md):
 
-    literal          rules.constant()              ∅
-    a op b           rules.binary(la, lb)          L(a) ∪ L(b)
-    !a, -a           rules.unary(la)               L(a)
-    c ? a : b        enter_branch(pc, lc) on a, b  L(c) ∪ L(a) ∪ L(b)
-    local = e        rules.assign(le, pc)          L(e) ∪ pc  (inferred, strong update)
-    param = e        rules.certify(le, pc, fixed)  L(e) ∪ pc ⊆ L_fixed, label stays fixed
-    sink(e), return  rules.certify(le, pc, fixed)  L(e) ∪ pc ⊆ clearance, else a leak
-    if/while/for/do  rules.enter_branch(pc, lc)    pc ∪ L(c)
-    after if/else    rules.merge(then, else)       union per variable
+    literal          flow.constant()              ⊥
+    a op b           flow.binary(la, lb)          L(a) ⊔ L(b)
+    !a, -a           flow.unary(la)               L(a)
+    c ? a : b        enter_branch(pc, lc) on a, b L(c) ⊔ L(a) ⊔ L(b)
+    local = e        flow.assign(le, pc)          L(e) ⊔ pc  (inferred, strong update)
+    param = e        flow.certify(le, pc, fixed)  L(e) ⊔ pc ⊑ L_fixed, label stays fixed
+    sink(e), return  flow.certify(le, pc, fixed)  L(e) ⊔ pc ⊑ clearance, else a leak
+    if/while/for/do  flow.enter_branch(pc, lc)    pc ⊔ L(c)
+    after if/else    flow.merge(then, else)       pointwise join (⊔) per variable
 
 Includes:
 1. Exact structured continuation semantics (`StmtResult`) distinguishing normal
@@ -44,7 +45,7 @@ import jpamb
 import jvm
 from jpamb import flow_rules as rules
 from jpamb.flow_rules import Label
-from jpamb.security import ClassSecurityPolicy, MethodSecurityPolicy
+from jpamb.security import ClassSecurityPolicy, MethodSecurityPolicy, SecurityLattice
 
 JAVA = tree_sitter.Language(tree_sitter_java.language())
 
@@ -107,8 +108,8 @@ def merge_consts(*cenvs: ConstEnv) -> ConstEnv:
     return merged
 
 
-def intersect_must(envs: list[Env]) -> Env:
-    """Intersect lower-bound (`must`) environments across feasible paths."""
+def intersect_must(envs: list[Env], lattice: SecurityLattice) -> Env:
+    """Intersect lower-bound (`must`) environments across feasible paths using lattice meet (⊓)."""
     if not envs:
         return {}
     common_keys = set(envs[0].keys())
@@ -118,8 +119,8 @@ def intersect_must(envs: list[Env]) -> Env:
     for k in common_keys:
         lbl = envs[0][k]
         for e in envs[1:]:
-            lbl = lbl & e[k]
-        if lbl:
+            lbl = lattice.meet(lbl, e[k])
+        if lbl != lattice.bot:
             result[k] = lbl
     return result
 
@@ -130,25 +131,24 @@ class StmtResult:
     - `normal`: `(env, const_env, pc)` if normal fall-through is feasible, else `None`.
     - `must_env`: lower-bound labels guaranteed on every normal fall-through path.
     - `uncond_normal`: True iff every execution of the statement falls through normally.
-    - `brk_envs` / `brk_pc`: environments and union of `pc`s at unhandled `break`s.
-    - `cont_envs` / `cont_pc`: environments and union of `pc`s at unhandled `continue`s.
-    - `ret_pc`: union of `pc`s at `return` / `throw` exits (persists until method EXIT).
-    - `ret_val_label`: union of `(L(e) ∪ pc)` across all reachable `return e;` sites.
+    - `brk_envs` / `brk_pc`: environments and join of `pc`s at unhandled `break`s.
+    - `cont_envs` / `cont_pc`: environments and join of `pc`s at unhandled `continue`s.
+    - `ret_pc`: join of `pc`s at `return` / `throw` exits (persists until method EXIT).
+    - `ret_val_label`: join of `(L(e) ⊔ pc)` across all reachable `return e;` sites.
     """
 
     normal: tuple[Env, ConstEnv, Label] | None
+    brk_pc: Label
+    cont_pc: Label
+    ret_pc: Label
+    ret_val_label: Label
     must_env: Env = field(default_factory=dict)
     uncond_normal: bool = True
     brk_envs: list[Env] = field(default_factory=list)
-    brk_pc: Label = rules.PUBLIC
     cont_envs: list[Env] = field(default_factory=list)
-    cont_pc: Label = rules.PUBLIC
-    ret_pc: Label = rules.PUBLIC
-    ret_val_label: Label = rules.PUBLIC
 
-    @property
-    def abrupt_pc(self) -> Label:
-        return self.brk_pc | self.cont_pc | self.ret_pc
+    def abrupt_pc(self, lattice: SecurityLattice) -> Label:
+        return lattice.join_all((self.brk_pc, self.cont_pc, self.ret_pc))
 
 
 class Analysis:
@@ -160,8 +160,10 @@ class Analysis:
     ):
         self.policy = policy
         self.method = method
-        self.lattice = rules.SetLattice.from_policy(policy)
-        self.fixed: Env = {}  # parameters: their @Sec set, never inferred
+        self.lattice = rules.FlowRules.from_policy(policy)
+        self.sec_lattice: SecurityLattice = self.lattice.lattice
+        self.bot: Label = self.lattice.bot
+        self.fixed: Env = {}  # parameters: their @Sec level, never inferred
         self.leaks: dict[str, None] = {}  # ordered set: loops visit a leak again
         self.tree_root: tree_sitter.Node | None = tree_root
         self.const_env: ConstEnv = {}
@@ -172,7 +174,32 @@ class Analysis:
         self._helper_memo: dict[tuple[int, tuple[Label, ...], Label], Label] = {}
         self._uncond_reach: bool = True
         self._must_env: Env = {}
-        self._must_pc: Label = rules.PUBLIC
+        self._must_pc: Label = self.bot
+
+    def _result(
+        self,
+        normal: tuple[Env, ConstEnv, Label] | None,
+        *,
+        must_env: Env | None = None,
+        uncond_normal: bool = True,
+        brk_envs: list[Env] | None = None,
+        brk_pc: Label | None = None,
+        cont_envs: list[Env] | None = None,
+        cont_pc: Label | None = None,
+        ret_pc: Label | None = None,
+        ret_val_label: Label | None = None,
+    ) -> StmtResult:
+        return StmtResult(
+            normal=normal,
+            brk_pc=self.bot if brk_pc is None else brk_pc,
+            cont_pc=self.bot if cont_pc is None else cont_pc,
+            ret_pc=self.bot if ret_pc is None else ret_pc,
+            ret_val_label=self.bot if ret_val_label is None else ret_val_label,
+            must_env={} if must_env is None else must_env,
+            uncond_normal=uncond_normal,
+            brk_envs=[] if brk_envs is None else brk_envs,
+            cont_envs=[] if cont_envs is None else cont_envs,
+        )
 
     # -- constant folding helpers (int / boolean only) ------------------------
 
@@ -324,18 +351,18 @@ class Analysis:
     ) -> tuple[Label, Env, ConstEnv, Label]:
         """Evaluate `node` left-to-right, returning `(may_label, env_out, cenv_out, must_label)`."""
         if node is None:
-            return rules.constant(), env, cenv, rules.PUBLIC
+            return self.lattice.constant(), env, cenv, self.bot
         match node.type:
             case t if t in LITERALS:
-                return rules.constant(), env, cenv, rules.PUBLIC
+                return self.lattice.constant(), env, cenv, self.bot
 
             case "identifier":
                 name = text(node)
                 return (
-                    env.get(name, rules.PUBLIC),
+                    env.get(name, self.bot),
                     env,
                     cenv,
-                    self._must_env.get(name, rules.PUBLIC),
+                    self._must_env.get(name, self.bot),
                 )
 
             case "parenthesized_expression":
@@ -354,7 +381,7 @@ class Analysis:
                 op_lbl, env1, cenv1, op_must = self._eval_expr(
                     node.child_by_field_name("operand"), env, cenv, pc
                 )
-                return rules.unary(op_lbl), env1, cenv1, op_must
+                return self.lattice.unary(op_lbl), env1, cenv1, op_must
 
             case "binary_expression":
                 op = text(node.child_by_field_name("operator"))
@@ -369,7 +396,7 @@ class Analysis:
                         op == "||" and l_const is True
                     ):
                         return l_lbl, env1, cenv1, l_must
-                    rhs_pc = rules.enter_branch(pc, l_lbl)
+                    rhs_pc = self.lattice.enter_branch(pc, l_lbl)
                     if (op == "&&" and l_const is True) or (
                         op == "||" and l_const is False
                     ):
@@ -377,10 +404,10 @@ class Analysis:
                             right_node, env1, cenv1, rhs_pc
                         )
                         return (
-                            rules.binary(l_lbl, r_lbl),
+                            self.lattice.binary(l_lbl, r_lbl),
                             env2,
                             cenv2,
-                            l_must | r_must,
+                            self.lattice.join(l_must, r_must),
                         )
                     saved_uncond = self._uncond_reach
                     saved_must = dict(self._must_env)
@@ -391,10 +418,12 @@ class Analysis:
                         )
                     finally:
                         self._uncond_reach = saved_uncond
-                        self._must_env = intersect_must([saved_must, self._must_env])
+                        self._must_env = intersect_must(
+                            [saved_must, self._must_env], self.sec_lattice
+                        )
                     return (
-                        rules.binary(l_lbl, r_lbl),
-                        rules.merge(env1, env2),
+                        self.lattice.binary(l_lbl, r_lbl),
+                        self.lattice.merge(env1, env2),
                         merge_consts(cenv1, cenv2),
                         l_must,
                     )
@@ -402,7 +431,12 @@ class Analysis:
                 r_lbl, env2, cenv2, r_must = self._eval_expr(
                     right_node, env1, cenv1, pc
                 )
-                return rules.binary(l_lbl, r_lbl), env2, cenv2, l_must | r_must
+                return (
+                    self.lattice.binary(l_lbl, r_lbl),
+                    env2,
+                    cenv2,
+                    self.lattice.join(l_must, r_must),
+                )
 
             case "ternary_expression":
                 cond_node = node.child_by_field_name("condition")
@@ -412,26 +446,26 @@ class Analysis:
                 cond_lbl, env1, cenv1, c_must = self._eval_expr(
                     cond_node, env, cenv, pc
                 )
-                branch_pc = rules.enter_branch(pc, cond_lbl)
+                branch_pc = self.lattice.enter_branch(pc, cond_lbl)
                 if c_const is True:
                     t_lbl, env2, cenv2, t_must = self._eval_expr(
                         then_node, env1, cenv1, branch_pc
                     )
                     return (
-                        rules.assign(t_lbl, cond_lbl),
+                        self.lattice.assign(t_lbl, cond_lbl),
                         env2,
                         cenv2,
-                        c_must | t_must,
+                        self.lattice.join(c_must, t_must),
                     )
                 if c_const is False:
                     e_lbl, env2, cenv2, e_must = self._eval_expr(
                         else_node, env1, cenv1, branch_pc
                     )
                     return (
-                        rules.assign(e_lbl, cond_lbl),
+                        self.lattice.assign(e_lbl, cond_lbl),
                         env2,
                         cenv2,
-                        c_must | e_must,
+                        self.lattice.join(c_must, e_must),
                     )
                 saved_uncond = self._uncond_reach
                 entry_must = dict(self._must_env)
@@ -450,12 +484,14 @@ class Analysis:
                     else_must_env = dict(self._must_env)
                 finally:
                     self._uncond_reach = saved_uncond
-                self._must_env = intersect_must([then_must_env, else_must_env])
+                self._must_env = intersect_must(
+                    [then_must_env, else_must_env], self.sec_lattice
+                )
                 return (
-                    rules.binary(cond_lbl, rules.binary(t_lbl, e_lbl)),
-                    rules.merge(t_env, e_env),
+                    self.lattice.binary(cond_lbl, self.lattice.binary(t_lbl, e_lbl)),
+                    self.lattice.merge(t_env, e_env),
                     merge_consts(t_cenv, e_cenv),
-                    c_must | (t_must & e_must),
+                    self.lattice.join(c_must, self.lattice.meet(t_must, e_must)),
                 )
 
             case "assignment_expression":
@@ -468,14 +504,14 @@ class Analysis:
                 return self._eval_call(node, env, cenv, pc)
 
             case _:
-                label = rules.constant()
+                label = self.lattice.constant()
                 cur_env, cur_cenv = env, cenv
                 for child in node.named_children:
                     c_lbl, cur_env, cur_cenv, _ = self._eval_expr(
                         child, cur_env, cur_cenv, pc
                     )
-                    label = rules.binary(label, c_lbl)
-                return label, cur_env, cur_cenv, rules.PUBLIC
+                    label = self.lattice.binary(label, c_lbl)
+                return label, cur_env, cur_cenv, self.bot
 
     def _eval_assignment(
         self,
@@ -493,10 +529,10 @@ class Analysis:
         rhs_lbl, env1, cenv1, rhs_must = self._eval_expr(rhs, env, cenv, pc)
 
         if op != "=":
-            old_lbl = env1.get(name, rules.PUBLIC)
-            old_must = self._must_env.get(name, rules.PUBLIC)
-            val_lbl = rules.binary(old_lbl, rhs_lbl)
-            val_must = old_must | rhs_must
+            old_lbl = env1.get(name, self.bot)
+            old_must = self._must_env.get(name, self.bot)
+            val_lbl = self.lattice.binary(old_lbl, rhs_lbl)
+            val_must = self.lattice.join(old_must, rhs_must)
             old_c = cenv1.get(name)
             cval: ConstVal = None
             if (
@@ -535,8 +571,8 @@ class Analysis:
             cval = None if name in self.non_int32_vars else rhs_cval
 
         env2, cenv2 = self._write_var(e, name, val_lbl, val_must, env1, cenv1, pc, cval)
-        res_lbl = env2.get(name, rules.assign(val_lbl, pc))
-        res_must = self._must_env.get(name, rules.PUBLIC)
+        res_lbl = env2.get(name, self.lattice.assign(val_lbl, pc))
+        res_must = self._must_env.get(name, self.bot)
         return res_lbl, env2, cenv2, res_must
 
     def _eval_update(
@@ -548,8 +584,8 @@ class Analysis:
     ) -> tuple[Label, Env, ConstEnv, Label]:
         target = e.named_children[0]
         name = text(target)
-        old_lbl = env.get(name, rules.PUBLIC)
-        old_must = self._must_env.get(name, rules.PUBLIC)
+        old_lbl = env.get(name, self.bot)
+        old_must = self._must_env.get(name, self.bot)
         old_c = cenv.get(name)
         is_inc = "++" in text(e)
         is_prefix = text(e).strip().startswith(("++", "--"))
@@ -557,8 +593,8 @@ class Analysis:
         if name not in self.non_int32_vars and type(old_c) is int:
             cval = i32(old_c + 1) if is_inc else i32(old_c - 1)
         env1, cenv1 = self._write_var(e, name, old_lbl, old_must, env, cenv, pc, cval)
-        expr_lbl = rules.assign(old_lbl, pc) if not is_prefix else env1[name]
-        expr_must = old_must | self._must_pc
+        expr_lbl = self.lattice.assign(old_lbl, pc) if not is_prefix else env1[name]
+        expr_must = self.lattice.join(old_must, self._must_pc)
         return expr_lbl, env1, cenv1, expr_must
 
     # -- interprocedural calls & sinks ----------------------------------------
@@ -666,7 +702,7 @@ class Analysis:
                     self.fixed = dict(helper_fixed)
                     self.non_int32_vars = set(param_non_int32)
                     helper_env: Env = {
-                        name: helper_fixed.get(name, rules.assign(lbl, caller_pc))
+                        name: helper_fixed.get(name, self.lattice.assign(lbl, caller_pc))
                         for name, lbl in zip(param_names, arg_labels)
                     }
                     helper_cenv: ConstEnv = {
@@ -675,12 +711,12 @@ class Analysis:
                     }
                     self.const_env = dict(helper_cenv)
                     self._must_env = {}
-                    self._must_pc = rules.PUBLIC
+                    self._must_pc = self.bot
                     res = self._stmt(body, helper_env, helper_cenv, caller_pc)
                 finally:
                     self._active_helpers.discard(sig)
 
-                next_ret = cur_ret | res.ret_val_label
+                next_ret = self.lattice.join(cur_ret, res.ret_val_label)
                 if next_ret == cur_ret:
                     self._helper_memo[sig] = next_ret
                     return next_ret
@@ -726,18 +762,23 @@ class Analysis:
                     self.lattice.clearance(sec),
                     expr_must=m_lbl,
                 )
-            return rules.assign(rules.constant(), pc), cur_env, cur_cenv, self._must_pc
+            return (
+                self.lattice.assign(self.lattice.constant(), pc),
+                cur_env,
+                cur_cenv,
+                self._must_pc,
+            )
 
         helper_node = self._find_helper_node(callee_name, len(args))
         if helper_node is not None:
             ret_lbl = self._analyze_helper(helper_node, callee, labels, arg_consts, pc)
-            return ret_lbl, cur_env, cur_cenv, rules.PUBLIC
+            return ret_lbl, cur_env, cur_cenv, self.bot
 
-        # External / unknown pure helper fallback: union of arguments + pc
+        # External / unknown pure helper fallback: join of arguments + pc
         result = pc
         for label in labels:
-            result = rules.binary(result, label)
-        return result, cur_env, cur_cenv, rules.PUBLIC
+            result = self.lattice.binary(result, label)
+        return result, cur_env, cur_cenv, self.bot
 
     def call(self, node: tree_sitter.Node, env: Env, pc: Label) -> Label:
         lbl, _, _, _ = self._eval_call(node, env, self.const_env, pc)
@@ -754,18 +795,18 @@ class Analysis:
         *,
         expr_must: Label | None = None,
     ):
-        """Security certification: L(e) ∪ pc ⊆ L_fixed, else a leak."""
-        if not rules.certify(label, pc, fixed):
+        """Security certification: L(e) ⊔ pc ⊑ L_fixed, else a leak."""
+        if not self.lattice.certify(label, pc, fixed):
             show = self.lattice.show
             msg = (
                 f"leak at line {node.start_point.row + 1}: {text(node)}"
-                f"  ({show(rules.assign(label, pc))} -> {show(fixed)})"
+                f"  ({show(self.lattice.assign(label, pc))} -> {show(fixed)})"
             )
             self.leaks[msg] = None
             definite_violation = (
                 self._uncond_reach
                 and expr_must is not None
-                and not rules.certify(expr_must, self._must_pc, fixed)
+                and not self.lattice.certify(expr_must, self._must_pc, fixed)
             )
             if definite_violation:
                 self.unconditional_leaks.add(msg)
@@ -790,8 +831,11 @@ class Analysis:
             self.check(node, label, pc, self.fixed[name], expr_must=val_must)
             self._must_env = {**self._must_env, name: self.fixed[name]}
             return {**env, name: self.fixed[name]}, new_cenv
-        self._must_env = {**self._must_env, name: val_must | self._must_pc}
-        return {**env, name: rules.assign(label, pc)}, new_cenv
+        self._must_env = {
+            **self._must_env,
+            name: self.lattice.join(val_must, self._must_pc),
+        }
+        return {**env, name: self.lattice.assign(label, pc)}, new_cenv
 
     def write(
         self,
@@ -804,7 +848,7 @@ class Analysis:
     ) -> Env:
         """`name = e` with L(e) = label: certify a parameter, infer a local."""
         new_env, _ = self._write_var(
-            node, name, label, rules.PUBLIC, env, self.const_env, pc, const_val
+            node, name, label, self.bot, env, self.const_env, pc, const_val
         )
         return new_env
 
@@ -873,7 +917,7 @@ class Analysis:
     def stmt(self, node: tree_sitter.Node | None, env: Env, pc: Label) -> Env:
         self._must_env = dict(self.fixed)
         for k, v in env.items():
-            if k not in self._must_env and v:
+            if k not in self._must_env and v != self.bot:
                 self._must_env[k] = v
         self._must_pc = pc
         self._uncond_reach = True
@@ -892,7 +936,7 @@ class Analysis:
         pc: Label,
     ) -> StmtResult:
         if node is None:
-            return StmtResult(
+            return self._result(
                 normal=(env, cenv, pc),
                 must_env=dict(self._must_env),
                 uncond_normal=True,
@@ -905,24 +949,24 @@ class Analysis:
                 uncond = True
                 brk_envs: list[Env] = []
                 cont_envs: list[Env] = []
-                brk_pc = rules.PUBLIC
-                cont_pc = rules.PUBLIC
-                ret_pc = rules.PUBLIC
-                ret_val = rules.PUBLIC
+                brk_pc = self.bot
+                cont_pc = self.bot
+                ret_pc = self.bot
+                ret_val = self.bot
 
                 for child in node.named_children:
                     res = self._stmt(child, cur_env, cur_cenv, cur_pc)
                     brk_envs.extend(res.brk_envs)
                     cont_envs.extend(res.cont_envs)
-                    brk_pc |= res.brk_pc
-                    cont_pc |= res.cont_pc
-                    ret_pc |= res.ret_pc
-                    ret_val |= res.ret_val_label
+                    brk_pc = self.lattice.join(brk_pc, res.brk_pc)
+                    cont_pc = self.lattice.join(cont_pc, res.cont_pc)
+                    ret_pc = self.lattice.join(ret_pc, res.ret_pc)
+                    ret_val = self.lattice.join(ret_val, res.ret_val_label)
                     if not res.uncond_normal:
                         uncond = False
                         self._uncond_reach = False
                     if res.normal is None:
-                        return StmtResult(
+                        return self._result(
                             normal=None,
                             must_env={},
                             uncond_normal=False,
@@ -935,7 +979,7 @@ class Analysis:
                         )
                     cur_env, cur_cenv, cur_pc = res.normal
 
-                return StmtResult(
+                return self._result(
                     normal=(cur_env, cur_cenv, cur_pc),
                     must_env=dict(self._must_env),
                     uncond_normal=uncond,
@@ -967,12 +1011,15 @@ class Analysis:
                             value, cur_env, cur_cenv, pc
                         )
                     else:
-                        lbl, v_must = rules.constant(), rules.PUBLIC
+                        lbl, v_must = self.lattice.constant(), self.bot
                     cur_cenv = {**cur_cenv, name: cval}
                     self.const_env = cur_cenv
-                    self._must_env = {**self._must_env, name: v_must | self._must_pc}
-                    cur_env = {**cur_env, name: rules.assign(lbl, pc)}
-                return StmtResult(
+                    self._must_env = {
+                        **self._must_env,
+                        name: self.lattice.join(v_must, self._must_pc),
+                    }
+                    cur_env = {**cur_env, name: self.lattice.assign(lbl, pc)}
+                return self._result(
                     normal=(cur_env, cur_cenv, pc),
                     must_env=dict(self._must_env),
                     uncond_normal=True,
@@ -982,7 +1029,7 @@ class Analysis:
                 e = node.named_children[0]
                 _, env1, cenv1, _ = self._eval_expr(e, env, cenv, pc)
                 self.const_env = cenv1
-                return StmtResult(
+                return self._result(
                     normal=(env1, cenv1, pc),
                     must_env=dict(self._must_env),
                     uncond_normal=True,
@@ -997,12 +1044,12 @@ class Analysis:
                 cond_lbl, env1, cenv1, cond_must = self._eval_expr(
                     cond_node, env, cenv, pc
                 )
-                body_pc = rules.enter_branch(pc, cond_lbl)
+                body_pc = self.lattice.enter_branch(pc, cond_lbl)
 
                 # Constant folding / dead-branch pruning on 32-bit int/bool
                 if cond_const is True:
                     saved_must_pc = self._must_pc
-                    self._must_pc = saved_must_pc | cond_must
+                    self._must_pc = self.lattice.join(saved_must_pc, cond_must)
                     try:
                         t_res = self._stmt(consequence, env1, cenv1, body_pc)
                     finally:
@@ -1010,8 +1057,8 @@ class Analysis:
                     if t_res.normal is None:
                         return t_res
                     t_env, t_cenv, _ = t_res.normal
-                    out_pc = pc | t_res.abrupt_pc
-                    return StmtResult(
+                    out_pc = self.lattice.join(pc, t_res.abrupt_pc(self.sec_lattice))
+                    return self._result(
                         normal=(t_env, t_cenv, out_pc),
                         must_env=dict(self._must_env),
                         uncond_normal=t_res.uncond_normal,
@@ -1025,7 +1072,7 @@ class Analysis:
 
                 if cond_const is False:
                     saved_must_pc = self._must_pc
-                    self._must_pc = saved_must_pc | cond_must
+                    self._must_pc = self.lattice.join(saved_must_pc, cond_must)
                     try:
                         e_res = self._stmt(alternative, env1, cenv1, body_pc)
                     finally:
@@ -1033,8 +1080,8 @@ class Analysis:
                     if e_res.normal is None:
                         return e_res
                     e_env, e_cenv, _ = e_res.normal
-                    out_pc = pc | e_res.abrupt_pc
-                    return StmtResult(
+                    out_pc = self.lattice.join(pc, e_res.abrupt_pc(self.sec_lattice))
+                    return self._result(
                         normal=(e_env, e_cenv, out_pc),
                         must_env=dict(self._must_env),
                         uncond_normal=e_res.uncond_normal,
@@ -1051,7 +1098,7 @@ class Analysis:
                 entry_must = dict(self._must_env)
                 try:
                     self._uncond_reach = False
-                    self._must_pc = saved_must_pc | cond_must
+                    self._must_pc = self.lattice.join(saved_must_pc, cond_must)
                     self._must_env = dict(entry_must)
                     t_res = self._stmt(consequence, dict(env1), dict(cenv1), body_pc)
                     t_must = dict(self._must_env)
@@ -1065,19 +1112,19 @@ class Analysis:
 
                 brk_envs = t_res.brk_envs + e_res.brk_envs
                 cont_envs = t_res.cont_envs + e_res.cont_envs
-                brk_pc = t_res.brk_pc | e_res.brk_pc
-                cont_pc = t_res.cont_pc | e_res.cont_pc
-                ret_pc = t_res.ret_pc | e_res.ret_pc
-                ret_val = t_res.ret_val_label | e_res.ret_val_label
-                out_pc = pc | brk_pc | cont_pc | ret_pc
+                brk_pc = self.lattice.join(t_res.brk_pc, e_res.brk_pc)
+                cont_pc = self.lattice.join(t_res.cont_pc, e_res.cont_pc)
+                ret_pc = self.lattice.join(t_res.ret_pc, e_res.ret_pc)
+                ret_val = self.lattice.join(t_res.ret_val_label, e_res.ret_val_label)
+                out_pc = self.lattice.join_all((pc, brk_pc, cont_pc, ret_pc))
                 both_normal = t_res.uncond_normal and e_res.uncond_normal
                 if not both_normal:
                     self._uncond_reach = False
 
                 if t_res.normal is not None and e_res.normal is not None:
-                    merged_env = rules.merge(t_res.normal[0], e_res.normal[0])
+                    merged_env = self.lattice.merge(t_res.normal[0], e_res.normal[0])
                     merged_cenv = merge_consts(t_res.normal[1], e_res.normal[1])
-                    self._must_env = intersect_must([t_must, e_must])
+                    self._must_env = intersect_must([t_must, e_must], self.sec_lattice)
                     normal: tuple[Env, ConstEnv, Label] | None = (
                         merged_env,
                         merged_cenv,
@@ -1093,7 +1140,7 @@ class Analysis:
                     self._must_env = {}
                     normal = None
 
-                return StmtResult(
+                return self._result(
                     normal=normal,
                     must_env=dict(self._must_env),
                     uncond_normal=both_normal,
@@ -1111,7 +1158,7 @@ class Analysis:
 
                 if self.eval_const(cond_node, cenv) is False:
                     _, env_c, cenv_c, _ = self._eval_expr(cond_node, env, cenv, pc)
-                    return StmtResult(
+                    return self._result(
                         normal=(env_c, cenv_c, pc),
                         must_env=dict(self._must_env),
                         uncond_normal=True,
@@ -1129,14 +1176,16 @@ class Analysis:
                         cond_lbl, env_cond, _, _ = self._eval_expr(
                             cond_node, cur_env, loop_cenv, loop_pc
                         )
-                        body_pc = rules.enter_branch(loop_pc, cond_lbl)
+                        body_pc = self.lattice.enter_branch(loop_pc, cond_lbl)
                         body_res = self._stmt(body_node, env_cond, loop_cenv, body_pc)
 
                         back_envs = (
                             [body_res.normal[0]] if body_res.normal is not None else []
                         ) + body_res.cont_envs
-                        new_env = rules.merge(cur_env, env_cond, *back_envs)
-                        new_loop_pc = body_pc | body_res.brk_pc | body_res.ret_pc
+                        new_env = self.lattice.merge(cur_env, env_cond, *back_envs)
+                        new_loop_pc = self.lattice.join_all(
+                            (body_pc, body_res.brk_pc, body_res.ret_pc)
+                        )
                         if new_env == cur_env and new_loop_pc == loop_pc:
                             break
                         cur_env = new_env
@@ -1145,19 +1194,21 @@ class Analysis:
                     self._uncond_reach = saved_uncond
 
                 # `break` and `continue` are consumed by the loop; only `ret_pc` escapes!
-                has_ret = bool(body_res.ret_pc) or (
+                has_ret = (body_res.ret_pc != self.bot) or (
                     self.eval_const(cond_node, loop_cenv) is True
                     and not body_res.brk_envs
                 )
                 if has_ret:
                     self._uncond_reach = False
-                self._must_env = intersect_must([entry_must, self._must_env])
+                self._must_env = intersect_must(
+                    [entry_must, self._must_env], self.sec_lattice
+                )
 
                 if (
                     self.eval_const(cond_node, loop_cenv) is True
                     and not body_res.brk_envs
                 ):
-                    return StmtResult(
+                    return self._result(
                         normal=None,
                         must_env={},
                         uncond_normal=False,
@@ -1165,9 +1216,9 @@ class Analysis:
                         ret_val_label=body_res.ret_val_label,
                     )
 
-                post_env = rules.merge(env_cond, *body_res.brk_envs)
-                post_pc = pc | body_res.ret_pc
-                return StmtResult(
+                post_env = self.lattice.merge(env_cond, *body_res.brk_envs)
+                post_pc = self.lattice.join(pc, body_res.ret_pc)
+                return self._result(
                     normal=(post_env, loop_cenv, post_pc),
                     must_env=dict(self._must_env),
                     uncond_normal=not has_ret,
@@ -1198,7 +1249,7 @@ class Analysis:
                     _, env_c, cenv_c, _ = self._eval_expr(
                         cond_node, cur_env, cur_cenv, cur_pc
                     )
-                    return StmtResult(
+                    return self._result(
                         normal=(env_c, cenv_c, cur_pc),
                         must_env=dict(self._must_env),
                         uncond_normal=True,
@@ -1219,9 +1270,9 @@ class Analysis:
                                 cond_node, cur_env, loop_cenv, loop_pc
                             )
                         else:
-                            cond_lbl, env_cond = rules.constant(), dict(cur_env)
+                            cond_lbl, env_cond = self.lattice.constant(), dict(cur_env)
 
-                        body_pc = rules.enter_branch(loop_pc, cond_lbl)
+                        body_pc = self.lattice.enter_branch(loop_pc, cond_lbl)
                         body_res = self._stmt(body_node, env_cond, loop_cenv, body_pc)
 
                         # Normal body completion and `continue` both jump to `update`!
@@ -1229,17 +1280,21 @@ class Analysis:
                             [body_res.normal[0]] if body_res.normal is not None else []
                         ) + body_res.cont_envs
                         if pre_upd_envs:
-                            upd_env = rules.merge(*pre_upd_envs)
-                            upd_pc = body_pc | body_res.brk_pc | body_res.ret_pc
+                            upd_env = self.lattice.merge(*pre_upd_envs)
+                            upd_pc = self.lattice.join_all(
+                                (body_pc, body_res.brk_pc, body_res.ret_pc)
+                            )
                             for upd in updates:
                                 _, upd_env, _, _ = self._eval_expr(
                                     upd, upd_env, loop_cenv, upd_pc
                                 )
-                            new_env = rules.merge(cur_env, env_cond, upd_env)
+                            new_env = self.lattice.merge(cur_env, env_cond, upd_env)
                         else:
-                            new_env = rules.merge(cur_env, env_cond)
+                            new_env = self.lattice.merge(cur_env, env_cond)
 
-                        new_loop_pc = body_pc | body_res.brk_pc | body_res.ret_pc
+                        new_loop_pc = self.lattice.join_all(
+                            (body_pc, body_res.brk_pc, body_res.ret_pc)
+                        )
                         if new_env == cur_env and new_loop_pc == loop_pc:
                             break
                         cur_env = new_env
@@ -1250,15 +1305,17 @@ class Analysis:
                 infinite_cond = cond_node is None or (
                     self.eval_const(cond_node, loop_cenv) is True
                 )
-                has_ret = bool(body_res.ret_pc) or (
+                has_ret = (body_res.ret_pc != self.bot) or (
                     infinite_cond and not body_res.brk_envs
                 )
                 if has_ret:
                     self._uncond_reach = False
-                self._must_env = intersect_must([entry_must, self._must_env])
+                self._must_env = intersect_must(
+                    [entry_must, self._must_env], self.sec_lattice
+                )
 
                 if infinite_cond and not body_res.brk_envs:
-                    return StmtResult(
+                    return self._result(
                         normal=None,
                         must_env={},
                         uncond_normal=False,
@@ -1267,12 +1324,12 @@ class Analysis:
                     )
 
                 post_env = (
-                    rules.merge(*body_res.brk_envs)
+                    self.lattice.merge(*body_res.brk_envs)
                     if infinite_cond
-                    else rules.merge(env_cond, *body_res.brk_envs)
+                    else self.lattice.merge(env_cond, *body_res.brk_envs)
                 )
-                post_pc = cur_pc | body_res.ret_pc
-                return StmtResult(
+                post_pc = self.lattice.join(cur_pc, body_res.ret_pc)
+                return self._result(
                     normal=(post_env, loop_cenv, post_pc),
                     must_env=dict(self._must_env),
                     uncond_normal=not has_ret,
@@ -1304,24 +1361,28 @@ class Analysis:
                         if not pre_cond_envs:
                             break
 
-                        cond_in_env = rules.merge(*pre_cond_envs)
-                        cond_in_pc = loop_pc | body_res.brk_pc | body_res.ret_pc
+                        cond_in_env = self.lattice.merge(*pre_cond_envs)
+                        cond_in_pc = self.lattice.join_all(
+                            (loop_pc, body_res.brk_pc, body_res.ret_pc)
+                        )
                         cond_lbl, env_after_cond, _, _ = self._eval_expr(
                             cond_node, cond_in_env, loop_cenv, cond_in_pc
                         )
                         if self.eval_const(cond_node, loop_cenv) is False:
-                            post_env = rules.merge(env_after_cond, *body_res.brk_envs)
-                            post_pc = pc | body_res.ret_pc
-                            return StmtResult(
+                            post_env = self.lattice.merge(
+                                env_after_cond, *body_res.brk_envs
+                            )
+                            post_pc = self.lattice.join(pc, body_res.ret_pc)
+                            return self._result(
                                 normal=(post_env, loop_cenv, post_pc),
                                 must_env=dict(self._must_env),
-                                uncond_normal=not bool(body_res.ret_pc),
+                                uncond_normal=(body_res.ret_pc == self.bot),
                                 ret_pc=body_res.ret_pc,
                                 ret_val_label=body_res.ret_val_label,
                             )
 
-                        new_loop_pc = rules.enter_branch(cond_in_pc, cond_lbl)
-                        new_env = rules.merge(cur_env, env_after_cond)
+                        new_loop_pc = self.lattice.enter_branch(cond_in_pc, cond_lbl)
+                        new_env = self.lattice.merge(cur_env, env_after_cond)
                         if new_env == cur_env and new_loop_pc == loop_pc:
                             break
                         cur_env = new_env
@@ -1329,10 +1390,12 @@ class Analysis:
                 finally:
                     self._uncond_reach = saved_uncond
 
-                self._must_env = intersect_must([entry_must, self._must_env])
+                self._must_env = intersect_must(
+                    [entry_must, self._must_env], self.sec_lattice
+                )
                 if not pre_cond_envs and not body_res.brk_envs:
                     self._uncond_reach = False
-                    return StmtResult(
+                    return self._result(
                         normal=None,
                         must_env={},
                         uncond_normal=False,
@@ -1343,26 +1406,26 @@ class Analysis:
                 if pre_cond_envs and self.eval_const(cond_node, loop_cenv) is True:
                     if not body_res.brk_envs:
                         self._uncond_reach = False
-                        return StmtResult(
+                        return self._result(
                             normal=None,
                             must_env={},
                             uncond_normal=False,
                             ret_pc=body_res.ret_pc,
                             ret_val_label=body_res.ret_val_label,
                         )
-                    post_env = rules.merge(*body_res.brk_envs)
+                    post_env = self.lattice.merge(*body_res.brk_envs)
                 elif pre_cond_envs:
-                    post_env = rules.merge(env_after_cond, *body_res.brk_envs)
+                    post_env = self.lattice.merge(env_after_cond, *body_res.brk_envs)
                 else:
-                    post_env = rules.merge(*body_res.brk_envs)
+                    post_env = self.lattice.merge(*body_res.brk_envs)
 
-                if body_res.ret_pc:
+                if body_res.ret_pc != self.bot:
                     self._uncond_reach = False
-                post_pc = pc | body_res.ret_pc
-                return StmtResult(
+                post_pc = self.lattice.join(pc, body_res.ret_pc)
+                return self._result(
                     normal=(post_env, loop_cenv, post_pc),
                     must_env=dict(self._must_env),
-                    uncond_normal=not bool(body_res.ret_pc),
+                    uncond_normal=(body_res.ret_pc == self.bot),
                     ret_pc=body_res.ret_pc,
                     ret_val_label=body_res.ret_val_label,
                 )
@@ -1371,9 +1434,9 @@ class Analysis:
                 cond_node = node.child_by_field_name("condition")
                 body_node = node.child_by_field_name("body")
                 cond_lbl, env1, cenv1, _ = self._eval_expr(cond_node, env, cenv, pc)
-                switch_pc = rules.enter_branch(pc, cond_lbl)
+                switch_pc = self.lattice.enter_branch(pc, cond_lbl)
                 if body_node is None:
-                    return StmtResult(
+                    return self._result(
                         normal=(env1, cenv1, pc),
                         must_env=dict(self._must_env),
                         uncond_normal=True,
@@ -1385,9 +1448,9 @@ class Analysis:
 
                 exit_envs: list[Env] = []
                 cont_envs: list[Env] = []
-                cont_pc = rules.PUBLIC
-                ret_pc = rules.PUBLIC
-                ret_val = rules.PUBLIC
+                cont_pc = self.bot
+                ret_pc = self.bot
+                ret_val = self.bot
                 has_default = False
                 fall_env: Env | None = None
                 fall_pc: Label = switch_pc
@@ -1396,7 +1459,7 @@ class Analysis:
                     self._uncond_reach = False
                     for group in body_node.named_children:
                         arm_env = (
-                            rules.merge(env1, fall_env)
+                            self.lattice.merge(env1, fall_env)
                             if fall_env is not None
                             else dict(env1)
                         )
@@ -1412,14 +1475,14 @@ class Analysis:
                                     l_lbl, arm_env, _, _ = self._eval_expr(
                                         lchild, arm_env, sw_cenv, cur_pc
                                     )
-                                    cur_pc = rules.enter_branch(cur_pc, l_lbl)
+                                    cur_pc = self.lattice.enter_branch(cur_pc, l_lbl)
                             elif arm_open:
                                 res = self._stmt(child, arm_env, sw_cenv, cur_pc)
                                 exit_envs.extend(res.brk_envs)
                                 cont_envs.extend(res.cont_envs)
-                                cont_pc |= res.cont_pc
-                                ret_pc |= res.ret_pc
-                                ret_val |= res.ret_val_label
+                                cont_pc = self.lattice.join(cont_pc, res.cont_pc)
+                                ret_pc = self.lattice.join(ret_pc, res.ret_pc)
+                                ret_val = self.lattice.join(ret_val, res.ret_val_label)
                                 if res.normal is None:
                                     arm_open = False
                                 else:
@@ -1446,7 +1509,7 @@ class Analysis:
                 self._must_env = entry_must
                 if not exit_envs:
                     self._uncond_reach = False
-                    return StmtResult(
+                    return self._result(
                         normal=None,
                         must_env={},
                         uncond_normal=False,
@@ -1457,14 +1520,15 @@ class Analysis:
                     )
 
                 # `break` is consumed by `switch`; only `ret_pc` and loop `cont_pc` escape!
-                if ret_pc or cont_pc:
+                has_abrupt = ret_pc != self.bot or cont_pc != self.bot
+                if has_abrupt:
                     self._uncond_reach = False
-                post_pc = pc | ret_pc | cont_pc
-                merged = rules.merge(*exit_envs)
-                return StmtResult(
+                post_pc = self.lattice.join_all((pc, ret_pc, cont_pc))
+                merged = self.lattice.merge(*exit_envs)
+                return self._result(
                     normal=(merged, sw_cenv, post_pc),
                     must_env=dict(self._must_env),
-                    uncond_normal=not bool(ret_pc or cont_pc),
+                    uncond_normal=not has_abrupt,
                     cont_envs=cont_envs,
                     cont_pc=cont_pc,
                     ret_pc=ret_pc,
@@ -1472,9 +1536,9 @@ class Analysis:
                 )
 
             case "return_statement":
-                val_lbl = rules.PUBLIC
+                val_lbl = self.bot
                 cur_env, cur_cenv = env, cenv
-                v_must = rules.PUBLIC
+                v_must = self.bot
                 if node.named_children:
                     val_lbl, cur_env, cur_cenv, v_must = self._eval_expr(
                         node.named_children[0], env, cenv, pc
@@ -1482,8 +1546,8 @@ class Analysis:
                     if self.method.return_clearance is not None:
                         clearance = self.lattice.clearance(self.method.return_clearance)
                         self.check(node, val_lbl, pc, clearance, expr_must=v_must)
-                ret_val_lbl = rules.assign(val_lbl, pc)
-                return StmtResult(
+                ret_val_lbl = self.lattice.assign(val_lbl, pc)
+                return self._result(
                     normal=None,
                     must_env={},
                     uncond_normal=False,
@@ -1494,7 +1558,7 @@ class Analysis:
             case "throw_statement":
                 if node.named_children:
                     self._eval_expr(node.named_children[0], env, cenv, pc)
-                return StmtResult(
+                return self._result(
                     normal=None,
                     must_env={},
                     uncond_normal=False,
@@ -1502,7 +1566,7 @@ class Analysis:
                 )
 
             case "break_statement":
-                return StmtResult(
+                return self._result(
                     normal=None,
                     must_env={},
                     uncond_normal=False,
@@ -1511,7 +1575,7 @@ class Analysis:
                 )
 
             case "continue_statement":
-                return StmtResult(
+                return self._result(
                     normal=None,
                     must_env={},
                     uncond_normal=False,
@@ -1520,7 +1584,7 @@ class Analysis:
                 )
 
             case _:
-                return StmtResult(
+                return self._result(
                     normal=(env, cenv, pc),
                     must_env=dict(self._must_env),
                     uncond_normal=True,
@@ -1682,7 +1746,7 @@ def main():
     except KeyError:
         method = _method_policy_from_ast(policy, methodid, node)
 
-    # Parameters have the fixed @Sec set (∅ without one), the pc starts at ∅.
+    # Parameters have the fixed @Sec level (⊥ without one), the pc starts at ⊥.
     analysis = Analysis(policy, method, tree_root=tree.root_node)
     p_node = node.child_by_field_name("parameters")
     params = [
@@ -1699,7 +1763,7 @@ def main():
     analysis.fixed = dict(zip(names, analysis.lattice.param_labels(method)))
     env = dict(analysis.fixed)
 
-    env = analysis.stmt(node.child_by_field_name("body"), env, rules.PUBLIC)
+    env = analysis.stmt(node.child_by_field_name("body"), env, analysis.bot)
 
     show = analysis.lattice.show
     print(
