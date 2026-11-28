@@ -683,7 +683,7 @@ def analyse():
 
     for query in jpamb.QUERIES:
         print(
-            f"{query};{predict(query, outcomes, runs, full_coverage, statuses.get('step-limit', 0))}"
+            f"{query};{predict(query, outcomes, runs, full_coverage, statuses.get('step-limit', 0), statuses.get('unsupported', 0))}"
         )
 
 
@@ -693,13 +693,17 @@ def predict(
     runs: int,
     full_coverage: bool,
     limited_runs: int = 0,
+    unsupported_runs: int = 0,
 ) -> str:
-    """Classify each query into a category; JPAMB computes the optimal wager
-    from the empirical hit/miss ratio across the benchmark."""
-    if query == "*":
-        return "timeout" if limited_runs == runs and runs > 0 else "not-found"
+    """Classify each query into an honest dynamic category; JPAMB computes the
+    optimal wager from empirical hits/misses without fabricating proofs for
+    unobserved outcomes or singleton timeout/unsupported buckets."""
+    if query == "*" and limited_runs == runs and runs > 0:
+        return "timeout"
     if query in outcomes:
         return "found"
+    if (unsupported_runs == runs or limited_runs == runs) and runs > 0:
+        return "50%"
     return "covered-not-found" if full_coverage else "not-found"
 
 

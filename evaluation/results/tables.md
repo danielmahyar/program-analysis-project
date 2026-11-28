@@ -2,11 +2,11 @@
 
 | Paradigm | TP | FP | FN | TN | Unk | Precision [95% CI] | Recall (Class. / Total) | FPR | FNR | JPAMB Score | In-Proc Median (IQR) ms | CLI Median (IQR) ms |
 | :--- | ---: | ---: | ---: | ---: | ---: | :---: | :---: | ---: | ---: | ---: | ---: | ---: |
-| Syntactic (AST) | 59 | 12 | 0 | 35 | 0 | 83.1% [72.7, 90.1] | 100.0% / 100.0% | 25.5% | 0.0% | 407.40 | 1.29 (0.32) | 116.9 (9.5) |
-| Unbounded Static (Interval × SignSet × Label) | 57 | 7 | 0 | 39 | 3 | 89.1% [79.1, 94.6] | 100.0% / 96.6% | 15.2% | 0.0% | 545.57 | 0.46 (0.65) | 112.1 (8.2) |
-| Dynamic (Guided Fuzz, 100 runs) | 44 | 0 | 14 | 46 | 2 | 100.0% [92.0, 100.0] | 75.9% / 74.6% | 0.0% | 24.1% | 428.65 | 9.90 (5.15) | 132.1 (12.6) |
-| Hybrid (Warning-inclusive) | 59 | 12 | 0 | 35 | 0 | 83.1% [72.7, 90.1] | 100.0% / 100.0% | 25.5% | 0.0% | 439.69 | 7.02 (7.59) | 130.8 (14.2) |
-| Hybrid (Concrete-witness only) | 44 | 0 | 14 | 46 | 2 | 100.0% [92.0, 100.0] | 75.9% / 74.6% | 0.0% | 24.1% | 439.69 | 7.02 (7.59) | 130.8 (14.2) |
+| Syntactic (AST) | 59 | 12 | 0 | 35 | 0 | 83.1% [72.7, 90.1] | 100.0% / 100.0% | 25.5% | 0.0% | 136.40 | 2.00 (0.42) | 354.0 (6.8) |
+| Unbounded Static (Interval × SignSet × Label) | 57 | 7 | 0 | 39 | 3 | 89.1% [79.1, 94.6] | 100.0% / 96.6% | 15.2% | 0.0% | 545.57 | 0.58 (0.67) | 306.6 (14.3) |
+| Dynamic (Guided Fuzz, 100 runs) | 44 | 0 | 14 | 46 | 2 | 100.0% [92.0, 100.0] | 75.9% / 74.6% | 0.0% | 24.1% | 448.36 | 13.46 (7.41) | 335.0 (9.8) |
+| Hybrid (Warning-inclusive) | 59 | 12 | 0 | 35 | 0 | 83.1% [72.7, 90.1] | 100.0% / 100.0% | 25.5% | 0.0% | 583.76 | 9.90 (10.23) | 398.8 (10.6) |
+| Hybrid (Concrete-witness only) | 44 | 0 | 14 | 46 | 2 | 100.0% [92.0, 100.0] | 75.9% / 74.6% | 0.0% | 24.1% | 583.76 | 9.90 (10.23) | 398.8 (10.6) |
 
 ### Table 2: Paired Statistical Comparisons of Fuzzing Strategies & Hybrid Triage
 
@@ -27,7 +27,7 @@
 | Triple loop | D vs. G | Exact two-sided McNemar (Paired RNG seeds (N=20, n10=6, n01=3)) | 50.0% vs 35.0% | +15.0% [-15.0, +45.0] | +0.33 (+0.30) | 0.5078 | 1.0000 |
 | Triple loop | D vs. U | Exact two-sided McNemar (Paired RNG seeds (N=20, n10=8, n01=1)) | 50.0% vs 15.0% | +35.0% [+10.0, +60.0] | +0.78 (+0.78) | 0.0391 | 0.2734 |
 | All 14 challenges (RQ3 discovery) | H vs. G | Exact paired Wilcoxon signed-rank (Method-level detection rate (N=14 methods)) | 12.1% vs 12.1% | +0.0% [+0.0, +0.0] | +0.00 (+0.00) | 1.0000 | 1.0000 |
-| All 47 safe methods (Hybrid triage executions) | H vs. G | Exact paired Wilcoxon signed-rank (Method-level executions under 80-run cap (N=47 safe methods)) | 29.4 vs 80.0 | -50.6 [-59.3, -42.0] | -1.00 (--) | <0.0001 | <0.0001 |
+| All 47 safe methods (Hybrid triage executions) | H vs. G | Exact paired Wilcoxon signed-rank (Method-level executions under 80-run cap (N=47 safe methods)) | 29.1 vs 79.8 | -50.7 [-59.3, -42.0] | -1.00 (--) | <0.0001 | <0.0001 |
 
 ### Table 3: Diagnostic Separating Benchmark Cases Across All Four Paradigms
 

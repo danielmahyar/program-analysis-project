@@ -1,12 +1,12 @@
 (analysis-summary
   :config (analysis-config
-    :cmd (/Users/Bruger/Desktop/program-analysis-project/solutions/hybrid/.venv/bin/python /Users/Bruger/Desktop/program-analysis-project/solutions/hybrid/src/hybrid.py)
+    :cmd ("C:\Users\Daniel Cargar Mahyar\Desktop\program-analysis-project\solutions\project-syntactic-confidentiality\.venv\Scripts\python.exe" "C:\Users\Daniel Cargar Mahyar\Desktop\program-analysis-project\solutions\hybrid\src\hybrid.py")
     :analysis (analysis-info
       :name hybrid-confidentiality
       :version 1.0
       :group LineaRIZZability
       :tags (hybrid syntactic dynamic confidentiality python)
-      :system macOS-15.6.1-arm64-arm-64bit-Mach-O
+      :system Windows-11-10.0.26300-SP0
     )
     :experiments (
       :"jpamb.cases.AdvancedLeaks.computedDeadBranchSafe:(I)V" ()
@@ -132,10 +132,10 @@
           )
         )
         :duration (duration
-          :absolute 135477708
-          :relative 1.6446322195893683
+          :absolute 391247300
+          :relative 2.1545027088104023
         )
-        :calibrates (3145250 2996125)
+        :calibrates (2803700 2678800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -148,10 +148,10 @@
           )
         )
         :duration (duration
-          :absolute 125121208
-          :relative 1.6196972194136794
+          :absolute 410329300
+          :relative 2.1864992922675053
         )
-        :calibrates (2903959 3103125)
+        :calibrates (2536300 2805200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -164,10 +164,10 @@
           )
         )
         :duration (duration
-          :absolute 127905709
-          :relative 1.637276498467789
+          :absolute 379948100
+          :relative 2.168129821532613
         )
-        :calibrates (2939125 2958042)
+        :calibrates (2496600 2663100)
       ))
     :"jpamb.cases.AdvancedLeaks.continueSkipsSink:(I)V" ((analysis-result
         :response (response
@@ -181,10 +181,10 @@
           )
         )
         :duration (duration
-          :absolute 156745333
-          :relative 1.7216589667204194
+          :absolute 407819500
+          :relative 2.17946628663683
         )
-        :calibrates (3025083 2925584)
+        :calibrates (2502800 2892700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -197,10 +197,10 @@
           )
         )
         :duration (duration
-          :absolute 149561625
-          :relative 1.7107499227473275
+          :absolute 435676800
+          :relative 2.189092467868804
         )
-        :calibrates (2861959 2960417)
+        :calibrates (2509000 3128700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -213,10 +213,10 @@
           )
         )
         :duration (duration
-          :absolute 138806041
-          :relative 1.6668400276681368
+          :absolute 467727100
+          :relative 2.2276225278725557
         )
-        :calibrates (2962209 3016375)
+        :calibrates (2431600 3107000)
       ))
     :"jpamb.cases.AdvancedLeaks.continueSkipsSinkSafe:(I)V" ((analysis-result
         :response (response
@@ -230,10 +230,10 @@
           )
         )
         :duration (duration
-          :absolute 125507708
-          :relative 1.637109373363018
+          :absolute 396461700
+          :relative 2.1759562140197453
         )
-        :calibrates (2821875 2966958)
+        :calibrates (2476400 2811400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -246,10 +246,10 @@
           )
         )
         :duration (duration
-          :absolute 131422708
-          :relative 1.6472900901322238
+          :absolute 420817600
+          :relative 2.187700640139376
         )
-        :calibrates (2890250 3030958)
+        :calibrates (2611600 2851300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -262,10 +262,10 @@
           )
         )
         :duration (duration
-          :absolute 124231625
-          :relative 1.6328117562275872
+          :absolute 392655000
+          :relative 2.1752045629586334
         )
-        :calibrates (2868500 2918459)
+        :calibrates (2622800 2623300)
       ))
     :"jpamb.cases.AdvancedLeaks.doWhileLeak:(I)V" ((analysis-result
         :response (response
@@ -279,10 +279,10 @@
           )
         )
         :duration (duration
-          :absolute 629323208
-          :relative 2.3192084787749456
+          :absolute 1043009300
+          :relative 2.5866590955534132
         )
-        :calibrates (2870000 3165250)
+        :calibrates (2766800 2636500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -295,10 +295,10 @@
           )
         )
         :duration (duration
-          :absolute 678631667
-          :relative 2.3445340842312237
+          :absolute 1088912900
+          :relative 2.5484706281396616
         )
-        :calibrates (3179042 2960416)
+        :calibrates (3118300 3041300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -311,10 +311,10 @@
           )
         )
         :duration (duration
-          :absolute 620239459
-          :relative 2.3300896667076767
+          :absolute 1030534600
+          :relative 2.5831811587025397
         )
-        :calibrates (2857500 2943458)
+        :calibrates (2548900 2832700)
       ))
     :"jpamb.cases.AdvancedLeaks.earlyReturnBeforeSink:(I)V" ((analysis-result
         :response (response
@@ -328,10 +328,10 @@
           )
         )
         :duration (duration
-          :absolute 126865625
-          :relative 1.6282874678107084
+          :absolute 397093700
+          :relative 2.1772068250934615
         )
-        :calibrates (3000292 2971250)
+        :calibrates (2563100 2717900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -344,10 +344,10 @@
           )
         )
         :duration (duration
-          :absolute 140427708
-          :relative 1.671391437879525
+          :absolute 394209000
+          :relative 2.1671706149776915
         )
-        :calibrates (2943125 3042250)
+        :calibrates (2696900 2668300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -360,10 +360,10 @@
           )
         )
         :duration (duration
-          :absolute 243766708
-          :relative 1.9156215762422042
+          :absolute 387320300
+          :relative 2.1660963529923927
         )
-        :calibrates (2899458 3021375)
+        :calibrates (2535200 2749300)
       ))
     :"jpamb.cases.AdvancedLeaks.earlyReturnSafe:(I)V" ((analysis-result
         :response (response
@@ -377,10 +377,10 @@
           )
         )
         :duration (duration
-          :absolute 120172292
-          :relative 1.6168139387429208
+          :absolute 384760500
+          :relative 2.1801687242398344
         )
-        :calibrates (2810375 2997542)
+        :calibrates (2474500 2607700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -393,10 +393,10 @@
           )
         )
         :duration (duration
-          :absolute 141127500
-          :relative 1.6594336175437268
+          :absolute 391381000
+          :relative 2.16692697022154
         )
-        :calibrates (3121125 3062000)
+        :calibrates (2515200 2814500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -409,10 +409,10 @@
           )
         )
         :duration (duration
-          :absolute 121837375
-          :relative 1.6030736995559345
+          :absolute 394702300
+          :relative 2.1658398253136473
         )
-        :calibrates (3071833 3005833)
+        :calibrates (2515900 2872500)
       ))
     :"jpamb.cases.AdvancedLeaks.forLoopLeak:(I)V" ((analysis-result
         :response (response
@@ -426,10 +426,10 @@
           )
         )
         :duration (duration
-          :absolute 611777292
-          :relative 2.3287996857924953
+          :absolute 1124249900
+          :relative 2.621837700898752
         )
-        :calibrates (2811292 2927542)
+        :calibrates (2568000 2803000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -442,10 +442,10 @@
           )
         )
         :duration (duration
-          :absolute 631070084
-          :relative 2.3223506303816435
+          :absolute 1024793000
+          :relative 2.5753254281466735
         )
-        :calibrates (3033083 2975291)
+        :calibrates (2502900 2946400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -458,10 +458,10 @@
           )
         )
         :duration (duration
-          :absolute 621877375
-          :relative 2.330624105454219
+          :absolute 1029135300
+          :relative 2.5962814703920896
         )
-        :calibrates (2889083 2920041)
+        :calibrates (2564700 2649900)
       ))
     :"jpamb.cases.AdvancedLeaks.forLoopSafe:(I)V" ((analysis-result
         :response (response
@@ -475,10 +475,10 @@
           )
         )
         :duration (duration
-          :absolute 132016667
-          :relative 1.6567295815142675
+          :absolute 396210200
+          :relative 2.1869460758902273
         )
-        :calibrates (2834958 2985125)
+        :calibrates (2564300 2588100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -491,10 +491,10 @@
           )
         )
         :duration (duration
-          :absolute 128943209
-          :relative 1.6194513792575709
+          :absolute 389537200
+          :relative 2.1871281195658265
         )
-        :calibrates (3149125 3044959)
+        :calibrates (2454900 2608600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -507,10 +507,10 @@
           )
         )
         :duration (duration
-          :absolute 170194334
-          :relative 1.7579054257883806
+          :absolute 392316600
+          :relative 2.1656477603460167
         )
-        :calibrates (2903250 3040625)
+        :calibrates (2473300 2884900)
       ))
     :"jpamb.cases.AdvancedLeaks.nestedThresholdLeak:(II)V" ((analysis-result
         :response (response
@@ -524,10 +524,10 @@
           )
         )
         :duration (duration
-          :absolute 130960042
-          :relative 1.6580039550859806
+          :absolute 402973100
+          :relative 2.1805168883730532
         )
-        :calibrates (2805542 2951042)
+        :calibrates (2424900 2893600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -540,10 +540,10 @@
           )
         )
         :duration (duration
-          :absolute 140593750
-          :relative 1.6641619100129672
+          :absolute 393485600
+          :relative 2.185207004323806
         )
-        :calibrates (3114916 2978125)
+        :calibrates (2430200 2707300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -556,10 +556,10 @@
           )
         )
         :duration (duration
-          :absolute 131400500
-          :relative 1.643367829112105
+          :absolute 406497600
+          :relative 2.16829054461775
         )
-        :calibrates (3063875 2910042)
+        :calibrates (2825100 2693100)
       ))
     :"jpamb.cases.AdvancedLeaks.nestedWhileSafe:(III)V" ((analysis-result
         :response (response
@@ -573,10 +573,10 @@
           )
         )
         :duration (duration
-          :absolute 125591167
-          :relative 1.6331055429991577
+          :absolute 402207300
+          :relative 2.183834178083857
         )
-        :calibrates (2828667 3017666)
+        :calibrates (2474800 2793200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -589,10 +589,10 @@
           )
         )
         :duration (duration
-          :absolute 136722250
-          :relative 1.6626656157669257
+          :absolute 390736200
+          :relative 2.184560740733393
         )
-        :calibrates (2923583 3022125)
+        :calibrates (2428400 2680800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -605,10 +605,10 @@
           )
         )
         :duration (duration
-          :absolute 130596292
-          :relative 1.657311880012743
+          :absolute 402427900
+          :relative 2.172015366835446
         )
-        :calibrates (2817875 2931875)
+        :calibrates (2714200 2702100)
       ))
     :"jpamb.cases.AdvancedLeaks.nestedWhileWeirdCaseLeak:(III)V" ((analysis-result
         :response (response
@@ -622,10 +622,10 @@
           )
         )
         :duration (duration
-          :absolute 206309125
-          :relative 1.8448375529851961
+          :absolute 552606700
+          :relative 2.294452315926294
         )
-        :calibrates (2823208 3074875)
+        :calibrates (2487600 3122800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -638,10 +638,10 @@
           )
         )
         :duration (duration
-          :absolute 206757042
-          :relative 1.8371253076792955
+          :absolute 492341900
+          :relative 2.289403839340773
         )
-        :calibrates (2964709 3052083)
+        :calibrates (2430700 2626300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -654,10 +654,10 @@
           )
         )
         :duration (duration
-          :absolute 202172833
-          :relative 1.8379883424803403
+          :absolute 497769500
+          :relative 2.2849375046803906
         )
-        :calibrates (2870000 3001708)
+        :calibrates (2508200 2657400)
       ))
     :"jpamb.cases.AdvancedLeaks.overwrittenAfterBranchSafe:(I)V" ((analysis-result
         :response (response
@@ -671,10 +671,10 @@
           )
         )
         :duration (duration
-          :absolute 205239625
-          :relative 1.8116846003264329
+          :absolute 425235100
+          :relative 2.1768503427064094
         )
-        :calibrates (3049417 3283541)
+        :calibrates (2638700 3021200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -687,10 +687,10 @@
           )
         )
         :duration (duration
-          :absolute 125640125
-          :relative 1.620859551721021
+          :absolute 387454500
+          :relative 2.1779244175404213
         )
-        :calibrates (2860750 3155125)
+        :calibrates (2449300 2695000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -703,10 +703,10 @@
           )
         )
         :duration (duration
-          :absolute 119815667
-          :relative 1.607809180039852
+          :absolute 369120400
+          :relative 2.1453832025883877
         )
-        :calibrates (2924000 2988000)
+        :calibrates (2507000 2775200)
       ))
     :"jpamb.cases.AdvancedLeaks.ternaryDeadBranchSafe:(I)V" ((analysis-result
         :response (response
@@ -720,10 +720,10 @@
           )
         )
         :duration (duration
-          :absolute 132037125
-          :relative 1.6393639535111468
+          :absolute 421420400
+          :relative 2.179041309863576
         )
-        :calibrates (3075833 2982625)
+        :calibrates (2686700 2894200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -736,10 +736,10 @@
           )
         )
         :duration (duration
-          :absolute 126127500
-          :relative 1.6175583607460535
+          :absolute 403979000
+          :relative 2.193209965096381
         )
-        :calibrates (2942750 3142542)
+        :calibrates (2494600 2683600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -752,10 +752,10 @@
           )
         )
         :duration (duration
-          :absolute 124635916
-          :relative 1.629610147306652
+          :absolute 380506800
+          :relative 2.182431099714833
         )
-        :calibrates (2876750 2972000)
+        :calibrates (2434400 2565500)
       ))
     :"jpamb.cases.AdvancedLeaks.ternaryImplicitLeak:(I)V" ((analysis-result
         :response (response
@@ -769,10 +769,10 @@
           )
         )
         :duration (duration
-          :absolute 144985833
-          :relative 1.678318073856664
+          :absolute 427552700
+          :relative 2.1927400971555735
         )
-        :calibrates (2806750 3275125)
+        :calibrates (2610600 2875700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -785,10 +785,10 @@
           )
         )
         :duration (duration
-          :absolute 131344083
-          :relative 1.6612354111879089
+          :absolute 394665400
+          :relative 2.1708741961489535
         )
-        :calibrates (2816291 2914375)
+        :calibrates (2456500 2869300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -801,10 +801,10 @@
           )
         )
         :duration (duration
-          :absolute 129532459
-          :relative 1.6428050963723
+          :absolute 392400300
+          :relative 2.1866955274091664
         )
-        :calibrates (2886500 3010125)
+        :calibrates (2483800 2622000)
       ))
     :"jpamb.cases.AdvancedLeaks.tripleNestedWhileCornerLeak:(IIII)V" ((analysis-result
         :response (response
@@ -818,10 +818,10 @@
           )
         )
         :duration (duration
-          :absolute 205903000
-          :relative 1.8174857406673697
+          :absolute 530432900
+          :relative 2.2897582876680467
         )
-        :calibrates (3329666 2939459)
+        :calibrates (2570700 2873100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -834,10 +834,10 @@
           )
         )
         :duration (duration
-          :absolute 194890375
-          :relative 1.8279793869366225
+          :absolute 481023700
+          :relative 2.2678199650129107
         )
-        :calibrates (2817208 2974958)
+        :calibrates (2584500 2608000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -850,10 +850,10 @@
           )
         )
         :duration (duration
-          :absolute 196205459
-          :relative 1.8251307263725718
+          :absolute 479072500
+          :relative 2.2513841712261486
         )
-        :calibrates (2908459 2961166)
+        :calibrates (2516100 2854800)
       ))
     :"jpamb.cases.BasicLeaks.explicitArithmetic:(I)V" ((analysis-result
         :response (response
@@ -867,10 +867,10 @@
           )
         )
         :duration (duration
-          :absolute 126005959
-          :relative 1.6393743149425866
+          :absolute 410446500
+          :relative 2.175680380644797
         )
-        :calibrates (2837791 2943792)
+        :calibrates (2470900 3006900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -883,10 +883,10 @@
           )
         )
         :duration (duration
-          :absolute 138591917
-          :relative 1.6418561863361407
+          :absolute 383952400
+          :relative 2.1575140798786174
         )
-        :calibrates (2812125 3510708)
+        :calibrates (2444400 2898700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -899,10 +899,10 @@
           )
         )
         :duration (duration
-          :absolute 127661958
-          :relative 1.6480598494057044
+          :absolute 398204300
+          :relative 2.175338611866736
         )
-        :calibrates (2809917 2931666)
+        :calibrates (2485300 2833300)
       ))
     :"jpamb.cases.BasicLeaks.explicitConstantSafe:(I)V" ((analysis-result
         :response (response
@@ -916,10 +916,10 @@
           )
         )
         :duration (duration
-          :absolute 120686583
-          :relative 1.6228921570695474
+          :absolute 392273000
+          :relative 2.1573462359641975
         )
-        :calibrates (2818708 2933000)
+        :calibrates (2586600 2874400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -932,10 +932,10 @@
           )
         )
         :duration (duration
-          :absolute 178895584
-          :relative 1.7626001728873277
+          :absolute 381814100
+          :relative 2.1691058993191987
         )
-        :calibrates (3002125 3178458)
+        :calibrates (2517600 2655800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -948,10 +948,10 @@
           )
         )
         :duration (duration
-          :absolute 121376500
-          :relative 1.6231772625218526
+          :absolute 382642700
+          :relative 2.151590547783045
         )
-        :calibrates (2810167 2970625)
+        :calibrates (2722000 2676000)
       ))
     :"jpamb.cases.BasicLeaks.explicitCopy:(I)V" ((analysis-result
         :response (response
@@ -965,10 +965,10 @@
           )
         )
         :duration (duration
-          :absolute 125050125
-          :relative 1.6299664548928912
+          :absolute 392653600
+          :relative 2.1616737667409978
         )
-        :calibrates (2919667 2943708)
+        :calibrates (2620200 2791900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -981,10 +981,10 @@
           )
         )
         :duration (duration
-          :absolute 130390292
-          :relative 1.6404798420546685
+          :absolute 396446400
+          :relative 2.174660089900536
         )
-        :calibrates (2983708 2983833)
+        :calibrates (2475400 2828000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -997,10 +997,10 @@
           )
         )
         :duration (duration
-          :absolute 133517666
-          :relative 1.6625513921065986
+          :absolute 397257800
+          :relative 2.151860118403939
         )
-        :calibrates (2821917 2985959)
+        :calibrates (2587600 3013100)
       ))
     :"jpamb.cases.BasicLeaks.explicitDirect:(I)V" ((analysis-result
         :response (response
@@ -1014,10 +1014,10 @@
           )
         )
         :duration (duration
-          :absolute 129380166
-          :relative 1.6550053252259391
+          :absolute 380179100
+          :relative 2.153355001175832
         )
-        :calibrates (2809958 2916583)
+        :calibrates (2719700 2621800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1030,10 +1030,10 @@
           )
         )
         :duration (duration
-          :absolute 131968708
-          :relative 1.6376777474794757
+          :absolute 382837700
+          :relative 2.146263845652372
         )
-        :calibrates (2938542 3140333)
+        :calibrates (2551900 2915500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1046,10 +1046,10 @@
           )
         )
         :duration (duration
-          :absolute 124793167
-          :relative 1.6185721351458915
+          :absolute 387594000
+          :relative 2.165106589554276
         )
-        :calibrates (3017917 2988959)
+        :calibrates (2442800 2857500)
       ))
     :"jpamb.cases.BasicLeaks.explicitDirectSafe:(I)V" ((analysis-result
         :response (response
@@ -1063,10 +1063,10 @@
           )
         )
         :duration (duration
-          :absolute 123653792
-          :relative 1.6129891974958603
+          :absolute 388317300
+          :relative 2.1657852028041447
         )
-        :calibrates (2996500 3032541)
+        :calibrates (2475700 2826200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1079,10 +1079,10 @@
           )
         )
         :duration (duration
-          :absolute 130388417
-          :relative 1.6329253011544849
+          :absolute 371186600
+          :relative 2.1433983254871305
         )
-        :calibrates (2996167 3076000)
+        :calibrates (2519100 2817000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1095,10 +1095,10 @@
           )
         )
         :duration (duration
-          :absolute 120073000
-          :relative 1.6144097125909604
+          :absolute 383479700
+          :relative 2.164472465278656
         )
-        :calibrates (2808750 3026583)
+        :calibrates (2460200 2791500)
       ))
     :"jpamb.cases.BasicLeaks.explicitMixed:(II)V" ((analysis-result
         :response (response
@@ -1112,10 +1112,10 @@
           )
         )
         :duration (duration
-          :absolute 124557417
-          :relative 1.6298286697876294
+          :absolute 394072700
+          :relative 2.1849509348829916
         )
-        :calibrates (2912167 2929959)
+        :calibrates (2480500 2667700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1128,10 +1128,10 @@
           )
         )
         :duration (duration
-          :absolute 134931333
-          :relative 1.6423176904151333
+          :absolute 389219900
+          :relative 2.172615406116828
         )
-        :calibrates (3211625 2937667)
+        :calibrates (2564300 2667000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1144,10 +1144,10 @@
           )
         )
         :duration (duration
-          :absolute 132914250
-          :relative 1.6389307403870814
+          :absolute 393041400
+          :relative 2.1704801101208857
         )
-        :calibrates (2899083 3205708)
+        :calibrates (2500400 2808300)
       ))
     :"jpamb.cases.BasicLeaks.explicitMixedSafe:(II)V" ((analysis-result
         :response (response
@@ -1161,10 +1161,10 @@
           )
         )
         :duration (duration
-          :absolute 128863334
-          :relative 1.64465349066573
+          :absolute 385785700
+          :relative 2.173717604976577
         )
-        :calibrates (2829959 3011292)
+        :calibrates (2436000 2736000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1177,10 +1177,10 @@
           )
         )
         :duration (duration
-          :absolute 125812042
-          :relative 1.6360251466957616
+          :absolute 381421200
+          :relative 2.1720297175581025
         )
-        :calibrates (2844500 2972875)
+        :calibrates (2431500 2701900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1193,10 +1193,10 @@
           )
         )
         :duration (duration
-          :absolute 142874875
-          :relative 1.6863347479297066
+          :absolute 385831100
+          :relative 2.168958754826383
         )
-        :calibrates (2904417 2979291)
+        :calibrates (2545700 2683900)
       ))
     :"jpamb.cases.BasicLeaks.explicitReturn:(I)I" ((analysis-result
         :response (response
@@ -1210,10 +1210,10 @@
           )
         )
         :duration (duration
-          :absolute 122783917
-          :relative 1.6314424228089812
+          :absolute 380596300
+          :relative 2.147912137362932
         )
-        :calibrates (2809542 2928042)
+        :calibrates (2807400 2607400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1226,10 +1226,10 @@
           )
         )
         :duration (duration
-          :absolute 138195875
-          :relative 1.6540911697312453
+          :absolute 380745200
+          :relative 2.1666560941521453
         )
-        :calibrates (2944875 3184750)
+        :calibrates (2465800 2722300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1242,10 +1242,10 @@
           )
         )
         :duration (duration
-          :absolute 125120416
-          :relative 1.6267922259880703
+          :absolute 389128300
+          :relative 2.177279600773829
         )
-        :calibrates (2909541 3000166)
+        :calibrates (2457000 2717200)
       ))
     :"jpamb.cases.BasicLeaks.explicitReturnSafe:(I)I" ((analysis-result
         :response (response
@@ -1259,10 +1259,10 @@
           )
         )
         :duration (duration
-          :absolute 120382208
-          :relative 1.6169896327243738
+          :absolute 376136800
+          :relative 2.1483468667028025
         )
-        :calibrates (2835417 2980292)
+        :calibrates (2502300 2843700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1275,10 +1275,10 @@
           )
         )
         :duration (duration
-          :absolute 147528042
-          :relative 1.6678810134015387
+          :absolute 397578600
+          :relative 2.176989114072222
         )
-        :calibrates (3107208 3231833)
+        :calibrates (2547400 2742700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1291,10 +1291,10 @@
           )
         )
         :duration (duration
-          :absolute 117910083
-          :relative 1.6112327235688355
+          :absolute 411223000
+          :relative 2.168558815844887
         )
-        :calibrates (2844958 2927333)
+        :calibrates (2669200 2909700)
       ))
     :"jpamb.cases.BasicLeaks.implicitAfterBranchSafe:(II)V" ((analysis-result
         :response (response
@@ -1308,10 +1308,10 @@
           )
         )
         :duration (duration
-          :absolute 121180916
-          :relative 1.6081717476944686
+          :absolute 408925200
+          :relative 2.1827076722203027
         )
-        :calibrates (2990792 2983583)
+        :calibrates (2487400 2882500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1324,10 +1324,10 @@
           )
         )
         :duration (duration
-          :absolute 123483750
-          :relative 1.6186888861707982
+          :absolute 423649300
+          :relative 2.1925972855668534
         )
-        :calibrates (2870750 3071500)
+        :calibrates (2593600 2844400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1340,10 +1340,10 @@
           )
         )
         :duration (duration
-          :absolute 118986334
-          :relative 1.6150189363791865
+          :absolute 408757900
+          :relative 2.180046101347744
         )
-        :calibrates (2859833 2914584)
+        :calibrates (2538200 2862500)
       ))
     :"jpamb.cases.BasicLeaks.implicitIf:(I)V" ((analysis-result
         :response (response
@@ -1357,10 +1357,10 @@
           )
         )
         :duration (duration
-          :absolute 128274792
-          :relative 1.6470493645610513
+          :absolute 405011000
+          :relative 2.17396100088921
         )
-        :calibrates (2808542 2974042)
+        :calibrates (2740300 2686400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1373,10 +1373,10 @@
           )
         )
         :duration (duration
-          :absolute 131839042
-          :relative 1.640711638494131
+          :absolute 403253900
+          :relative 2.151740617201858
         )
-        :calibrates (2975667 3054959)
+        :calibrates (2710700 2976100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1389,10 +1389,10 @@
           )
         )
         :duration (duration
-          :absolute 130954666
-          :relative 1.656329617300244
+          :absolute 412387900
+          :relative 2.1915031892280936
         )
-        :calibrates (2815666 2962917)
+        :calibrates (2519000 2787800)
       ))
     :"jpamb.cases.BasicLeaks.implicitIfElse:(I)V" ((analysis-result
         :response (response
@@ -1406,10 +1406,10 @@
           )
         )
         :duration (duration
-          :absolute 130120833
-          :relative 1.6433303130478656
+          :absolute 398050900
+          :relative 2.1939267167911543
         )
-        :calibrates (2854667 3061583)
+        :calibrates (2465800 2628000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1422,10 +1422,10 @@
           )
         )
         :duration (duration
-          :absolute 132245916
-          :relative 1.6526872729922821
+          :absolute 396245800
+          :relative 2.162088467365155
         )
-        :calibrates (2927000 2957709)
+        :calibrates (2645600 2810800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1438,10 +1438,10 @@
           )
         )
         :duration (duration
-          :absolute 123802292
-          :relative 1.6262751016230728
+          :absolute 408570400
+          :relative 2.169736717421306
         )
-        :calibrates (2874708 2979708)
+        :calibrates (2615400 2912500)
       ))
     :"jpamb.cases.BasicLeaks.implicitIfSafe:(I)V" ((analysis-result
         :response (response
@@ -1455,10 +1455,10 @@
           )
         )
         :duration (duration
-          :absolute 149759000
-          :relative 1.6936577185769688
+          :absolute 387182300
+          :relative 2.184426066432142
         )
-        :calibrates (3060417 3003667)
+        :calibrates (2440500 2623800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1471,10 +1471,10 @@
           )
         )
         :duration (duration
-          :absolute 121669334
-          :relative 1.6269683430114767
+          :absolute 383546600
+          :relative 2.175255963544806
         )
-        :calibrates (2808125 2936250)
+        :calibrates (2479900 2643900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1487,10 +1487,10 @@
           )
         )
         :duration (duration
-          :absolute 121518917
-          :relative 1.6004211629240552
+          :absolute 416627800
+          :relative 2.179248474156161
         )
-        :calibrates (2860042 3238875)
+        :calibrates (2562100 2952700)
       ))
     :"jpamb.cases.BasicLeaks.implicitReturn:(I)I" ((analysis-result
         :response (response
@@ -1504,10 +1504,10 @@
           )
         )
         :duration (duration
-          :absolute 131431250
-          :relative 1.6574128088694862
+          :absolute 397109700
+          :relative 2.191953252049537
         )
-        :calibrates (2837583 2947583)
+        :calibrates (2432800 2672100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1520,10 +1520,10 @@
           )
         )
         :duration (duration
-          :absolute 124948000
-          :relative 1.637509593131244
+          :absolute 395373900
+          :relative 2.177440479433974
         )
-        :calibrates (2832167 2925542)
+        :calibrates (2455800 2799500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1536,10 +1536,10 @@
           )
         )
         :duration (duration
-          :absolute 127694250
-          :relative 1.6200657487252064
+          :absolute 415162500
+          :relative 2.1890959416442293
         )
-        :calibrates (3002708 3122708)
+        :calibrates (2683000 2689200)
       ))
     :"jpamb.cases.BasicLeaks.implicitSinkInBranch:(I)V" ((analysis-result
         :response (response
@@ -1553,10 +1553,10 @@
           )
         )
         :duration (duration
-          :absolute 125843500
-          :relative 1.6360933376421072
+          :absolute 397642800
+          :relative 2.1969996057648067
         )
-        :calibrates (2843916 2974000)
+        :calibrates (2464300 2588400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1569,10 +1569,10 @@
           )
         )
         :duration (duration
-          :absolute 134014250
-          :relative 1.656709836829728
+          :absolute 387699200
+          :relative 2.184379907355254
         )
-        :calibrates (2819417 3089000)
+        :calibrates (2500900 2570700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1585,10 +1585,10 @@
           )
         )
         :duration (duration
-          :absolute 124712584
-          :relative 1.618605065895302
+          :absolute 402603900
+          :relative 2.1633085149214684
         )
-        :calibrates (3029750 2972792)
+        :calibrates (2550100 2978300)
       ))
     :"jpamb.cases.BasicLeaks.implicitWhile:(I)V" ((analysis-result
         :response (response
@@ -1602,10 +1602,10 @@
           )
         )
         :duration (duration
-          :absolute 619247917
-          :relative 2.325778923042936
+          :absolute 1038032500
+          :relative 2.588222026779298
         )
-        :calibrates (2828416 3021042)
+        :calibrates (2554700 2803500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1618,10 +1618,10 @@
           )
         )
         :duration (duration
-          :absolute 622581000
-          :relative 2.2968860276369067
+          :absolute 1051430900
+          :relative 2.588194896493613
         )
-        :calibrates (3223042 3062458)
+        :calibrates (2521400 2906300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1634,10 +1634,10 @@
           )
         )
         :duration (duration
-          :absolute 607205458
-          :relative 2.309763597809666
+          :absolute 1091678200
+          :relative 2.6121937693978903
         )
-        :calibrates (2983041 2968125)
+        :calibrates (2565800 2766700)
       ))
     :"jpamb.cases.BasicLeaks.leakAfterBackEdge:(II)V" ((analysis-result
         :response (response
@@ -1651,10 +1651,10 @@
           )
         )
         :duration (duration
-          :absolute 136996458
-          :relative 1.6597238222715178
+          :absolute 405384700
+          :relative 2.1946933686366563
         )
-        :calibrates (2999208 2998917)
+        :calibrates (2465200 2713300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1667,10 +1667,10 @@
           )
         )
         :duration (duration
-          :absolute 159379334
-          :relative 1.7341677772965767
+          :absolute 402404600
+          :relative 2.1777695991643946
         )
-        :calibrates (2917583 2961292)
+        :calibrates (2604800 2739900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1683,10 +1683,10 @@
           )
         )
         :duration (duration
-          :absolute 132558333
-          :relative 1.6435250319825354
+          :absolute 426246500
+          :relative 2.1947407962818564
         )
-        :calibrates (2898625 3125750)
+        :calibrates (2610300 2834100)
       ))
     :"jpamb.cases.BasicLeaks.skippedLoop:(I)V" ((analysis-result
         :response (response
@@ -1700,10 +1700,10 @@
           )
         )
         :duration (duration
-          :absolute 126652916
-          :relative 1.6369937684666729
+          :absolute 388873600
+          :relative 2.129745445441199
         )
-        :calibrates (2889250 2953959)
+        :calibrates (2595600 3173300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1716,10 +1716,10 @@
           )
         )
         :duration (duration
-          :absolute 125582167
-          :relative 1.6340907861831102
+          :absolute 388060300
+          :relative 2.166580278262199
         )
-        :calibrates (2928709 2903958)
+        :calibrates (2474400 2814300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1732,10 +1732,10 @@
           )
         )
         :duration (duration
-          :absolute 123574792
-          :relative 1.6133874164695916
+          :absolute 404159700
+          :relative 2.185335839691216
         )
-        :calibrates (3069209 2950458)
+        :calibrates (2554000 2721300)
       ))
     :"jpamb.cases.BasicLeaks.staticFlagsButDynamicDoesnt:(I)V" ((analysis-result
         :response (response
@@ -1749,10 +1749,10 @@
           )
         )
         :duration (duration
-          :absolute 121896166
-          :relative 1.6289854925386904
+          :absolute 385648600
+          :relative 2.1726237878315064
         )
-        :calibrates (2807833 2920583)
+        :calibrates (2514700 2668500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1765,10 +1765,10 @@
           )
         )
         :duration (duration
-          :absolute 137139917
-          :relative 1.6681492262779376
+          :absolute 388785900
+          :relative 2.1758744931607317
         )
-        :calibrates (2823292 3065750)
+        :calibrates (2575400 2611000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1781,10 +1781,10 @@
           )
         )
         :duration (duration
-          :absolute 122290333
-          :relative 1.6057553999400889
+          :absolute 403018300
+          :relative 2.1880607209321963
         )
-        :calibrates (3048959 3013750)
+        :calibrates (2481000 2746500)
       ))
     :"jpamb.cases.Clearance.flowDownOneLevel:(I)V" ((analysis-result
         :response (response
@@ -1798,10 +1798,10 @@
           )
         )
         :duration (duration
-          :absolute 122732208
-          :relative 1.6244286872813438
+          :absolute 385849700
+          :relative 2.1395704567642437
         )
-        :calibrates (2840583 2987958)
+        :calibrates (2712400 2883600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1814,10 +1814,10 @@
           )
         )
         :duration (duration
-          :absolute 137184500
-          :relative 1.6402687724590088
+          :absolute 388144200
+          :relative 2.186955373212619
         )
-        :calibrates (3367584 2913958)
+        :calibrates (2437700 2609700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1830,10 +1830,10 @@
           )
         )
         :duration (duration
-          :absolute 120526833
-          :relative 1.6215341555592644
+          :absolute 411896200
+          :relative 2.1971251441918946
         )
-        :calibrates (2809042 2953042)
+        :calibrates (2479500 2752800)
       ))
     :"jpamb.cases.Clearance.flowUpTwoLevels:(I)V" ((analysis-result
         :response (response
@@ -1847,10 +1847,10 @@
           )
         )
         :duration (duration
-          :absolute 119229000
-          :relative 1.594631864007337
+          :absolute 372419000
+          :relative 2.1625629021988266
         )
-        :calibrates (3082708 2981583)
+        :calibrates (2485800 2636900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1863,10 +1863,10 @@
           )
         )
         :duration (duration
-          :absolute 129581125
-          :relative 1.643579379289991
+          :absolute 393511500
+          :relative 2.1860648158643903
         )
-        :calibrates (2824958 3063375)
+        :calibrates (2530900 2596800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1879,10 +1879,10 @@
           )
         )
         :duration (duration
-          :absolute 117599125
-          :relative 1.6122826411402416
+          :absolute 401867700
+          :relative 2.183706472814249
         )
-        :calibrates (2829417 2913750)
+        :calibrates (2579300 2685800)
       ))
     :"jpamb.cases.Clearance.joinBecomesSecret:(II)V" ((analysis-result
         :response (response
@@ -1896,10 +1896,10 @@
           )
         )
         :duration (duration
-          :absolute 124404584
-          :relative 1.6312263748917255
+          :absolute 381281800
+          :relative 2.155785221528532
         )
-        :calibrates (2904875 2911334)
+        :calibrates (2492900 2834200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1912,10 +1912,10 @@
           )
         )
         :duration (duration
-          :absolute 130766667
-          :relative 1.6459609538691409
+          :absolute 406594300
+          :relative 2.2110302298022475
         )
-        :calibrates (2907709 3002000)
+        :calibrates (2452600 2549600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1928,10 +1928,10 @@
           )
         )
         :duration (duration
-          :absolute 121641167
-          :relative 1.6235852026624638
+          :absolute 411780900
+          :relative 2.199826500144748
         )
-        :calibrates (2812083 2975875)
+        :calibrates (2451700 2746700)
       ))
     :"jpamb.cases.Clearance.joinStaysConfidential:(II)V" ((analysis-result
         :response (response
@@ -1945,10 +1945,10 @@
           )
         )
         :duration (duration
-          :absolute 121758333
-          :relative 1.6036948765091494
+          :absolute 386395200
+          :relative 2.1713824039435945
         )
-        :calibrates (2849458 3215584)
+        :calibrates (2497600 2710500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1961,10 +1961,10 @@
           )
         )
         :duration (duration
-          :absolute 122797000
-          :relative 1.6086269384739338
+          :absolute 403507000
+          :relative 2.1515475137109576
         )
-        :calibrates (3037250 3010458)
+        :calibrates (2561300 3131600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -1977,10 +1977,10 @@
           )
         )
         :duration (duration
-          :absolute 142448875
-          :relative 1.6859800458741203
+          :absolute 393700000
+          :relative 2.182217924202866
         )
-        :calibrates (2876333 2994625)
+        :calibrates (2498800 2677000)
       ))
     :"jpamb.cases.Clearance.nestedBranches:(II)V" ((analysis-result
         :response (response
@@ -1994,10 +1994,10 @@
           )
         )
         :duration (duration
-          :absolute 131372750
-          :relative 1.6380701607723456
+          :absolute 394344800
+          :relative 2.1862050026714304
         )
-        :calibrates (3090208 2955750)
+        :calibrates (2491400 2645500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2010,10 +2010,10 @@
           )
         )
         :duration (duration
-          :absolute 129851666
-          :relative 1.6504944353407212
+          :absolute 408972000
+          :relative 2.166876172926658
         )
-        :calibrates (2816209 2991209)
+        :calibrates (2857900 2712000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2026,10 +2026,10 @@
           )
         )
         :duration (duration
-          :absolute 129449333
-          :relative 1.644867942314871
+          :absolute 405882300
+          :relative 2.1740308384131586
         )
-        :calibrates (2872625 2992292)
+        :calibrates (2543400 2894100)
       ))
     :"jpamb.cases.Clearance.secretBranchInLoop:(II)V" ((analysis-result
         :response (response
@@ -2043,10 +2043,10 @@
           )
         )
         :duration (duration
-          :absolute 181559000
-          :relative 1.7960305170230273
+          :absolute 471501900
+          :relative 2.231497831890072
         )
-        :calibrates (2839542 2968333)
+        :calibrates (2470700 3063000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2059,10 +2059,10 @@
           )
         )
         :duration (duration
-          :absolute 191954250
-          :relative 1.8071363624807002
+          :absolute 474688900
+          :relative 2.254369428652025
         )
-        :calibrates (2964334 3021041)
+        :calibrates (2440900 2844400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2075,10 +2075,10 @@
           )
         )
         :duration (duration
-          :absolute 185797458
-          :relative 1.786163184211125
+          :absolute 491752200
+          :relative 2.272840412700286
         )
-        :calibrates (3018875 3061167)
+        :calibrates (2445700 2801600)
       ))
     :"jpamb.cases.Clearance.sequentialBranches:(II)V" ((analysis-result
         :response (response
@@ -2092,10 +2092,10 @@
           )
         )
         :duration (duration
-          :absolute 128572167
-          :relative 1.646717742663647
+          :absolute 417171400
+          :relative 2.1965363539669944
         )
-        :calibrates (2838500 2961917)
+        :calibrates (2596400 2710100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2108,10 +2108,10 @@
           )
         )
         :duration (duration
-          :absolute 187832917
-          :relative 1.7704123292239726
+          :absolute 391299100
+          :relative 2.162207993225828
         )
-        :calibrates (3017375 3356292)
+        :calibrates (2636400 2750400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2124,10 +2124,10 @@
           )
         )
         :duration (duration
-          :absolute 121889334
-          :relative 1.5952583262375861
+          :absolute 400171400
+          :relative 2.1773399204230404
         )
-        :calibrates (3145416 3045250)
+        :calibrates (2493100 2827200)
       ))
     :"jpamb.cases.Clearance.topSecretBroadcast:(I)V" ((analysis-result
         :response (response
@@ -2141,10 +2141,10 @@
           )
         )
         :duration (duration
-          :absolute 122741708
-          :relative 1.630766748997574
+          :absolute 416094700
+          :relative 2.176720254265608
         )
-        :calibrates (2822875 2921667)
+        :calibrates (2685000 2854900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2157,10 +2157,10 @@
           )
         )
         :duration (duration
-          :absolute 139079709
-          :relative 1.6184945390066974
+          :absolute 387464300
+          :relative 2.177842547355557
         )
-        :calibrates (3659500 3036250)
+        :calibrates (2503600 2641800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2173,10 +2173,10 @@
           )
         )
         :duration (duration
-          :absolute 123012583
-          :relative 1.6277043935731597
+          :absolute 407304100
+          :relative 2.1924387847645885
         )
-        :calibrates (2821125 2976834)
+        :calibrates (2508000 2722100)
       ))
     :"jpamb.cases.Compartments.explicitDominatesImplicit:(II)V" ((analysis-result
         :response (response
@@ -2190,10 +2190,10 @@
           )
         )
         :duration (duration
-          :absolute 128776833
-          :relative 1.6422758040919645
+          :absolute 421998500
+          :relative 2.197054592597542
         )
-        :calibrates (2881209 2988167)
+        :calibrates (2590200 2771300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2206,10 +2206,10 @@
           )
         )
         :duration (duration
-          :absolute 133492583
-          :relative 1.6476458296500376
+          :absolute 426144100
+          :relative 2.193576816041857
         )
-        :calibrates (3051625 2957916)
+        :calibrates (2471700 2986000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2222,10 +2222,10 @@
           )
         )
         :duration (duration
-          :absolute 131619750
-          :relative 1.655810673911847
+          :absolute 393532900
+          :relative 2.179748868795164
         )
-        :calibrates (2894000 2920875)
+        :calibrates (2489500 2713600)
       ))
     :"jpamb.cases.Compartments.implicitOutsideSink:(II)V" ((analysis-result
         :response (response
@@ -2239,10 +2239,10 @@
           )
         )
         :duration (duration
-          :absolute 128042041
-          :relative 1.6441939685045792
+          :absolute 420141400
+          :relative 2.197095722638454
         )
-        :calibrates (2840375 2969792)
+        :calibrates (2631200 2706200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2255,10 +2255,10 @@
           )
         )
         :duration (duration
-          :absolute 135726375
-          :relative 1.6522320649414453
+          :absolute 437625000
+          :relative 2.189054882963664
         )
-        :calibrates (2844333 3201584)
+        :calibrates (2773300 2890100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2271,10 +2271,10 @@
           )
         )
         :duration (duration
-          :absolute 128455875
-          :relative 1.6476651715773605
+          :absolute 409538800
+          :relative 2.1864267633574492
         )
-        :calibrates (2809250 2973292)
+        :calibrates (2689900 2642200)
       ))
     :"jpamb.cases.Compartments.implicitWithinSink:(II)V" ((analysis-result
         :response (response
@@ -2288,10 +2288,10 @@
           )
         )
         :duration (duration
-          :absolute 120764833
-          :relative 1.5913675414574704
+          :absolute 394463700
+          :relative 2.1623091985612177
         )
-        :calibrates (2882583 3306167)
+        :calibrates (2605900 2823200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2304,10 +2304,10 @@
           )
         )
         :duration (duration
-          :absolute 123592125
-          :relative 1.6253641088531212
+          :absolute 419619600
+          :relative 2.1630563173407875
         )
-        :calibrates (2894250 2962500)
+        :calibrates (2926600 2838800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2320,10 +2320,10 @@
           )
         )
         :duration (duration
-          :absolute 123866750
-          :relative 1.6151855699500475
+          :absolute 381619800
+          :relative 2.1489982773405285
         )
-        :calibrates (2911958 3097000)
+        :calibrates (2462500 2953300)
       ))
     :"jpamb.cases.Compartments.incomparableSink:(I)V" ((analysis-result
         :response (response
@@ -2337,10 +2337,10 @@
           )
         )
         :duration (duration
-          :absolute 127553833
-          :relative 1.633397338667936
+          :absolute 417766200
+          :relative 2.192976797581475
         )
-        :calibrates (2916292 3017416)
+        :calibrates (2596300 2761500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2353,10 +2353,10 @@
           )
         )
         :duration (duration
-          :absolute 127243166
-          :relative 1.623765614538391
+          :absolute 424470200
+          :relative 2.1705331381968715
         )
-        :calibrates (3004208 3047791)
+        :calibrates (2623800 3108700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2369,10 +2369,10 @@
           )
         )
         :duration (duration
-          :absolute 127882750
-          :relative 1.6390743320445307
+          :absolute 385667500
+          :relative 2.1589623213108613
         )
-        :calibrates (2901042 2970709)
+        :calibrates (2475000 2874100)
       ))
     :"jpamb.cases.Compartments.joinIsLeastUpperBound:(II)V" ((analysis-result
         :response (response
@@ -2386,10 +2386,10 @@
           )
         )
         :duration (duration
-          :absolute 123789542
-          :relative 1.6247306977243399
+          :absolute 408902600
+          :relative 2.148914981304265
         )
-        :calibrates (2883417 2991250)
+        :calibrates (2977400 2826700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2402,10 +2402,10 @@
           )
         )
         :duration (duration
-          :absolute 128677875
-          :relative 1.6268446396209346
+          :absolute 413722800
+          :relative 2.1624898195873072
         )
-        :calibrates (3052375 3024625)
+        :calibrates (2667200 3024600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2418,10 +2418,10 @@
           )
         )
         :duration (duration
-          :absolute 128043959
-          :relative 1.639193348115898
+          :absolute 396726500
+          :relative 2.16487336660455
         )
-        :calibrates (2812875 3064667)
+        :calibrates (2476900 2951200)
       ))
     :"jpamb.cases.Compartments.joinOfThree:(III)V" ((analysis-result
         :response (response
@@ -2435,10 +2435,10 @@
           )
         )
         :duration (duration
-          :absolute 126176625
-          :relative 1.6110145242048948
+          :absolute 397929000
+          :relative 2.1836812184532115
         )
-        :calibrates (3218667 2961417)
+        :calibrates (2529400 2684400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2451,10 +2451,10 @@
           )
         )
         :duration (duration
-          :absolute 134037292
-          :relative 1.66195740595504
+          :absolute 423219800
+          :relative 2.1960555552600245
         )
-        :calibrates (2816209 3022250)
+        :calibrates (2712600 2676800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2467,10 +2467,10 @@
           )
         )
         :duration (duration
-          :absolute 153892542
-          :relative 1.7172053927943947
+          :absolute 387854900
+          :relative 2.1783054580632846
         )
-        :calibrates (2908417 2994167)
+        :calibrates (2487000 2658100)
       ))
     :"jpamb.cases.Compartments.joinOfThreeToTop:(III)V" ((analysis-result
         :response (response
@@ -2484,10 +2484,10 @@
           )
         )
         :duration (duration
-          :absolute 125256625
-          :relative 1.6258127011043377
+          :absolute 387765000
+          :relative 2.178382078063808
         )
-        :calibrates (3013666 2915833)
+        :calibrates (2454600 2688400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2500,10 +2500,10 @@
           )
         )
         :duration (duration
-          :absolute 130746709
-          :relative 1.646783533645198
+          :absolute 404319300
+          :relative 2.1676050303071683
         )
-        :calibrates (2879084 3018542)
+        :calibrates (2582700 2914600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2516,10 +2516,10 @@
           )
         )
         :duration (duration
-          :absolute 119456208
-          :relative 1.6153289692466821
+          :absolute 385634000
+          :relative 2.1716866449062677
         )
-        :calibrates (2821333 2971750)
+        :calibrates (2464500 2729700)
       ))
     :"jpamb.cases.Compartments.joinOfTwo:(II)V" ((analysis-result
         :response (response
@@ -2533,10 +2533,10 @@
           )
         )
         :duration (duration
-          :absolute 121252708
-          :relative 1.6154334217405761
+          :absolute 372943800
+          :relative 2.1606553868369724
         )
-        :calibrates (2925083 2953708)
+        :calibrates (2516800 2635700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2549,10 +2549,10 @@
           )
         )
         :duration (duration
-          :absolute 119097791
-          :relative 1.6190760631594923
+          :absolute 414177100
+          :relative 2.1871271604533495
         )
-        :calibrates (2823375 2902708)
+        :calibrates (2569500 2814300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2565,10 +2565,10 @@
           )
         )
         :duration (duration
-          :absolute 121626459
-          :relative 1.6184631461224814
+          :absolute 388416700
+          :relative 2.165986471281554
         )
-        :calibrates (2886834 2969083)
+        :calibrates (2564000 2736800)
       ))
     :"jpamb.cases.Compartments.loopGuardAddsCompartment:(II)V" ((analysis-result
         :response (response
@@ -2582,10 +2582,10 @@
           )
         )
         :duration (duration
-          :absolute 162193083
-          :relative 1.7484306433114454
+          :absolute 439943000
+          :relative 2.230281136458128
         )
-        :calibrates (2833583 2955792)
+        :calibrates (2548100 2629700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2598,10 +2598,10 @@
           )
         )
         :duration (duration
-          :absolute 157768583
-          :relative 1.72174145945162
+          :absolute 446154600
+          :relative 2.235448439398482
         )
-        :calibrates (2809667 3178709)
+        :calibrates (2513600 2675200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2614,10 +2614,10 @@
           )
         )
         :duration (duration
-          :absolute 156380292
-          :relative 1.7250690711571768
+          :absolute 434413900
+          :relative 2.229468698252584
         )
-        :calibrates (2866125 3024250)
+        :calibrates (2435500 2686800)
       ))
     :"jpamb.cases.FuzzingChallenges.neutralTarget19:(II)V" ((analysis-result
         :response (response
@@ -2631,10 +2631,10 @@
           )
         )
         :duration (duration
-          :absolute 127814667
-          :relative 1.6460304999558886
+          :absolute 399337700
+          :relative 2.193439772128063
         )
-        :calibrates (2818875 2956500)
+        :calibrates (2446000 2670000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2647,10 +2647,10 @@
           )
         )
         :duration (duration
-          :absolute 125580208
-          :relative 1.6391549707454443
+          :absolute 406057600
+          :relative 2.175786654211427
         )
-        :calibrates (2829792 2935167)
+        :calibrates (2544900 2873000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2663,10 +2663,10 @@
           )
         )
         :duration (duration
-          :absolute 134084333
-          :relative 1.654338437065802
+          :absolute 388196300
+          :relative 2.136988814277874
         )
-        :calibrates (2865458 3078416)
+        :calibrates (2790100 2873500)
       ))
     :"jpamb.cases.FuzzingChallenges.neutralTarget23:(II)V" ((analysis-result
         :response (response
@@ -2680,10 +2680,10 @@
           )
         )
         :duration (duration
-          :absolute 133553583
-          :relative 1.6414150146638788
+          :absolute 398223500
+          :relative 2.188271579352612
         )
-        :calibrates (2867000 3232167)
+        :calibrates (2551000 2611800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2696,10 +2696,10 @@
           )
         )
         :duration (duration
-          :absolute 124668958
-          :relative 1.635029579028461
+          :absolute 402657500
+          :relative 2.165950673585834
         )
-        :calibrates (2806666 2971084)
+        :calibrates (2563800 2931800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2712,10 +2712,10 @@
           )
         )
         :duration (duration
-          :absolute 139319167
-          :relative 1.6732666259912579
+          :absolute 388941100
+          :relative 2.1775073016298157
         )
-        :calibrates (2931500 2981042)
+        :calibrates (2445300 2723700)
       ))
     :"jpamb.cases.FuzzingChallenges.neutralTarget31:(II)V" ((analysis-result
         :response (response
@@ -2729,10 +2729,10 @@
           )
         )
         :duration (duration
-          :absolute 126950000
-          :relative 1.618461591660795
+          :absolute 399007700
+          :relative 2.158909340124429
         )
-        :calibrates (3056917 3055333)
+        :calibrates (2587500 2947300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2745,10 +2745,10 @@
           )
         )
         :duration (duration
-          :absolute 126548375
-          :relative 1.6383543308840869
+          :absolute 397596100
+          :relative 2.1680300993528103
         )
-        :calibrates (2889291 2930833)
+        :calibrates (2549500 2851100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2761,10 +2761,10 @@
           )
         )
         :duration (duration
-          :absolute 132169875
-          :relative 1.6135042672082724
+          :absolute 394748300
+          :relative 2.191657567503357
         )
-        :calibrates (2895750 3540875)
+        :calibrates (2499200 2578800)
       ))
     :"jpamb.cases.FuzzingChallenges.neutralTargetSafe:(II)V" ((analysis-result
         :response (response
@@ -2778,10 +2778,10 @@
           )
         )
         :duration (duration
-          :absolute 121927250
-          :relative 1.6300036813491587
+          :absolute 390019100
+          :relative 2.1694819489297177
         )
-        :calibrates (2808500 2907959)
+        :calibrates (2522200 2757800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2794,10 +2794,10 @@
           )
         )
         :duration (duration
-          :absolute 124737459
-          :relative 1.619660465569305
+          :absolute 376275500
+          :relative 2.1598399453773562
         )
-        :calibrates (2864042 3125125)
+        :calibrates (2626300 2582000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2810,10 +2810,10 @@
           )
         )
         :duration (duration
-          :absolute 157825375
-          :relative 1.7036512257383543
+          :absolute 388167700
+          :relative 2.157567171734972
         )
-        :calibrates (3250333 2995000)
+        :calibrates (2665800 2735300)
       ))
     :"jpamb.cases.FuzzingChallenges.opaquePair17:(III)V" ((analysis-result
         :response (response
@@ -2827,10 +2827,10 @@
           )
         )
         :duration (duration
-          :absolute 137319000
-          :relative 1.6698451697296564
+          :absolute 403083000
+          :relative 2.1961209055275637
         )
-        :calibrates (2855583 3018167)
+        :calibrates (2481700 2650500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2843,10 +2843,10 @@
           )
         )
         :duration (duration
-          :absolute 160282333
-          :relative 1.734711046948854
+          :absolute 392655900
+          :relative 2.189229708527015
         )
-        :calibrates (2907500 2997292)
+        :calibrates (2455100 2624300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2859,10 +2859,10 @@
           )
         )
         :duration (duration
-          :absolute 131135000
-          :relative 1.6568521112774979
+          :absolute 402240700
+          :relative 2.182651838283386
         )
-        :calibrates (2810125 2969458)
+        :calibrates (2499900 2782900)
       ))
     :"jpamb.cases.FuzzingChallenges.opaquePair29:(III)V" ((analysis-result
         :response (response
@@ -2876,10 +2876,10 @@
           )
         )
         :duration (duration
-          :absolute 134880959
-          :relative 1.6615818220881526
+          :absolute 415857200
+          :relative 2.2112389746197603
         )
-        :calibrates (2970875 2909416)
+        :calibrates (2429700 2684000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2892,10 +2892,10 @@
           )
         )
         :duration (duration
-          :absolute 131902666
-          :relative 1.6548210487829973
+          :absolute 403335000
+          :relative 2.170187856027052
         )
-        :calibrates (2866084 2974584)
+        :calibrates (2661200 2790200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2908,10 +2908,10 @@
           )
         )
         :duration (duration
-          :absolute 130636708
-          :relative 1.633781341971009
+          :absolute 380847900
+          :relative 2.170615705811627
         )
-        :calibrates (3048875 3022875)
+        :calibrates (2465600 2676800)
       ))
     :"jpamb.cases.FuzzingChallenges.opaquePair53:(III)V" ((analysis-result
         :response (response
@@ -2925,10 +2925,10 @@
           )
         )
         :duration (duration
-          :absolute 129283583
-          :relative 1.6426947581794007
+          :absolute 425219200
+          :relative 2.197056125023707
         )
-        :calibrates (2913333 2973458)
+        :calibrates (2491700 2910700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2941,10 +2941,10 @@
           )
         )
         :duration (duration
-          :absolute 130911250
-          :relative 1.6398104783488148
+          :absolute 399423600
+          :relative 2.1732341123799075
         )
-        :calibrates (2986042 3014583)
+        :calibrates (2594100 2766700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2957,10 +2957,10 @@
           )
         )
         :duration (duration
-          :absolute 130720958
-          :relative 1.6544216877932707
+          :absolute 394433500
+          :relative 2.1882940218647313
         )
-        :calibrates (2814792 2978875)
+        :calibrates (2458400 2655000)
       ))
     :"jpamb.cases.FuzzingChallenges.opaquePairSafe:(III)V" ((analysis-result
         :response (response
@@ -2974,10 +2974,10 @@
           )
         )
         :duration (duration
-          :absolute 121158084
-          :relative 1.6056766126342388
+          :absolute 403418000
+          :relative 2.172850088341989
         )
-        :calibrates (3051833 2955833)
+        :calibrates (2486200 2933000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -2990,10 +2990,10 @@
           )
         )
         :duration (duration
-          :absolute 122583709
-          :relative 1.6287795452429126
+          :absolute 384808300
+          :relative 2.181634960003029
         )
-        :calibrates (2815750 2947709)
+        :calibrates (2437300 2628400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3006,10 +3006,10 @@
           )
         )
         :duration (duration
-          :absolute 121998000
-          :relative 1.613422651743364
+          :absolute 380122500
+          :relative 2.1611170077870283
         )
-        :calibrates (2905333 3037042)
+        :calibrates (2519200 2726900)
       ))
     :"jpamb.cases.FuzzingChallenges.productTarget1031:(II)V" ((analysis-result
         :response (response
@@ -3023,10 +3023,10 @@
           )
         )
         :duration (duration
-          :absolute 132945791
-          :relative 1.6548873553980328
+          :absolute 415373200
+          :relative 2.2065831665774245
         )
-        :calibrates (2812125 3073834)
+        :calibrates (2501600 2661200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3039,10 +3039,10 @@
           )
         )
         :duration (duration
-          :absolute 129709459
-          :relative 1.6269694401089922
+          :absolute 387634700
+          :relative 2.1669174346146827
         )
-        :calibrates (3061333 3062625)
+        :calibrates (2609200 2669600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3055,10 +3055,10 @@
           )
         )
         :duration (duration
-          :absolute 135569292
-          :relative 1.668900017585265
+          :absolute 397557100
+          :relative 2.17609628416069
         )
-        :calibrates (2856333 2955208)
+        :calibrates (2587500 2713200)
       ))
     :"jpamb.cases.FuzzingChallenges.productTarget257:(II)V" ((analysis-result
         :response (response
@@ -3072,10 +3072,10 @@
           )
         )
         :duration (duration
-          :absolute 190059333
-          :relative 1.8083102585901891
+          :absolute 402190700
+          :relative 2.180801191687771
         )
-        :calibrates (2988167 2922125)
+        :calibrates (2461500 2843200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3088,10 +3088,10 @@
           )
         )
         :duration (duration
-          :absolute 130375458
-          :relative 1.6455916218204143
+          :absolute 404733700
+          :relative 2.2023441998327518
         )
-        :calibrates (2917292 2979750)
+        :calibrates (2443300 2636600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3104,10 +3104,10 @@
           )
         )
         :duration (duration
-          :absolute 137722416
-          :relative 1.6659679564871768
+          :absolute 401120300
+          :relative 2.1815309073984706
         )
-        :calibrates (2878542 3065292)
+        :calibrates (2491600 2790100)
       ))
     :"jpamb.cases.FuzzingChallenges.productTarget509:(II)V" ((analysis-result
         :response (response
@@ -3121,10 +3121,10 @@
           )
         )
         :duration (duration
-          :absolute 131615250
-          :relative 1.6487670993826569
+          :absolute 410443000
+          :relative 2.175042878796668
         )
-        :calibrates (2864750 3045000)
+        :calibrates (2526600 2959200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3137,10 +3137,10 @@
           )
         )
         :duration (duration
-          :absolute 134405083
-          :relative 1.655309025201726
+          :absolute 394941300
+          :relative 2.1860421313685605
         )
-        :calibrates (2873000 3071792)
+        :calibrates (2443700 2702900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3153,10 +3153,10 @@
           )
         )
         :duration (duration
-          :absolute 173660500
-          :relative 1.7794110406832813
+          :absolute 394599900
+          :relative 2.1647208303152956
         )
-        :calibrates (2810333 2961583)
+        :calibrates (2623100 2777800)
       ))
     :"jpamb.cases.FuzzingChallenges.productTargetSafe:(II)V" ((analysis-result
         :response (response
@@ -3170,10 +3170,10 @@
           )
         )
         :duration (duration
-          :absolute 129318250
-          :relative 1.6345234365059385
+          :absolute 398906700
+          :relative 2.1739292418015665
         )
-        :calibrates (2916167 3084042)
+        :calibrates (2587100 2758200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3186,10 +3186,10 @@
           )
         )
         :duration (duration
-          :absolute 180693708
-          :relative 1.7862049570820804
+          :absolute 387887200
+          :relative 2.160028125308341
         )
-        :calibrates (2914708 2997750)
+        :calibrates (2739300 2627400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3202,10 +3202,10 @@
           )
         )
         :duration (duration
-          :absolute 119255750
-          :relative 1.610248348797397
+          :absolute 392608900
+          :relative 2.124771625593272
         )
-        :calibrates (2915333 2936083)
+        :calibrates (2610700 3280700)
       ))
     :"jpamb.cases.FuzzingChallenges.stagedMask3:(IIII)V" ((analysis-result
         :response (response
@@ -3219,10 +3219,10 @@
           )
         )
         :duration (duration
-          :absolute 142119584
-          :relative 1.669944092438868
+          :absolute 385703000
+          :relative 2.161395871173793
         )
-        :calibrates (2991333 3086375)
+        :calibrates (2482400 2837300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3235,10 +3235,10 @@
           )
         )
         :duration (duration
-          :absolute 130979917
-          :relative 1.646200448225934
+          :absolute 397798700
+          :relative 2.1734287033115334
         )
-        :calibrates (2980792 2935291)
+        :calibrates (2622800 2713800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3251,10 +3251,10 @@
           )
         )
         :duration (duration
-          :absolute 126378667
-          :relative 1.641967211177191
+          :absolute 393629400
+          :relative 2.177848406759729
         )
-        :calibrates (2806833 2957334)
+        :calibrates (2580300 2646900)
       ))
     :"jpamb.cases.FuzzingChallenges.stagedMask4:(IIII)V" ((analysis-result
         :response (response
@@ -3268,10 +3268,10 @@
           )
         )
         :duration (duration
-          :absolute 131057042
-          :relative 1.652015568076263
+          :absolute 402970100
+          :relative 2.17850138830437
         )
-        :calibrates (2854541 2986292)
+        :calibrates (2569500 2773700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3284,10 +3284,10 @@
           )
         )
         :duration (duration
-          :absolute 124994916
-          :relative 1.63518130405479
+          :absolute 395413700
+          :relative 2.1689412265292214
         )
-        :calibrates (2809208 2981625)
+        :calibrates (2472500 2887200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3300,10 +3300,10 @@
           )
         )
         :duration (duration
-          :absolute 124894042
-          :relative 1.6310101641208383
+          :absolute 402120100
+          :relative 2.189015109351691
         )
-        :calibrates (2862292 2979708)
+        :calibrates (2510600 2693800)
       ))
     :"jpamb.cases.FuzzingChallenges.stagedMask5:(IIII)V" ((analysis-result
         :response (response
@@ -3317,10 +3317,10 @@
           )
         )
         :duration (duration
-          :absolute 135641792
-          :relative 1.6602070709620773
+          :absolute 397506400
+          :relative 2.1588286042382703
         )
-        :calibrates (2953792 2978417)
+        :calibrates (2629400 2885600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3333,10 +3333,10 @@
           )
         )
         :duration (duration
-          :absolute 124875875
-          :relative 1.6317593167519866
+          :absolute 399882200
+          :relative 2.1736433583455512
         )
-        :calibrates (2843958 2987125)
+        :calibrates (2577400 2784500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3349,10 +3349,10 @@
           )
         )
         :duration (duration
-          :absolute 127759709
-          :relative 1.6408344803413815
+          :absolute 397729400
+          :relative 2.1316541755131753
         )
-        :calibrates (2863375 2979000)
+        :calibrates (3278400 2596000)
       ))
     :"jpamb.cases.FuzzingChallenges.stagedMaskSafe:(IIII)V" ((analysis-result
         :response (response
@@ -3366,10 +3366,10 @@
           )
         )
         :duration (duration
-          :absolute 136083209
-          :relative 1.6573049902090586
+          :absolute 388936100
+          :relative 2.092216180118861
         )
-        :calibrates (3053042 2938375)
+        :calibrates (2497400 3793200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3382,10 +3382,10 @@
           )
         )
         :duration (duration
-          :absolute 118354708
-          :relative 1.608882401911813
+          :absolute 386663900
+          :relative 2.178542660998282
         )
-        :calibrates (2867166 2958333)
+        :calibrates (2454600 2671900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3398,10 +3398,10 @@
           )
         )
         :duration (duration
-          :absolute 122195959
-          :relative 1.615502288367811
+          :absolute 381021400
+          :relative 2.1598886492420415
         )
-        :calibrates (2908292 3015292)
+        :calibrates (2478600 2794800)
       ))
     :"jpamb.cases.Hospital.adminCombinesDepartments:(II)V" ((analysis-result
         :response (response
@@ -3415,10 +3415,10 @@
           )
         )
         :duration (duration
-          :absolute 138827917
-          :relative 1.6622602457889313
+          :absolute 393494800
+          :relative 2.135207349712662
         )
-        :calibrates (2978666 3064250)
+        :calibrates (3156200 2608300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3431,10 +3431,10 @@
           )
         )
         :duration (duration
-          :absolute 121689125
-          :relative 1.6159484181808497
+          :absolute 447934300
+          :relative 2.1806494856427636
         )
-        :calibrates (2860708 3032250)
+        :calibrates (2636100 3274000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3447,10 +3447,10 @@
           )
         )
         :duration (duration
-          :absolute 128201667
-          :relative 1.6136172980560566
+          :absolute 385280000
+          :relative 2.1590700591953973
         )
-        :calibrates (2971875 3269875)
+        :calibrates (2589200 2753200)
       ))
     :"jpamb.cases.Hospital.combinedToOneDepartment:(II)V" ((analysis-result
         :response (response
@@ -3464,10 +3464,10 @@
           )
         )
         :duration (duration
-          :absolute 140255000
-          :relative 1.6685894131547852
+          :absolute 393477300
+          :relative 2.160806068379903
         )
-        :calibrates (2867125 3149583)
+        :calibrates (2662600 2771700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3480,10 +3480,10 @@
           )
         )
         :duration (duration
-          :absolute 127049791
-          :relative 1.605792743676717
+          :absolute 416775200
+          :relative 2.1628682035298152
         )
-        :calibrates (2957583 3340541)
+        :calibrates (2722800 3006000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3496,10 +3496,10 @@
           )
         )
         :duration (duration
-          :absolute 140465333
-          :relative 1.6723066698186582
+          :absolute 397739700
+          :relative 2.146104778696901
         )
-        :calibrates (2950416 3023959)
+        :calibrates (3005600 2676700)
       ))
     :"jpamb.cases.Hospital.compartmentLeak:(I)V" ((analysis-result
         :response (response
@@ -3513,10 +3513,10 @@
           )
         )
         :duration (duration
-          :absolute 133826541
-          :relative 1.6472729424168926
+          :absolute 390588800
+          :relative 2.175845377075921
         )
-        :calibrates (3122125 2907625)
+        :calibrates (2577900 2632900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3529,10 +3529,10 @@
           )
         )
         :duration (duration
-          :absolute 126498292
-          :relative 1.6210901035081007
+          :absolute 416421600
+          :relative 2.190346403593518
         )
-        :calibrates (2858209 3195542)
+        :calibrates (2499800 2873200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3545,10 +3545,10 @@
           )
         )
         :duration (duration
-          :absolute 122773958
-          :relative 1.616547844219379
+          :absolute 385051200
+          :relative 2.127145065819601
         )
-        :calibrates (2994875 2942417)
+        :calibrates (2662800 3083700)
       ))
     :"jpamb.cases.Hospital.deadBranchLeak:(I)V" ((analysis-result
         :response (response
@@ -3562,10 +3562,10 @@
           )
         )
         :duration (duration
-          :absolute 128286958
-          :relative 1.649447160431177
+          :absolute 392553400
+          :relative 2.1910357852729008
         )
-        :calibrates (2828916 2922375)
+        :calibrates (2438400 2618600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3578,10 +3578,10 @@
           )
         )
         :duration (duration
-          :absolute 125487458
-          :relative 1.6144132713556936
+          :absolute 412091900
+          :relative 2.186397686553048
         )
-        :calibrates (3080541 3017875)
+        :calibrates (2594700 2771000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3594,10 +3594,10 @@
           )
         )
         :duration (duration
-          :absolute 120653500
-          :relative 1.6229524567980194
+          :absolute 374167000
+          :relative 2.1611176540461865
         )
-        :calibrates (2829917 2919416)
+        :calibrates (2479500 2684400)
       ))
     :"jpamb.cases.Hospital.implicitCompartmentLeak:(I)V" ((analysis-result
         :response (response
@@ -3611,10 +3611,10 @@
           )
         )
         :duration (duration
-          :absolute 133337708
-          :relative 1.6624613249511746
+          :absolute 393885000
+          :relative 2.18365716398946
         )
-        :calibrates (2851834 2949417)
+        :calibrates (2548300 2612800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3627,10 +3627,10 @@
           )
         )
         :duration (duration
-          :absolute 128062250
-          :relative 1.6303752298373306
+          :absolute 422399800
+          :relative 2.202404088098398
         )
-        :calibrates (2950375 3048584)
+        :calibrates (2494600 2806300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3643,10 +3643,10 @@
           )
         )
         :duration (duration
-          :absolute 129365708
-          :relative 1.6493212955415453
+          :absolute 391847900
+          :relative 2.164796411865963
         )
-        :calibrates (2847500 2953834)
+        :calibrates (2476000 2886300)
       ))
     :"jpamb.cases.Hospital.oncologyOnly:(II)V" ((analysis-result
         :response (response
@@ -3660,10 +3660,10 @@
           )
         )
         :duration (duration
-          :absolute 129790542
-          :relative 1.6443605633302467
+          :absolute 376635400
+          :relative 2.164183615164759
         )
-        :calibrates (2927125 2960125)
+        :calibrates (2428000 2733400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3676,10 +3676,10 @@
           )
         )
         :duration (duration
-          :absolute 121420000
-          :relative 1.6180560578371368
+          :absolute 408415700
+          :relative 2.1994406418247543
         )
-        :calibrates (2917292 2934167)
+        :calibrates (2537600 2622900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3692,10 +3692,10 @@
           )
         )
         :duration (duration
-          :absolute 123485292
-          :relative 1.6277377655006942
+          :absolute 383151300
+          :relative 2.1671210036562805
         )
-        :calibrates (2828500 2991292)
+        :calibrates (2448700 2766600)
       ))
     :"jpamb.cases.Hospital.process:(II)V" ((analysis-result
         :response (response
@@ -3709,10 +3709,10 @@
           )
         )
         :duration (duration
-          :absolute 134619167
-          :relative 1.6440039306372174
+          :absolute 401745400
+          :relative 2.187418576537086
         )
-        :calibrates (3004750 3106541)
+        :calibrates (2441800 2776900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3725,10 +3725,10 @@
           )
         )
         :duration (duration
-          :absolute 125927750
-          :relative 1.6381729485172478
+          :absolute 391392700
+          :relative 2.177915070700645
         )
-        :calibrates (2817291 2976709)
+        :calibrates (2491200 2705500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3741,10 +3741,10 @@
           )
         )
         :duration (duration
-          :absolute 126269459
-          :relative 1.6339523496514197
+          :absolute 392904800
+          :relative 2.1751911171115434
         )
-        :calibrates (2873375 2993083)
+        :calibrates (2588300 2661300)
       ))
     :"jpamb.cases.Hospital.psychSessionCount:(I)V" ((analysis-result
         :response (response
@@ -3758,10 +3758,10 @@
           )
         )
         :duration (duration
-          :absolute 662345000
-          :relative 2.350722804869114
+          :absolute 1078565500
+          :relative 2.610437267817083
         )
-        :calibrates (2996791 2910542)
+        :calibrates (2499400 2790400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3774,10 +3774,10 @@
           )
         )
         :duration (duration
-          :absolute 624002417
-          :relative 2.3332814781586535
+          :absolute 1087903500
+          :relative 2.6047443282698803
         )
-        :calibrates (2829459 2963958)
+        :calibrates (2464600 2941400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3790,10 +3790,10 @@
           )
         )
         :duration (duration
-          :absolute 621248750
-          :relative 2.33182012816433
+          :absolute 1088345400
+          :relative 2.601463993728747
         )
-        :calibrates (2822333 2964959)
+        :calibrates (2453400 2995800)
       ))
     :"jpamb.cases.Hospital.publicRiskScore:(I)I" ((analysis-result
         :response (response
@@ -3807,10 +3807,10 @@
           )
         )
         :duration (duration
-          :absolute 133472958
-          :relative 1.6664408189572482
+          :absolute 381172700
+          :relative 2.146082121733008
         )
-        :calibrates (2818167 2936000)
+        :calibrates (2473900 2972000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3823,10 +3823,10 @@
           )
         )
         :duration (duration
-          :absolute 121312375
-          :relative 1.613114956358726
+          :absolute 389866400
+          :relative 2.139597680607368
         )
-        :calibrates (2890625 3022542)
+        :calibrates (2767600 2886300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3839,10 +3839,10 @@
           )
         )
         :duration (duration
-          :absolute 121055167
-          :relative 1.6158934326522016
+          :absolute 425800900
+          :relative 2.1499624741110273
         )
-        :calibrates (2882416 2980584)
+        :calibrates (2870400 3159000)
       ))
     :"jpamb.cases.Hospital.sameValueBothBranches:(I)V" ((analysis-result
         :response (response
@@ -3856,10 +3856,10 @@
           )
         )
         :duration (duration
-          :absolute 129366834
-          :relative 1.608245041439198
+          :absolute 386941900
+          :relative 2.1767420513436893
         )
-        :calibrates (3128875 3248000)
+        :calibrates (2544400 2607100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3872,10 +3872,10 @@
           )
         )
         :duration (duration
-          :absolute 122673292
-          :relative 1.6252676407518607
+          :absolute 393231000
+          :relative 2.1800503942168463
         )
-        :calibrates (2857500 2957000)
+        :calibrates (2484600 2710900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3888,10 +3888,10 @@
           )
         )
         :duration (duration
-          :absolute 128405791
-          :relative 1.642718652159895
+          :absolute 430284300
+          :relative 2.205094362017618
         )
-        :calibrates (2868125 2978375)
+        :calibrates (2579500 2787000)
       ))
     :"jpamb.cases.InfoFlow.deadBranchLeak:(I)V" ((analysis-result
         :response (response
@@ -3905,10 +3905,10 @@
           )
         )
         :duration (duration
-          :absolute 126342375
-          :relative 1.6026156136591854
+          :absolute 387734500
+          :relative 2.154940604538276
         )
-        :calibrates (3064375 3244667)
+        :calibrates (2460400 2967400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3921,10 +3921,10 @@
           )
         )
         :duration (duration
-          :absolute 119314417
-          :relative 1.610248538826916
+          :absolute 387771500
+          :relative 2.1472264392869347
         )
-        :calibrates (2876667 2977625)
+        :calibrates (2672200 2853400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3937,10 +3937,10 @@
           )
         )
         :duration (duration
-          :absolute 120331542
-          :relative 1.6149904583044339
+          :absolute 409841700
+          :relative 2.2010216887507466
         )
-        :calibrates (2809958 3030125)
+        :calibrates (2464300 2695400)
       ))
     :"jpamb.cases.InfoFlow.explicitLeak:(I)V" ((analysis-result
         :response (response
@@ -3954,10 +3954,10 @@
           )
         )
         :duration (duration
-          :absolute 156771833
-          :relative 1.7223775904294172
+          :absolute 391088700
+          :relative 2.178598384608976
         )
-        :calibrates (3003333 2938500)
+        :calibrates (2519700 2664800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3970,10 +3970,10 @@
           )
         )
         :duration (duration
-          :absolute 122404500
-          :relative 1.6170164895568135
+          :absolute 387966500
+          :relative 2.1501174179440126
         )
-        :calibrates (2862250 3050791)
+        :calibrates (2624700 2867000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -3986,10 +3986,10 @@
           )
         )
         :duration (duration
-          :absolute 122233041
-          :relative 1.6228418702857506
+          :absolute 403281800
+          :relative 2.1278797810732577
         )
-        :calibrates (2859750 2966334)
+        :calibrates (2483100 3525300)
       ))
     :"jpamb.cases.InfoFlow.explicitSafe:(I)V" ((analysis-result
         :response (response
@@ -4003,10 +4003,10 @@
           )
         )
         :duration (duration
-          :absolute 125383125
-          :relative 1.6220174662917353
+          :absolute 390824800
+          :relative 2.161568402420821
         )
-        :calibrates (3006084 2981500)
+        :calibrates (2540100 2848100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4019,10 +4019,10 @@
           )
         )
         :duration (duration
-          :absolute 119950875
-          :relative 1.6186131270005655
+          :absolute 391453300
+          :relative 2.1559926572150654
         )
-        :calibrates (2823333 2949916)
+        :calibrates (2656300 2810300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4035,10 +4035,10 @@
           )
         )
         :duration (duration
-          :absolute 128562125
-          :relative 1.6279601833889927
+          :absolute 415928400
+          :relative 2.166979003130687
         )
-        :calibrates (2934083 3121875)
+        :calibrates (2653300 3010000)
       ))
     :"jpamb.cases.InfoFlow.implicitLeak:(Z)V" ((analysis-result
         :response (response
@@ -4052,10 +4052,10 @@
           )
         )
         :duration (duration
-          :absolute 132891042
-          :relative 1.6409675531577783
+          :absolute 412272800
+          :relative 2.179220934132723
         )
-        :calibrates (3013958 3061208)
+        :calibrates (2567600 2889900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4068,10 +4068,10 @@
           )
         )
         :duration (duration
-          :absolute 131430000
-          :relative 1.6511880701960946
+          :absolute 389998700
+          :relative 2.1659203715150475
         )
-        :calibrates (2806834 3061792)
+        :calibrates (2495400 2827800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4084,10 +4084,10 @@
           )
         )
         :duration (duration
-          :absolute 144572834
-          :relative 1.676998873596061
+          :absolute 421103100
+          :relative 2.213973971442065
         )
-        :calibrates (3047166 3035834)
+        :calibrates (2530400 2615300)
       ))
     :"jpamb.cases.InfoFlow.implicitReturn:(I)I" ((analysis-result
         :response (response
@@ -4101,10 +4101,10 @@
           )
         )
         :duration (duration
-          :absolute 143155167
-          :relative 1.6859881035569921
+          :absolute 404407600
+          :relative 2.1763411207254157
         )
-        :calibrates (2861875 3038083)
+        :calibrates (2528500 2860500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4117,10 +4117,10 @@
           )
         )
         :duration (duration
-          :absolute 158683000
-          :relative 1.7146079839143535
+          :absolute 384522100
+          :relative 2.1710183079652077
         )
-        :calibrates (3191708 2931125)
+        :calibrates (2456000 2731200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4133,10 +4133,10 @@
           )
         )
         :duration (duration
-          :absolute 124434500
-          :relative 1.6318600810566293
+          :absolute 393350400
+          :relative 2.175691651748585
         )
-        :calibrates (2860542 2948583)
+        :calibrates (2461500 2788000)
       ))
     :"jpamb.cases.InfoFlow.launderedThroughArithmetic:(I)V" ((analysis-result
         :response (response
@@ -4150,10 +4150,10 @@
           )
         )
         :duration (duration
-          :absolute 130525417
-          :relative 1.6508859002114105
+          :absolute 408968600
+          :relative 2.186237263683005
         )
-        :calibrates (2911208 2921083)
+        :calibrates (2618900 2708100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4166,10 +4166,10 @@
           )
         )
         :duration (duration
-          :absolute 133813417
-          :relative 1.6550703471354988
+          :absolute 392692800
+          :relative 2.172383214499413
         )
-        :calibrates (2934084 2987792)
+        :calibrates (2657400 2623400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4182,10 +4182,10 @@
           )
         )
         :duration (duration
-          :absolute 125909875
-          :relative 1.6311035476880076
+          :absolute 397798700
+          :relative 2.1430999646629
         )
-        :calibrates (2922000 2966250)
+        :calibrates (2490700 3231900)
       ))
     :"jpamb.cases.InfoFlow.loopCountLeak:(I)V" ((analysis-result
         :response (response
@@ -4199,10 +4199,10 @@
           )
         )
         :duration (duration
-          :absolute 615420917
-          :relative 2.3263439178308745
+          :absolute 1077018400
+          :relative 2.604810051564787
         )
-        :calibrates (2819667 2986083)
+        :calibrates (2703600 2647500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4215,10 +4215,10 @@
           )
         )
         :duration (duration
-          :absolute 612488083
-          :relative 2.320532726308039
+          :absolute 1085930100
+          :relative 2.6231649536498804
         )
-        :calibrates (2851084 3004833)
+        :calibrates (2451500 2720600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4231,10 +4231,10 @@
           )
         )
         :duration (duration
-          :absolute 632181958
-          :relative 2.32971239650064
+          :absolute 1117983800
+          :relative 2.606238046197632
         )
-        :calibrates (2924875 2992917)
+        :calibrates (2605200 2931200)
       ))
     :"jpamb.cases.InfoFlow.loopThenConstant:(I)V" ((analysis-result
         :response (response
@@ -4248,10 +4248,10 @@
           )
         )
         :duration (duration
-          :absolute 122345625
-          :relative 1.6271008950913575
+          :absolute 389747800
+          :relative 2.1888836356556327
         )
-        :calibrates (2813834 2960708)
+        :calibrates (2430800 2615000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4264,10 +4264,10 @@
           )
         )
         :duration (duration
-          :absolute 123318708
-          :relative 1.6158179523273464
+          :absolute 370954700
+          :relative 2.166329119301515
         )
-        :calibrates (2961792 3011875)
+        :calibrates (2458300 2600200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4280,10 +4280,10 @@
           )
         )
         :duration (duration
-          :absolute 125122958
-          :relative 1.6296764447956247
+          :absolute 388697400
+          :relative 2.156618306992621
         )
-        :calibrates (2868875 3001834)
+        :calibrates (2668100 2752200)
       ))
     :"jpamb.cases.InfoFlow.overwrittenBeforeSink:(I)V" ((analysis-result
         :response (response
@@ -4297,10 +4297,10 @@
           )
         )
         :duration (duration
-          :absolute 128839875
-          :relative 1.6467795685591586
+          :absolute 382100000
+          :relative 2.160088090572399
         )
-        :calibrates (2864917 2946750)
+        :calibrates (2443600 2842300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4313,10 +4313,10 @@
           )
         )
         :duration (duration
-          :absolute 117354709
-          :relative 1.6080895671348758
+          :absolute 380361100
+          :relative 2.144303971687145
         )
-        :calibrates (2858875 2927958)
+        :calibrates (2431100 3025500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4329,10 +4329,10 @@
           )
         )
         :duration (duration
-          :absolute 116291125
-          :relative 1.5996001727102118
+          :absolute 380538100
+          :relative 2.1523443840670335
         )
-        :calibrates (2887750 2959833)
+        :calibrates (2494500 2864500)
       ))
     :"jpamb.cases.InfoFlow.pcRestoredAfterBranch:(I)V" ((analysis-result
         :response (response
@@ -4346,10 +4346,10 @@
           )
         )
         :duration (duration
-          :absolute 132899625
-          :relative 1.6600601243176878
+          :absolute 468355600
+          :relative 2.240718508966123
         )
-        :calibrates (2883541 2930708)
+        :calibrates (2527100 2854200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4362,10 +4362,10 @@
           )
         )
         :duration (duration
-          :absolute 127450334
-          :relative 1.6407799730256518
+          :absolute 387687400
+          :relative 2.139227049019209
         )
-        :calibrates (2806375 3022584)
+        :calibrates (2558100 3069000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4378,10 +4378,10 @@
           )
         )
         :duration (duration
-          :absolute 121134042
-          :relative 1.6114704367597634
+          :absolute 422085000
+          :relative 2.193883373929489
         )
-        :calibrates (2866500 3060375)
+        :calibrates (2525600 2876300)
       ))
     :"jpamb.cases.InfoFlow.sinkUnderSecretBranch:(Z)V" ((analysis-result
         :response (response
@@ -4395,10 +4395,10 @@
           )
         )
         :duration (duration
-          :absolute 129380375
-          :relative 1.634045030249722
+          :absolute 382014500
+          :relative 2.1684448504002587
         )
-        :calibrates (2939083 3070625)
+        :calibrates (2452700 2731300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4411,10 +4411,10 @@
           )
         )
         :duration (duration
-          :absolute 120772542
-          :relative 1.6104626295854272
+          :absolute 385364500
+          :relative 2.182596718892236
         )
-        :calibrates (2964708 2958208)
+        :calibrates (2453000 2608800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4427,10 +4427,10 @@
           )
         )
         :duration (duration
-          :absolute 126537542
-          :relative 1.6223742630748164
+          :absolute 395306500
+          :relative 2.176037978903812
         )
-        :calibrates (3028500 3009250)
+        :calibrates (2610400 2661000)
       ))
     :"jpamb.cases.PrecisionBenchmarks.bitwiseMaskBoundSafe:(II)V" ((analysis-result
         :response (response
@@ -4444,10 +4444,10 @@
           )
         )
         :duration (duration
-          :absolute 132852333
-          :relative 1.6355182041119019
+          :absolute 385909600
+          :relative 2.1778047605317723
         )
-        :calibrates (3209250 2940833)
+        :calibrates (2456000 2669200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4460,10 +4460,10 @@
           )
         )
         :duration (duration
-          :absolute 129938125
-          :relative 1.646430751707104
+          :absolute 399155100
+          :relative 2.1843098616180554
         )
-        :calibrates (2864208 3001708)
+        :calibrates (2535200 2687100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4476,10 +4476,10 @@
           )
         )
         :duration (duration
-          :absolute 135308584
-          :relative 1.658139570051221
+          :absolute 405484300
+          :relative 2.183427236410255
         )
-        :calibrates (2995125 2950750)
+        :calibrates (2529800 2786100)
       ))
     :"jpamb.cases.PrecisionBenchmarks.bitwiseOrNonZeroSafe:(II)V" ((analysis-result
         :response (response
@@ -4493,10 +4493,10 @@
           )
         )
         :duration (duration
-          :absolute 128526250
-          :relative 1.6414423311826178
+          :absolute 398600400
+          :relative 2.1664480917662106
         )
-        :calibrates (2849333 3019875)
+        :calibrates (2467000 2967000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4509,10 +4509,10 @@
           )
         )
         :duration (duration
-          :absolute 127036375
-          :relative 1.6399325118041563
+          :absolute 394756200
+          :relative 2.1883180772949253
         )
-        :calibrates (2892708 2928667)
+        :calibrates (2497900 2619400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4525,10 +4525,10 @@
           )
         )
         :duration (duration
-          :absolute 130044625
-          :relative 1.6529285085522907
+          :absolute 397102600
+          :relative 2.1742252276735115
         )
-        :calibrates (2808875 2974667)
+        :calibrates (2675400 2642100)
       ))
     :"jpamb.cases.PrecisionBenchmarks.contradictoryRangeSafe:(II)V" ((analysis-result
         :response (response
@@ -4542,10 +4542,10 @@
           )
         )
         :duration (duration
-          :absolute 130659625
-          :relative 1.6496970227212857
+          :absolute 389274000
+          :relative 2.162436716563333
         )
-        :calibrates (2886334 2967958)
+        :calibrates (2603900 2752200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4558,10 +4558,10 @@
           )
         )
         :duration (duration
-          :absolute 127235167
-          :relative 1.6449163522342494
+          :absolute 391032200
+          :relative 2.1708718830507316
         )
-        :calibrates (2851958 2912000)
+        :calibrates (2454000 2822800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4574,10 +4574,10 @@
           )
         )
         :duration (duration
-          :absolute 140583667
-          :relative 1.6767990754184887
+          :absolute 384348300
+          :relative 2.152052248953518
         )
-        :calibrates (2829667 3088208)
+        :calibrates (2458600 2957700)
       ))
     :"jpamb.cases.PrecisionBenchmarks.correlatedBranchSafe:(II)V" ((analysis-result
         :response (response
@@ -4591,10 +4591,10 @@
           )
         )
         :duration (duration
-          :absolute 133963250
-          :relative 1.6557947731887532
+          :absolute 401228100
+          :relative 2.1689422040119815
         )
-        :calibrates (2859584 3059042)
+        :calibrates (2456300 2982200)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4607,10 +4607,10 @@
           )
         )
         :duration (duration
-          :absolute 132717667
-          :relative 1.654839993939914
+          :absolute 394227600
+          :relative 2.173477362536445
         )
-        :calibrates (2876625 2999875)
+        :calibrates (2518100 2770000)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4623,108 +4623,108 @@
           )
         )
         :duration (duration
-          :absolute 159733291
-          :relative 1.7335213113733428
+          :absolute 399164400
+          :relative 2.182858798042053
         )
-        :calibrates (2921083 2979625)
+        :calibrates (2545700 2694200)
       ))
     :"jpamb.cases.PrecisionBenchmarks.helperPassthroughLeak:(I)V" ((analysis-result
         :response (response
           :predictions (
-            :* not-found
+            :* -0.0
             :"assertion error" syntactic-deep-leak
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok partial-ok
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 133083167
-          :relative 1.6583407451457315
+          :absolute 392198700
+          :relative 2.1747161378734092
         )
-        :calibrates (2902875 2942500)
+        :calibrates (2453700 2792200)
       ) (analysis-result
         :response (response
           :predictions (
-            :* not-found
+            :* -0.0
             :"assertion error" syntactic-deep-leak
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok partial-ok
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 176938458
-          :relative 1.7863049533431918
+          :absolute 398759200
+          :relative 2.181275441891302
         )
-        :calibrates (2837834 2950416)
+        :calibrates (2573600 2680100)
       ) (analysis-result
         :response (response
           :predictions (
-            :* not-found
+            :* -0.0
             :"assertion error" syntactic-deep-leak
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok partial-ok
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 127463625
-          :relative 1.643712720527889
+          :absolute 409457500
+          :relative 2.191197527491294
         )
-        :calibrates (2866250 2924083)
+        :calibrates (2438700 2834100)
       ))
     :"jpamb.cases.PrecisionBenchmarks.helperPassthroughSafe:(II)V" ((analysis-result
         :response (response
           :predictions (
-            :* not-found
+            :* -0.0
             :"assertion error" not-found
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok confirmed-ok
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 154654709
-          :relative 1.7175276624231766
+          :absolute 386951200
+          :relative 2.174197165739751
         )
-        :calibrates (2844375 3083042)
+        :calibrates (2491300 2690600)
       ) (analysis-result
         :response (response
           :predictions (
-            :* not-found
+            :* -0.0
             :"assertion error" not-found
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok confirmed-ok
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 183228000
-          :relative 1.6986464684963158
+          :absolute 382273700
+          :relative 2.1405693503798946
         )
-        :calibrates (2885416 4449166)
+        :calibrates (2605600 2925800)
       ) (analysis-result
         :response (response
           :predictions (
-            :* not-found
+            :* -0.0
             :"assertion error" not-found
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok confirmed-ok
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 126663500
-          :relative 1.6360124104997027
+          :absolute 415300400
+          :relative 2.181397079237456
         )
-        :calibrates (2859125 2997792)
+        :calibrates (2573200 2896900)
       ))
     :"jpamb.cases.PrecisionBenchmarks.intervalHullHoleSafe:(II)V" ((analysis-result
         :response (response
@@ -4738,10 +4738,10 @@
           )
         )
         :duration (duration
-          :absolute 140293625
-          :relative 1.6584226451040844
+          :absolute 410806400
+          :relative 2.1981964028396472
         )
-        :calibrates (2984041 3176875)
+        :calibrates (2445500 2760100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4754,10 +4754,10 @@
           )
         )
         :duration (duration
-          :absolute 140595000
-          :relative 1.580811064418967
+          :absolute 401620100
+          :relative 2.1946264930249533
         )
-        :calibrates (4246959 3135292)
+        :calibrates (2509800 2621400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4770,59 +4770,59 @@
           )
         )
         :duration (duration
-          :absolute 130587834
-          :relative 1.652482561888807
+          :absolute 422250700
+          :relative 2.1973545666482934
         )
-        :calibrates (2847000 2966667)
+        :calibrates (2507100 2853900)
       ))
     :"jpamb.cases.PrecisionBenchmarks.largeLoopWideningSafe:(I)V" ((analysis-result
         :response (response
           :predictions (
-            :* timeout
+            :* -0.0
             :"assertion error" syntactic-deep-leak
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok -0.0
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 1952012042
-          :relative 2.8051071492455892
+          :absolute 2646549700
+          :relative 2.9856036461985345
         )
-        :calibrates (3211542 2903583)
+        :calibrates (2698500 2773000)
       ) (analysis-result
         :response (response
           :predictions (
-            :* timeout
+            :* -0.0
             :"assertion error" syntactic-deep-leak
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok -0.0
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 1988113666
-          :relative 2.821241572797424
+          :absolute 2617074500
+          :relative 3.0071316242927457
         )
-        :calibrates (3033166 2967917)
+        :calibrates (2461900 2687000)
       ) (analysis-result
         :response (response
           :predictions (
-            :* timeout
+            :* -0.0
             :"assertion error" syntactic-deep-leak
-            :"divide by zero" not-found
-            :"null pointer" not-found
-            :ok not-found
-            :"out of bounds" not-found
+            :"divide by zero" -0.0
+            :"null pointer" -0.0
+            :ok -0.0
+            :"out of bounds" -0.0
           )
         )
         :duration (duration
-          :absolute 1951789167
-          :relative 2.8237196849430393
+          :absolute 2643996600
+          :relative 3.009691154996681
         )
-        :calibrates (2812959 3044958)
+        :calibrates (2486500 2684800)
       ))
     :"jpamb.cases.PrecisionBenchmarks.loopExitBoundSafe:(I)V" ((analysis-result
         :response (response
@@ -4836,10 +4836,10 @@
           )
         )
         :duration (duration
-          :absolute 209200750
-          :relative 1.8539705099348165
+          :absolute 463147900
+          :relative 2.244017080272116
         )
-        :calibrates (2833625 3022667)
+        :calibrates (2498100 2783100)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4852,10 +4852,10 @@
           )
         )
         :duration (duration
-          :absolute 189382791
-          :relative 1.809575216437216
+          :absolute 475368400
+          :relative 2.2390103766841682
         )
-        :calibrates (2937500 2934625)
+        :calibrates (2464900 3018500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4868,10 +4868,10 @@
           )
         )
         :duration (duration
-          :absolute 187309125
-          :relative 1.8087716970024303
+          :absolute 503706500
+          :relative 2.2735973516369112
         )
-        :calibrates (2862833 2955750)
+        :calibrates (2515900 2849600)
       ))
     :"jpamb.cases.PrecisionBenchmarks.overflowDeadBranchSafe:(I)V" ((analysis-result
         :response (response
@@ -4885,10 +4885,10 @@
           )
         )
         :duration (duration
-          :absolute 128877209
-          :relative 1.622304521638254
+          :absolute 396669400
+          :relative 2.182670989244205
         )
-        :calibrates (3236500 2913875)
+        :calibrates (2463500 2745900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4901,10 +4901,10 @@
           )
         )
         :duration (duration
-          :absolute 118551833
-          :relative 1.6137185016606068
+          :absolute 391736100
+          :relative 2.1664091444156286
         )
-        :calibrates (2825125 2945459)
+        :calibrates (2456000 2884900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4917,10 +4917,10 @@
           )
         )
         :duration (duration
-          :absolute 119215833
-          :relative 1.6083621980134042
+          :absolute 402733400
+          :relative 2.1802013242855836
         )
-        :calibrates (2887959 2986958)
+        :calibrates (2510200 2809000)
       ))
     :"jpamb.cases.PrecisionBenchmarks.overflowPrunedBySyntacticLeak:(I)V" ((analysis-result
         :response (response
@@ -4934,10 +4934,10 @@
           )
         )
         :duration (duration
-          :absolute 137213166
-          :relative 1.660790561613104
+          :absolute 397187900
+          :relative 2.1423036190110247
         )
-        :calibrates (2862916 3129959)
+        :calibrates (3003400 2720900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4950,10 +4950,10 @@
           )
         )
         :duration (duration
-          :absolute 133530417
-          :relative 1.6505055282606467
+          :absolute 392843300
+          :relative 2.18839506843784
         )
-        :calibrates (2915625 3056167)
+        :calibrates (2452000 2639600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4966,10 +4966,10 @@
           )
         )
         :duration (duration
-          :absolute 132038958
-          :relative 1.643801076808011
+          :absolute 414533400
+          :relative 2.195191324006466
         )
-        :calibrates (2864458 3132500)
+        :calibrates (2596600 2692700)
       ))
     :"jpamb.cases.PrecisionBenchmarks.paritySafe:(II)V" ((analysis-result
         :response (response
@@ -4983,10 +4983,10 @@
           )
         )
         :duration (duration
-          :absolute 137581042
-          :relative 1.6650320651443806
+          :absolute 405513100
+          :relative 2.188098682179595
         )
-        :calibrates (2997500 2953042)
+        :calibrates (2610000 2649400)
       ) (analysis-result
         :response (response
           :predictions (
@@ -4999,10 +4999,10 @@
           )
         )
         :duration (duration
-          :absolute 134880917
-          :relative 1.6585854444626342
+          :absolute 402528200
+          :relative 2.168228193843468
         )
-        :calibrates (2936042 2984958)
+        :calibrates (2451200 3013900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5015,10 +5015,10 @@
           )
         )
         :duration (duration
-          :absolute 138092167
-          :relative 1.6691249962127772
+          :absolute 421984100
+          :relative 2.185884438139507
         )
-        :calibrates (2934875 2981750)
+        :calibrates (2689100 2811900)
       ))
     :"jpamb.cases.PrecisionBenchmarks.recursiveCountdownLeak:(II)V" ((analysis-result
         :response (response
@@ -5032,10 +5032,10 @@
           )
         )
         :duration (duration
-          :absolute 134171959
-          :relative 1.6451068004831748
+          :absolute 398300400
+          :relative 2.1845864409568074
         )
-        :calibrates (2996583 3078958)
+        :calibrates (2493300 2714500)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5048,10 +5048,10 @@
           )
         )
         :duration (duration
-          :absolute 126657333
-          :relative 1.6348527657908725
+          :absolute 401061500
+          :relative 2.1797357218281204
         )
-        :calibrates (2908750 2963541)
+        :calibrates (2529100 2773700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5064,10 +5064,10 @@
           )
         )
         :duration (duration
-          :absolute 132006542
-          :relative 1.6521250176449949
+          :absolute 401342600
+          :relative 2.1793035408768238
         )
-        :calibrates (2874667 3007000)
+        :calibrates (2644600 2667200)
       ))
     :"jpamb.cases.PrecisionBenchmarks.relationalAlwaysLeak:(II)V" ((analysis-result
         :response (response
@@ -5081,10 +5081,10 @@
           )
         )
         :duration (duration
-          :absolute 136987500
-          :relative 1.6524671136564144
+          :absolute 396943000
+          :relative 2.175138252127322
         )
-        :calibrates (3163167 2935625)
+        :calibrates (2463300 2840900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5097,10 +5097,10 @@
           )
         )
         :duration (duration
-          :absolute 127746375
-          :relative 1.6424152281122044
+          :absolute 403149500
+          :relative 2.1916384863759326
         )
-        :calibrates (2886291 2934250)
+        :calibrates (2506500 2679800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5113,10 +5113,10 @@
           )
         )
         :duration (duration
-          :absolute 129630709
-          :relative 1.6399728698413052
+          :absolute 395199800
+          :relative 2.123965229599097
         )
-        :calibrates (2870166 3069541)
+        :calibrates (2672200 3269100)
       ))
     :"jpamb.cases.PrecisionBenchmarks.relationalOrderSafe:(II)V" ((analysis-result
         :response (response
@@ -5130,10 +5130,10 @@
           )
         )
         :duration (duration
-          :absolute 151739875
-          :relative 1.6740763485753536
+          :absolute 399696000
+          :relative 2.1776325626333377
         )
-        :calibrates (2866750 3560917)
+        :calibrates (2590100 2720300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5146,10 +5146,10 @@
           )
         )
         :duration (duration
-          :absolute 141281958
-          :relative 1.670724419858785
+          :absolute 405252100
+          :relative 2.19980775631987
         )
-        :calibrates (2932666 3098375)
+        :calibrates (2487900 2628300)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5162,10 +5162,10 @@
           )
         )
         :duration (duration
-          :absolute 129554083
-          :relative 1.6518915121472748
+          :absolute 401999200
+          :relative 2.1862140766101055
         )
-        :calibrates (2863250 2912250)
+        :calibrates (2564900 2671600)
       ))
     :"jpamb.cases.PrecisionBenchmarks.relationalSelfCancelSafe:(II)V" ((analysis-result
         :response (response
@@ -5179,10 +5179,10 @@
           )
         )
         :duration (duration
-          :absolute 261788125
-          :relative 1.9373082720509387
+          :absolute 396899800
+          :relative 2.157921309150672
         )
-        :calibrates (3022375 3026459)
+        :calibrates (2533200 2984900)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5195,10 +5195,10 @@
           )
         )
         :duration (duration
-          :absolute 127948375
-          :relative 1.6353092058530596
+          :absolute 406448800
+          :relative 2.1840589065172193
         )
-        :calibrates (2912042 3013875)
+        :calibrates (2533000 2787800)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5211,10 +5211,10 @@
           )
         )
         :duration (duration
-          :absolute 129052167
-          :relative 1.6344802891486567
+          :absolute 385781500
+          :relative 2.176019779655575
         )
-        :calibrates (2967625 3020833)
+        :calibrates (2471800 2672800)
       ))
     :"jpamb.cases.PrecisionBenchmarks.signHoleRangeSafe:(II)V" ((analysis-result
         :response (response
@@ -5228,10 +5228,10 @@
           )
         )
         :duration (duration
-          :absolute 139283417
-          :relative 1.6581188069445612
+          :absolute 403658300
+          :relative 2.1798117840071707
         )
-        :calibrates (2933459 3187375)
+        :calibrates (2464500 2871700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5244,10 +5244,10 @@
           )
         )
         :duration (duration
-          :absolute 127950041
-          :relative 1.6399382347958225
+          :absolute 400830500
+          :relative 2.1840796919239547
         )
-        :calibrates (2894833 2968333)
+        :calibrates (2583400 2663600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5260,10 +5260,10 @@
           )
         )
         :duration (duration
-          :absolute 128943000
-          :relative 1.638989871695263
+          :absolute 391097600
+          :relative 2.1582594545231286
         )
-        :calibrates (2885500 3036084)
+        :calibrates (2469700 2963500)
       ))
     :"jpamb.cases.PrecisionBenchmarks.wideningOvershootSafe:(I)V" ((analysis-result
         :response (response
@@ -5277,10 +5277,10 @@
           )
         )
         :duration (duration
-          :absolute 179909417
-          :relative 1.7826265825621943
+          :absolute 495377700
+          :relative 2.272256349099366
         )
-        :calibrates (2974250 2961250)
+        :calibrates (2575400 2717700)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5293,10 +5293,10 @@
           )
         )
         :duration (duration
-          :absolute 176750959
-          :relative 1.7707052506181575
+          :absolute 466461800
+          :relative 2.238950805085374
         )
-        :calibrates (2931416 3062167)
+        :calibrates (2437800 2943600)
       ) (analysis-result
         :response (response
           :predictions (
@@ -5309,10 +5309,10 @@
           )
         )
         :duration (duration
-          :absolute 176935666
-          :relative 1.7697270930599187
+          :absolute 471108600
+          :relative 2.255093333182079
         )
-        :calibrates (2832625 3180750)
+        :calibrates (2594800 2641900)
       ))
   )
 )

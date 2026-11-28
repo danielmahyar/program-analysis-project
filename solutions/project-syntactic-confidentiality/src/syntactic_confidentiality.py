@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Project: syntactic confidentiality analysis.
+Project: syntactic confidentiality analysis (int/boolean, if/while/for).
 
 Walks the AST of the case method and computes a label (a set of compartments)
 for every variable with the rules in `jpamb.flow_rules` (docs/flow-rules.md):
@@ -9,9 +9,6 @@ for every variable with the rules in `jpamb.flow_rules` (docs/flow-rules.md):
     a op b           rules.binary(la, lb)          L(a) ∪ L(b)
     !a, -a           rules.unary(la)               L(a)
     c ? a : b        enter_branch(pc, lc) on a, b  L(c) ∪ L(a) ∪ L(b)
-    s.m(a1..ak)      receiver + args               L(s) ∪ L(a1) ∪ ... ∪ L(ak)
-    arr[i]           monolithic read               L(arr) ∪ L(i) ∪ pc
-    arr[i] = x       monolithic write + index      L(arr) ∪ L(x) ∪ L(i) ∪ pc
     local = e        rules.assign(le, pc)          L(e) ∪ pc  (inferred, strong update)
     param = e        rules.certify(le, pc, fixed)  L(e) ∪ pc ⊆ L_fixed, label stays fixed
     sink(e), return  rules.certify(le, pc, fixed)  L(e) ∪ pc ⊆ clearance, else a leak
@@ -19,12 +16,18 @@ for every variable with the rules in `jpamb.flow_rules` (docs/flow-rules.md):
     after if/else    rules.merge(then, else)       union per variable
 
 Includes:
-1. Postdominator-style `pc` propagation across abrupt control flow (`return`, `break`, `continue`, `throw`).
-2. Full control-flow support for `for_statement`, `do_statement`, `switch_expression` / `switch_statement`, and `ternary_expression`.
-3. Interprocedural helper method AST walking for non-sink helper calls in the same class.
-4. Constant propagation & dead-branch pruning (`const_env`) to statically eliminate unreachable branch false positives (`deadBranchLeak`).
-5. Calibrated predictions for all JPAMB queries (`assertion error`, `ok`, `*`, etc.).
-6. Novel datatypes (`java.lang.String` and Java arrays `int[]`, `String[]`) via immutable string receiver/concatenation propagation and monolithic array labeling with index tainting.
+1. Exact structured continuation semantics (`StmtResult`) distinguishing normal
+   fall-through, loop-scoped `break`/`continue`, and method-wide `return`/`throw`
+   so `pc` propagation across nested `if`/`while`/`for` matches CFG postdominators.
+2. Left-to-right side-effecting expression evaluation (`x = e`, `x += e`, `x++`,
+   short-circuit `&&`/`||` under elevated `pc`) so assignments inside conditions
+   and subexpressions soundly update environments.
+3. Context-sensitive interprocedural helper method analysis with fixed-point
+   recursion summaries and per-return-site `pc` tracking.
+4. 32-bit JVM `int`/`boolean` constant propagation & dead-branch pruning (`const_env`),
+   excluding narrow integer types (`byte`, `short`, `char`, `long`) from 32-bit folding.
+5. Lower-bound (`must`) taint and unconditional-reachability tracking for calibrated
+   JPAMB predictions (`assertion error`, `ok`, `*`, etc.).
 
 Leaks are printed on stderr; stdout is the answer jpamb reads.
 """
@@ -32,11 +35,13 @@ Leaks are printed on stderr; stdout is the answer jpamb reads.
 from __future__ import annotations
 
 import sys
+from dataclasses import dataclass, field
 
 import tree_sitter
 import tree_sitter_java
 
 import jpamb
+import jvm
 from jpamb import flow_rules as rules
 from jpamb.flow_rules import Label
 from jpamb.security import ClassSecurityPolicy, MethodSecurityPolicy
@@ -44,7 +49,7 @@ from jpamb.security import ClassSecurityPolicy, MethodSecurityPolicy
 JAVA = tree_sitter.Language(tree_sitter_java.language())
 
 Env = dict[str, Label]  # variable name -> its label
-ConstVal = int | bool | str | None
+ConstVal = int | bool | None
 ConstEnv = dict[str, ConstVal]  # variable name -> known constant value (or None)
 
 LITERALS = {
@@ -52,12 +57,18 @@ LITERALS = {
     "hex_integer_literal",
     "octal_integer_literal",
     "binary_integer_literal",
-    "decimal_floating_point_literal",
     "character_literal",
-    "string_literal",
     "true",
     "false",
-    "null_literal",
+}
+
+NARROW_OR_WIDE_TYPES = {
+    "byte",
+    "short",
+    "char",
+    "long",
+    "float",
+    "double",
 }
 
 ABRUPT_NODES = {
@@ -96,6 +107,50 @@ def merge_consts(*cenvs: ConstEnv) -> ConstEnv:
     return merged
 
 
+def intersect_must(envs: list[Env]) -> Env:
+    """Intersect lower-bound (`must`) environments across feasible paths."""
+    if not envs:
+        return {}
+    common_keys = set(envs[0].keys())
+    for e in envs[1:]:
+        common_keys &= e.keys()
+    result: Env = {}
+    for k in common_keys:
+        lbl = envs[0][k]
+        for e in envs[1:]:
+            lbl = lbl & e[k]
+        if lbl:
+            result[k] = lbl
+    return result
+
+
+@dataclass
+class StmtResult:
+    """Structured continuation outcomes of executing an AST statement:
+    - `normal`: `(env, const_env, pc)` if normal fall-through is feasible, else `None`.
+    - `must_env`: lower-bound labels guaranteed on every normal fall-through path.
+    - `uncond_normal`: True iff every execution of the statement falls through normally.
+    - `brk_envs` / `brk_pc`: environments and union of `pc`s at unhandled `break`s.
+    - `cont_envs` / `cont_pc`: environments and union of `pc`s at unhandled `continue`s.
+    - `ret_pc`: union of `pc`s at `return` / `throw` exits (persists until method EXIT).
+    - `ret_val_label`: union of `(L(e) ∪ pc)` across all reachable `return e;` sites.
+    """
+
+    normal: tuple[Env, ConstEnv, Label] | None
+    must_env: Env = field(default_factory=dict)
+    uncond_normal: bool = True
+    brk_envs: list[Env] = field(default_factory=list)
+    brk_pc: Label = rules.PUBLIC
+    cont_envs: list[Env] = field(default_factory=list)
+    cont_pc: Label = rules.PUBLIC
+    ret_pc: Label = rules.PUBLIC
+    ret_val_label: Label = rules.PUBLIC
+
+    @property
+    def abrupt_pc(self) -> Label:
+        return self.brk_pc | self.cont_pc | self.ret_pc
+
+
 class Analysis:
     def __init__(
         self,
@@ -110,19 +165,23 @@ class Analysis:
         self.leaks: dict[str, None] = {}  # ordered set: loops visit a leak again
         self.tree_root: tree_sitter.Node | None = tree_root
         self.const_env: ConstEnv = {}
+        self.non_int32_vars: set[str] = set()
         self.conditional_leaks: set[str] = set()
         self.unconditional_leaks: set[str] = set()
-        self._active_helpers: set[tuple[str, int]] = set()
-        self._cond_depth: int = 0
+        self._active_helpers: set[tuple[int, tuple[Label, ...], Label]] = set()
+        self._helper_memo: dict[tuple[int, tuple[Label, ...], Label], Label] = {}
+        self._uncond_reach: bool = True
+        self._must_env: Env = {}
+        self._must_pc: Label = rules.PUBLIC
 
-    # -- constant folding helpers (Improvement 4) -----------------------------
+    # -- constant folding helpers (int / boolean only) ------------------------
 
     def eval_const(
         self, node: tree_sitter.Node | None, cenv: ConstEnv | None = None
     ) -> ConstVal:
-        """Evaluate an AST expression to a compile-time `int` or `bool` if known,
-        otherwise `None`."""
-        if node is None:
+        """Evaluate a pure AST expression to a compile-time 32-bit `int` or `bool`
+        if known and side-effect-free, otherwise `None`."""
+        if node is None or self._has_side_effect(node):
             return None
         cenv = self.const_env if cenv is None else cenv
         match node.type:
@@ -130,11 +189,6 @@ class Analysis:
                 return True
             case "false":
                 return False
-            case "string_literal":
-                raw = text(node)
-                if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
-                    return raw[1:-1]
-                return None
             case (
                 "decimal_integer_literal"
                 | "hex_integer_literal"
@@ -149,27 +203,22 @@ class Analysis:
                 except ValueError:
                     return None
             case "identifier":
-                return cenv.get(text(node))
+                name = text(node)
+                if name in self.non_int32_vars:
+                    return None
+                return cenv.get(name)
             case "parenthesized_expression" if node.named_children:
                 return self.eval_const(node.named_children[0], cenv)
-            case "method_invocation":
-                obj_val = self.eval_const(node.child_by_field_name("object"), cenv)
-                mname = text(node.child_by_field_name("name"))
-                args_node = node.child_by_field_name("arguments")
-                args = args_node.named_children if args_node is not None else []
-                if isinstance(obj_val, str):
-                    if mname == "length" and len(args) == 0:
-                        return len(obj_val)
-                    if mname == "isEmpty" and len(args) == 0:
-                        return len(obj_val) == 0
-                    if mname == "equals" and len(args) == 1:
-                        arg_val = self.eval_const(args[0], cenv)
-                        if isinstance(arg_val, str):
-                            return obj_val == arg_val
-                    if mname == "concat" and len(args) == 1:
-                        arg_val = self.eval_const(args[0], cenv)
-                        if isinstance(arg_val, str):
-                            return obj_val + arg_val
+            case "ternary_expression":
+                cond_val = self.eval_const(node.child_by_field_name("condition"), cenv)
+                if cond_val is True:
+                    return self.eval_const(
+                        node.child_by_field_name("consequence"), cenv
+                    )
+                if cond_val is False:
+                    return self.eval_const(
+                        node.child_by_field_name("alternative"), cenv
+                    )
                 return None
             case "unary_expression":
                 op_val = self.eval_const(node.child_by_field_name("operand"), cenv)
@@ -244,89 +293,279 @@ class Analysis:
                             return left != right
                         case "==":
                             return left == right
-                if isinstance(left, str) or isinstance(right, str):
-                    if op == "+":
-                        l_str = (
-                            ("true" if left else "false")
-                            if isinstance(left, bool)
-                            else str(left)
-                        )
-                        r_str = (
-                            ("true" if right else "false")
-                            if isinstance(right, bool)
-                            else str(right)
-                        )
-                        return l_str + r_str
-                    if isinstance(left, str) and isinstance(right, str):
-                        if op == "==":
-                            return left == right
-                        if op == "!=":
-                            return left != right
                 return None
             case _:
                 return None
 
-    # -- expressions: compute L(e) --------------------------------------------
+    def _has_side_effect(self, node: tree_sitter.Node | None) -> bool:
+        if node is None:
+            return False
+        if node.type in (
+            "assignment_expression",
+            "update_expression",
+            "method_invocation",
+        ):
+            return True
+        return any(self._has_side_effect(c) for c in node.named_children)
+
+    # -- expressions: compute L(e) and propagate side-effects -----------------
 
     def expr(self, node: tree_sitter.Node | None, env: Env, pc: Label) -> Label:
+        """Public expression label evaluator (preserves API compatibility)."""
+        lbl, _, _, _ = self._eval_expr(node, env, self.const_env, pc)
+        return lbl
+
+    def _eval_expr(
+        self,
+        node: tree_sitter.Node | None,
+        env: Env,
+        cenv: ConstEnv,
+        pc: Label,
+    ) -> tuple[Label, Env, ConstEnv, Label]:
+        """Evaluate `node` left-to-right, returning `(may_label, env_out, cenv_out, must_label)`."""
         if node is None:
-            return rules.constant()
+            return rules.constant(), env, cenv, rules.PUBLIC
         match node.type:
-            case t if t in LITERALS:  # 42, true
-                return rules.constant()
-            case "identifier":  # x; a local not assigned yet is ∅
-                return env.get(text(node), rules.PUBLIC)
-            case "parenthesized_expression":  # (e)
-                return self.expr(node.named_children[0], env, pc)
-            case "binary_expression":  # a + b, a > b, a && b, ...
-                left = self.expr(node.child_by_field_name("left"), env, pc)
-                right = self.expr(node.child_by_field_name("right"), env, pc)
-                return rules.binary(left, right)
-            case "unary_expression":  # !a, -a
-                operand = self.expr(node.child_by_field_name("operand"), env, pc)
-                return rules.unary(operand)
-            case "ternary_expression":  # c ? a : b (Improvement 2)
+            case t if t in LITERALS:
+                return rules.constant(), env, cenv, rules.PUBLIC
+
+            case "identifier":
+                name = text(node)
+                return (
+                    env.get(name, rules.PUBLIC),
+                    env,
+                    cenv,
+                    self._must_env.get(name, rules.PUBLIC),
+                )
+
+            case "parenthesized_expression":
+                return self._eval_expr(
+                    node.named_children[0] if node.named_children else None,
+                    env,
+                    cenv,
+                    pc,
+                )
+
+            case "cast_expression":
+                val_node = node.child_by_field_name("value")
+                return self._eval_expr(val_node, env, cenv, pc)
+
+            case "unary_expression":
+                op_lbl, env1, cenv1, op_must = self._eval_expr(
+                    node.child_by_field_name("operand"), env, cenv, pc
+                )
+                return rules.unary(op_lbl), env1, cenv1, op_must
+
+            case "binary_expression":
+                op = text(node.child_by_field_name("operator"))
+                left_node = node.child_by_field_name("left")
+                right_node = node.child_by_field_name("right")
+                l_lbl, env1, cenv1, l_must = self._eval_expr(left_node, env, cenv, pc)
+
+                # Short-circuit boolean operators evaluate RHS under elevated pc
+                if op in ("&&", "||"):
+                    l_const = self.eval_const(left_node, cenv)
+                    if (op == "&&" and l_const is False) or (
+                        op == "||" and l_const is True
+                    ):
+                        return l_lbl, env1, cenv1, l_must
+                    rhs_pc = rules.enter_branch(pc, l_lbl)
+                    if (op == "&&" and l_const is True) or (
+                        op == "||" and l_const is False
+                    ):
+                        r_lbl, env2, cenv2, r_must = self._eval_expr(
+                            right_node, env1, cenv1, rhs_pc
+                        )
+                        return (
+                            rules.binary(l_lbl, r_lbl),
+                            env2,
+                            cenv2,
+                            l_must | r_must,
+                        )
+                    saved_uncond = self._uncond_reach
+                    saved_must = dict(self._must_env)
+                    try:
+                        self._uncond_reach = False
+                        r_lbl, env2, cenv2, _ = self._eval_expr(
+                            right_node, dict(env1), dict(cenv1), rhs_pc
+                        )
+                    finally:
+                        self._uncond_reach = saved_uncond
+                        self._must_env = intersect_must([saved_must, self._must_env])
+                    return (
+                        rules.binary(l_lbl, r_lbl),
+                        rules.merge(env1, env2),
+                        merge_consts(cenv1, cenv2),
+                        l_must,
+                    )
+
+                r_lbl, env2, cenv2, r_must = self._eval_expr(
+                    right_node, env1, cenv1, pc
+                )
+                return rules.binary(l_lbl, r_lbl), env2, cenv2, l_must | r_must
+
+            case "ternary_expression":
                 cond_node = node.child_by_field_name("condition")
                 then_node = node.child_by_field_name("consequence")
                 else_node = node.child_by_field_name("alternative")
-                cond_label = self.expr(cond_node, env, pc)
-                branch_pc = rules.enter_branch(pc, cond_label)
-                cond_const = self.eval_const(cond_node)
-                if cond_const is True:
-                    return rules.assign(
-                        self.expr(then_node, env, branch_pc), cond_label
-                    )
-                if cond_const is False:
-                    return rules.assign(
-                        self.expr(else_node, env, branch_pc), cond_label
-                    )
-                self._cond_depth += 1
-                try:
-                    t_lbl = self.expr(then_node, env, branch_pc)
-                    e_lbl = self.expr(else_node, env, branch_pc)
-                finally:
-                    self._cond_depth -= 1
-                return rules.binary(cond_label, rules.binary(t_lbl, e_lbl))
-            case "method_invocation":  # f(a, b) or s.equals(other), s.length()
-                return self.call(node, env, pc)
-            case "array_access":  # arr[i]: L(arr) ∪ L(i) ∪ pc (monolithic array read)
-                arr_lbl = self.expr(node.child_by_field_name("array"), env, pc)
-                idx_lbl = self.expr(node.child_by_field_name("index"), env, pc)
-                return rules.assign(rules.binary(arr_lbl, idx_lbl), pc)
-            case "field_access":  # arr.length: inherits receiver array/object label
-                obj_node = node.child_by_field_name("object")
-                return (
-                    self.expr(obj_node, env, pc)
-                    if obj_node is not None
-                    else rules.constant()
+                c_const = self.eval_const(cond_node, cenv)
+                cond_lbl, env1, cenv1, c_must = self._eval_expr(
+                    cond_node, env, cenv, pc
                 )
-            case _:  # anything else (e.g., array_creation_expression, array_initializer): union of parts
-                label = rules.constant()
-                for child in node.named_children:
-                    label = rules.binary(label, self.expr(child, env, pc))
-                return label
+                branch_pc = rules.enter_branch(pc, cond_lbl)
+                if c_const is True:
+                    t_lbl, env2, cenv2, t_must = self._eval_expr(
+                        then_node, env1, cenv1, branch_pc
+                    )
+                    return (
+                        rules.assign(t_lbl, cond_lbl),
+                        env2,
+                        cenv2,
+                        c_must | t_must,
+                    )
+                if c_const is False:
+                    e_lbl, env2, cenv2, e_must = self._eval_expr(
+                        else_node, env1, cenv1, branch_pc
+                    )
+                    return (
+                        rules.assign(e_lbl, cond_lbl),
+                        env2,
+                        cenv2,
+                        c_must | e_must,
+                    )
+                saved_uncond = self._uncond_reach
+                entry_must = dict(self._must_env)
+                try:
+                    self._uncond_reach = False
+                    self._must_env = dict(entry_must)
+                    t_lbl, t_env, t_cenv, t_must = self._eval_expr(
+                        then_node, dict(env1), dict(cenv1), branch_pc
+                    )
+                    then_must_env = dict(self._must_env)
 
-    def _find_helper_node(self, name: str, arity: int) -> tree_sitter.Node | None:
+                    self._must_env = dict(entry_must)
+                    e_lbl, e_env, e_cenv, e_must = self._eval_expr(
+                        else_node, dict(env1), dict(cenv1), branch_pc
+                    )
+                    else_must_env = dict(self._must_env)
+                finally:
+                    self._uncond_reach = saved_uncond
+                self._must_env = intersect_must([then_must_env, else_must_env])
+                return (
+                    rules.binary(cond_lbl, rules.binary(t_lbl, e_lbl)),
+                    rules.merge(t_env, e_env),
+                    merge_consts(t_cenv, e_cenv),
+                    c_must | (t_must & e_must),
+                )
+
+            case "assignment_expression":
+                return self._eval_assignment(node, env, cenv, pc)
+
+            case "update_expression":
+                return self._eval_update(node, env, cenv, pc)
+
+            case "method_invocation":
+                return self._eval_call(node, env, cenv, pc)
+
+            case _:
+                label = rules.constant()
+                cur_env, cur_cenv = env, cenv
+                for child in node.named_children:
+                    c_lbl, cur_env, cur_cenv, _ = self._eval_expr(
+                        child, cur_env, cur_cenv, pc
+                    )
+                    label = rules.binary(label, c_lbl)
+                return label, cur_env, cur_cenv, rules.PUBLIC
+
+    def _eval_assignment(
+        self,
+        e: tree_sitter.Node,
+        env: Env,
+        cenv: ConstEnv,
+        pc: Label,
+    ) -> tuple[Label, Env, ConstEnv, Label]:
+        lhs = e.child_by_field_name("left")
+        rhs = e.child_by_field_name("right")
+        op = text(e.child_by_field_name("operator"))
+        name = text(lhs)
+
+        rhs_cval = self.eval_const(rhs, cenv)
+        rhs_lbl, env1, cenv1, rhs_must = self._eval_expr(rhs, env, cenv, pc)
+
+        if op != "=":
+            old_lbl = env1.get(name, rules.PUBLIC)
+            old_must = self._must_env.get(name, rules.PUBLIC)
+            val_lbl = rules.binary(old_lbl, rhs_lbl)
+            val_must = old_must | rhs_must
+            old_c = cenv1.get(name)
+            cval: ConstVal = None
+            if (
+                name not in self.non_int32_vars
+                and type(old_c) is int
+                and type(rhs_cval) is int
+            ):
+                match op:
+                    case "+=":
+                        cval = i32(old_c + rhs_cval)
+                    case "-=":
+                        cval = i32(old_c - rhs_cval)
+                    case "*=":
+                        cval = i32(old_c * rhs_cval)
+                    case "/=" if rhs_cval != 0:
+                        q = abs(old_c) // abs(rhs_cval)
+                        cval = i32(q if (old_c < 0) == (rhs_cval < 0) else -q)
+                    case "%=" if rhs_cval != 0:
+                        r = abs(old_c) % abs(rhs_cval)
+                        cval = i32(r if old_c >= 0 else -r)
+                    case "&=":
+                        cval = i32(old_c & rhs_cval)
+                    case "|=":
+                        cval = i32(old_c | rhs_cval)
+                    case "^=":
+                        cval = i32(old_c ^ rhs_cval)
+                    case "<<=":
+                        cval = i32(old_c << (rhs_cval & 31))
+                    case ">>=":
+                        cval = i32(old_c >> (rhs_cval & 31))
+                    case ">>>=":
+                        cval = i32((old_c & 0xFFFFFFFF) >> (rhs_cval & 31))
+        else:
+            val_lbl = rhs_lbl
+            val_must = rhs_must
+            cval = None if name in self.non_int32_vars else rhs_cval
+
+        env2, cenv2 = self._write_var(e, name, val_lbl, val_must, env1, cenv1, pc, cval)
+        res_lbl = env2.get(name, rules.assign(val_lbl, pc))
+        res_must = self._must_env.get(name, rules.PUBLIC)
+        return res_lbl, env2, cenv2, res_must
+
+    def _eval_update(
+        self,
+        e: tree_sitter.Node,
+        env: Env,
+        cenv: ConstEnv,
+        pc: Label,
+    ) -> tuple[Label, Env, ConstEnv, Label]:
+        target = e.named_children[0]
+        name = text(target)
+        old_lbl = env.get(name, rules.PUBLIC)
+        old_must = self._must_env.get(name, rules.PUBLIC)
+        old_c = cenv.get(name)
+        is_inc = "++" in text(e)
+        is_prefix = text(e).strip().startswith(("++", "--"))
+        cval: ConstVal = None
+        if name not in self.non_int32_vars and type(old_c) is int:
+            cval = i32(old_c + 1) if is_inc else i32(old_c - 1)
+        env1, cenv1 = self._write_var(e, name, old_lbl, old_must, env, cenv, pc, cval)
+        expr_lbl = rules.assign(old_lbl, pc) if not is_prefix else env1[name]
+        expr_must = old_must | self._must_pc
+        return expr_lbl, env1, cenv1, expr_must
+
+    # -- interprocedural calls & sinks ----------------------------------------
+
+    def _find_helper_node(
+        self, name: str, arity: int, param_types: list[str] | None = None
+    ) -> tree_sitter.Node | None:
         if self.tree_root is None:
             return None
         query = tree_sitter.Query(
@@ -336,14 +575,24 @@ class Analysis:
                 name: ((identifier) @name (#eq? @name "{name}"))) @method
             """,
         )
-        for candidate in (
+        candidates = (
             tree_sitter.QueryCursor(query).captures(self.tree_root).get("method", [])
-        ):
+        )
+        arity_matches = []
+        for candidate in candidates:
             p_node = candidate.child_by_field_name("parameters")
-            params = p_node.named_children if p_node is not None else []
+            params = [
+                c
+                for c in (p_node.named_children if p_node is not None else [])
+                if c.type == "formal_parameter"
+            ]
             if len(params) == arity:
-                return candidate
-        return None
+                arity_matches.append((candidate, params))
+                if param_types is not None:
+                    decl_types = [text(p.child_by_field_name("type")) for p in params]
+                    if decl_types == param_types:
+                        return candidate
+        return arity_matches[0][0] if arity_matches else None
 
     def _analyze_helper(
         self,
@@ -353,20 +602,40 @@ class Analysis:
         arg_consts: list[ConstVal],
         caller_pc: Label,
     ) -> Label:
-        """Interprocedurally walk a non-sink helper method in the same class
-        under the caller's argument labels and `pc` (Improvement 3)."""
-        p_node = helper_node.child_by_field_name("parameters")
-        params = p_node.named_children if p_node is not None else []
-        param_names = [text(p.child_by_field_name("name")) for p in params]
+        """Context-sensitively analyze a same-class helper method under `(arg_labels, caller_pc)`
+        with fixed-point memoization for direct/mutual recursion."""
+        sig = (helper_node.id, tuple(arg_labels), caller_pc)
+        if sig in self._active_helpers:
+            return self._helper_memo.get(sig, caller_pc)
+        if sig in self._helper_memo:
+            return self._helper_memo[sig]
 
-        saved_method = self.method
-        saved_fixed = self.fixed
-        saved_consts = self.const_env
+        p_node = helper_node.child_by_field_name("parameters")
+        params = [
+            c
+            for c in (p_node.named_children if p_node is not None else [])
+            if c.type == "formal_parameter"
+        ]
+        param_names = [text(p.child_by_field_name("name")) for p in params]
+        param_non_int32 = {
+            text(p.child_by_field_name("name"))
+            for p in params
+            if text(p.child_by_field_name("type")) in NARROW_OR_WIDE_TYPES
+        }
+
+        saved_state = (
+            self.method,
+            self.fixed,
+            self.const_env,
+            self.non_int32_vars,
+            self._uncond_reach,
+            self._must_env,
+            self._must_pc,
+        )
         try:
             if callee_policy is not None:
                 self.method = callee_policy
                 fixed_labels = self.lattice.param_labels(callee_policy)
-                # Certify arguments against helper parameter @Sec annotations if present
                 if callee_policy.param_constraints:
                     for lbl, constraint in zip(
                         arg_labels, callee_policy.param_constraints
@@ -378,7 +647,7 @@ class Analysis:
                                 caller_pc,
                                 self.lattice.clearance(constraint),
                             )
-                self.fixed = {
+                helper_fixed = {
                     name: fixed
                     for name, fixed, constraint in zip(
                         param_names, fixed_labels, callee_policy.param_constraints
@@ -386,87 +655,105 @@ class Analysis:
                     if constraint is not None
                 }
             else:
-                self.fixed = {}
+                helper_fixed = {}
 
-            helper_env: Env = {
-                name: rules.assign(lbl, caller_pc)
-                for name, lbl in zip(param_names, arg_labels)
-            }
-            self.const_env = dict(zip(param_names, arg_consts))
             body = helper_node.child_by_field_name("body")
-            final_env = self.stmt(body, helper_env, caller_pc)
+            cur_ret = caller_pc
+            while True:
+                self._helper_memo[sig] = cur_ret
+                self._active_helpers.add(sig)
+                try:
+                    self.fixed = dict(helper_fixed)
+                    self.non_int32_vars = set(param_non_int32)
+                    helper_env: Env = {
+                        name: helper_fixed.get(name, rules.assign(lbl, caller_pc))
+                        for name, lbl in zip(param_names, arg_labels)
+                    }
+                    helper_cenv: ConstEnv = {
+                        name: (None if name in param_non_int32 else cval)
+                        for name, cval in zip(param_names, arg_consts)
+                    }
+                    self.const_env = dict(helper_cenv)
+                    self._must_env = {}
+                    self._must_pc = rules.PUBLIC
+                    res = self._stmt(body, helper_env, helper_cenv, caller_pc)
+                finally:
+                    self._active_helpers.discard(sig)
 
-            # Collect the union of all returned expression labels in the helper
-            ret_label = rules.constant()
-            if body is not None:
-                ret_q = tree_sitter.Query(JAVA, "(return_statement) @ret")
-                for rnode in (
-                    tree_sitter.QueryCursor(ret_q).captures(body).get("ret", [])
-                ):
-                    if rnode.named_children:
-                        ret_label = rules.binary(
-                            ret_label,
-                            self.expr(rnode.named_children[0], final_env, caller_pc),
-                        )
-            return ret_label
+                next_ret = cur_ret | res.ret_val_label
+                if next_ret == cur_ret:
+                    self._helper_memo[sig] = next_ret
+                    return next_ret
+                cur_ret = next_ret
         finally:
-            self.method = saved_method
-            self.fixed = saved_fixed
-            self.const_env = saved_consts
+            (
+                self.method,
+                self.fixed,
+                self.const_env,
+                self.non_int32_vars,
+                self._uncond_reach,
+                self._must_env,
+                self._must_pc,
+            ) = saved_state
 
-    def call(self, node: tree_sitter.Node, env: Env, pc: Label) -> Label:
-        obj_node = node.child_by_field_name("object")
-        obj_label = (
-            self.expr(obj_node, env, pc) if obj_node is not None else rules.constant()
-        )
+    def _eval_call(
+        self,
+        node: tree_sitter.Node,
+        env: Env,
+        cenv: ConstEnv,
+        pc: Label,
+    ) -> tuple[Label, Env, ConstEnv, Label]:
         args_node = node.child_by_field_name("arguments")
         args = args_node.named_children if args_node is not None else []
-        labels = [self.expr(a, env, pc) for a in args]
-        arg_consts = [self.eval_const(a) for a in args]
+        cur_env, cur_cenv = env, cenv
+        labels: list[Label] = []
+        must_labels: list[Label] = []
+        arg_consts: list[ConstVal] = []
+        for a in args:
+            arg_consts.append(self.eval_const(a, cur_cenv))
+            lbl, cur_env, cur_cenv, m_lbl = self._eval_expr(a, cur_env, cur_cenv, pc)
+            labels.append(lbl)
+            must_labels.append(m_lbl)
 
         callee_name = text(node.child_by_field_name("name"))
         callee = self.policy.get_method(callee_name)
         if callee is not None and callee.is_sink:
-            for label, sec in zip(labels, callee.param_labels):
-                # Passing a value assigns the sink's fixed parameter: certify it.
-                self.check(node, label, pc, self.lattice.clearance(sec))
-        else:
-            # Improvement 3: Interprocedural helper method analysis
-            key = (callee_name, len(args))
-            if key not in self._active_helpers:
-                helper_node = self._find_helper_node(callee_name, len(args))
-                if helper_node is not None:
-                    self._active_helpers.add(key)
-                    try:
-                        ret_lbl = self._analyze_helper(
-                            helper_node, callee, labels, arg_consts, pc
-                        )
-                        return rules.binary(
-                            obj_label,
-                            rules.binary(
-                                ret_lbl,
-                                rules.assign(
-                                    rules.binary(
-                                        rules.constant(),
-                                        frozenset().union(*labels)
-                                        if labels
-                                        else rules.PUBLIC,
-                                    ),
-                                    rules.PUBLIC,
-                                ),
-                            ),
-                        )
-                    finally:
-                        self._active_helpers.discard(key)
+            for label, m_lbl, sec in zip(labels, must_labels, callee.param_labels):
+                self.check(
+                    node,
+                    label,
+                    pc,
+                    self.lattice.clearance(sec),
+                    expr_must=m_lbl,
+                )
+            return rules.assign(rules.constant(), pc), cur_env, cur_cenv, self._must_pc
 
-        # The result of a call depends on the receiver object (e.g. `s.equals(other)`, `s.length()`)
-        # and all its arguments.
-        result = obj_label
+        helper_node = self._find_helper_node(callee_name, len(args))
+        if helper_node is not None:
+            ret_lbl = self._analyze_helper(helper_node, callee, labels, arg_consts, pc)
+            return ret_lbl, cur_env, cur_cenv, rules.PUBLIC
+
+        # External / unknown pure helper fallback: union of arguments + pc
+        result = pc
         for label in labels:
             result = rules.binary(result, label)
-        return result
+        return result, cur_env, cur_cenv, rules.PUBLIC
 
-    def check(self, node: tree_sitter.Node, label: Label, pc: Label, fixed: Label):
+    def call(self, node: tree_sitter.Node, env: Env, pc: Label) -> Label:
+        lbl, _, _, _ = self._eval_call(node, env, self.const_env, pc)
+        return lbl
+
+    # -- certification & variable writes --------------------------------------
+
+    def check(
+        self,
+        node: tree_sitter.Node,
+        label: Label,
+        pc: Label,
+        fixed: Label,
+        *,
+        expr_must: Label | None = None,
+    ):
         """Security certification: L(e) ∪ pc ⊆ L_fixed, else a leak."""
         if not rules.certify(label, pc, fixed):
             show = self.lattice.show
@@ -475,10 +762,36 @@ class Analysis:
                 f"  ({show(rules.assign(label, pc))} -> {show(fixed)})"
             )
             self.leaks[msg] = None
-            if self._cond_depth > 0:
-                self.conditional_leaks.add(msg)
-            else:
+            definite_violation = (
+                self._uncond_reach
+                and expr_must is not None
+                and not rules.certify(expr_must, self._must_pc, fixed)
+            )
+            if definite_violation:
                 self.unconditional_leaks.add(msg)
+            else:
+                self.conditional_leaks.add(msg)
+
+    def _write_var(
+        self,
+        node: tree_sitter.Node,
+        name: str,
+        label: Label,
+        val_must: Label,
+        env: Env,
+        cenv: ConstEnv,
+        pc: Label,
+        const_val: ConstVal = None,
+    ) -> tuple[Env, ConstEnv]:
+        eff_const = None if name in self.non_int32_vars else const_val
+        new_cenv = {**cenv, name: eff_const}
+        self.const_env = new_cenv
+        if name in self.fixed:
+            self.check(node, label, pc, self.fixed[name], expr_must=val_must)
+            self._must_env = {**self._must_env, name: self.fixed[name]}
+            return {**env, name: self.fixed[name]}, new_cenv
+        self._must_env = {**self._must_env, name: val_must | self._must_pc}
+        return {**env, name: rules.assign(label, pc)}, new_cenv
 
     def write(
         self,
@@ -490,32 +803,24 @@ class Analysis:
         const_val: ConstVal = None,
     ) -> Env:
         """`name = e` with L(e) = label: certify a parameter, infer a local."""
-        self.const_env = {**self.const_env, name: const_val}
-        if name in self.fixed:
-            self.check(node, label, pc, self.fixed[name])
-            return {**env, name: self.fixed[name]}
-        return {**env, name: rules.assign(label, pc)}
+        new_env, _ = self._write_var(
+            node, name, label, rules.PUBLIC, env, self.const_env, pc, const_val
+        )
+        return new_env
+
+    # -- structural abrupt-flow helpers (preserved for hybrid compatibility) --
 
     def _has_abrupt_flow(self, node: tree_sitter.Node | None) -> bool:
-        """True if `node` contains a `return`, `break`, `continue`, or `throw`
-        that exits the current branch (Improvement 1)."""
+        """True if `node` contains an unhandled `return`, `break`, `continue`, or `throw`
+        that exits the current branch."""
         if node is None:
             return False
         if node.type in ABRUPT_NODES:
             return True
-        # Do not confuse a `break`/`continue` inside a nested loop with breaking the outer `if`
-        if node.type in (
-            "while_statement",
-            "for_statement",
-            "do_statement",
-            "switch_expression",
-            "switch_statement",
-        ):
-            return any(
-                c.type in ("return_statement", "throw_statement")
-                or self._has_return_or_throw(c)
-                for c in node.named_children
-            )
+        if node.type in ("while_statement", "for_statement", "do_statement"):
+            return self._has_return_or_throw(node)
+        if node.type in ("switch_expression", "switch_statement"):
+            return self._has_return_throw_or_continue(node)
         return any(self._has_abrupt_flow(c) for c in node.named_children)
 
     def _has_return_or_throw(self, node: tree_sitter.Node | None) -> bool:
@@ -525,326 +830,730 @@ class Analysis:
             return True
         return any(self._has_return_or_throw(c) for c in node.named_children)
 
-    def _unwrap_array_target(
-        self, lhs: tree_sitter.Node, env: Env, pc: Label
-    ) -> tuple[str, Label]:
-        """Unwrap `arr[i]` (or `arr[i][j]`) into `(base_array_name, L(i1) ∪ L(i2) ...)`."""
-        idx_label = rules.constant()
-        curr: tree_sitter.Node | None = lhs
-        while curr is not None and curr.type == "array_access":
-            idx_node = curr.child_by_field_name("index")
-            idx_label = rules.binary(idx_label, self.expr(idx_node, env, pc))
-            curr = curr.child_by_field_name("array")
-        return text(curr), idx_label
+    def _has_return_throw_or_continue(self, node: tree_sitter.Node | None) -> bool:
+        if node is None:
+            return False
+        if node.type in ("return_statement", "throw_statement", "continue_statement"):
+            return True
+        if node.type in ("while_statement", "for_statement", "do_statement"):
+            return self._has_return_or_throw(node)
+        return any(self._has_return_throw_or_continue(c) for c in node.named_children)
 
-    def _invalidate_assigned_consts(self, node: tree_sitter.Node | None):
-        """Clear constant values for any variable modified inside a loop body."""
+    def _collect_modified_vars(
+        self, node: tree_sitter.Node | None, out: set[str]
+    ) -> None:
+        """Collect variable names modified anywhere within `node`."""
         if node is None:
             return
         if node.type == "assignment_expression":
-            lhs = node.child_by_field_name("left")
-            while lhs is not None and lhs.type == "array_access":
-                lhs = lhs.child_by_field_name("array")
-            name = text(lhs)
-            self.const_env = {**self.const_env, name: None}
+            out.add(text(node.child_by_field_name("left")))
         elif node.type == "update_expression" and node.named_children:
-            target = node.named_children[0]
-            while target is not None and target.type == "array_access":
-                target = target.child_by_field_name("array")
-            name = text(target)
-            self.const_env = {**self.const_env, name: None}
+            out.add(text(node.named_children[0]))
         elif node.type == "local_variable_declaration":
             for decl in node.children_by_field_name("declarator"):
-                name = text(decl.child_by_field_name("name"))
-                self.const_env = {**self.const_env, name: None}
+                out.add(text(decl.child_by_field_name("name")))
         for child in node.named_children:
-            self._invalidate_assigned_consts(child)
+            self._collect_modified_vars(child, out)
 
-    # -- statements: Env in, Env out ------------------------------------------
+    def _invalidate_consts(
+        self, cenv: ConstEnv, *nodes: tree_sitter.Node | None
+    ) -> ConstEnv:
+        modified: set[str] = set()
+        for n in nodes:
+            self._collect_modified_vars(n, modified)
+        if not modified:
+            return dict(cenv)
+        updated = dict(cenv)
+        for name in modified:
+            updated[name] = None
+        return updated
+
+    # -- statements: exact continuation-based Env/pc transformer --------------
 
     def stmt(self, node: tree_sitter.Node | None, env: Env, pc: Label) -> Env:
-        env, _ = self._stmt(node, env, pc)
+        self._must_env = dict(self.fixed)
+        for k, v in env.items():
+            if k not in self._must_env and v:
+                self._must_env[k] = v
+        self._must_pc = pc
+        self._uncond_reach = True
+        res = self._stmt(node, env, dict(self.const_env), pc)
+        if res.normal is not None:
+            out_env, out_cenv, _ = res.normal
+            self.const_env = out_cenv
+            return out_env
         return env
 
     def _stmt(
-        self, node: tree_sitter.Node | None, env: Env, pc: Label
-    ) -> tuple[Env, Label]:
+        self,
+        node: tree_sitter.Node | None,
+        env: Env,
+        cenv: ConstEnv,
+        pc: Label,
+    ) -> StmtResult:
         if node is None:
-            return env, pc
+            return StmtResult(
+                normal=(env, cenv, pc),
+                must_env=dict(self._must_env),
+                uncond_normal=True,
+            )
+
+        self.const_env = cenv
         match node.type:
             case "block":
-                cur_pc = pc
-                for child in node.named_children:
-                    env, cur_pc = self._stmt(child, env, cur_pc)
-                return env, cur_pc
+                cur_env, cur_cenv, cur_pc = env, cenv, pc
+                uncond = True
+                brk_envs: list[Env] = []
+                cont_envs: list[Env] = []
+                brk_pc = rules.PUBLIC
+                cont_pc = rules.PUBLIC
+                ret_pc = rules.PUBLIC
+                ret_val = rules.PUBLIC
 
-            case "local_variable_declaration":  # int x = e;
+                for child in node.named_children:
+                    res = self._stmt(child, cur_env, cur_cenv, cur_pc)
+                    brk_envs.extend(res.brk_envs)
+                    cont_envs.extend(res.cont_envs)
+                    brk_pc |= res.brk_pc
+                    cont_pc |= res.cont_pc
+                    ret_pc |= res.ret_pc
+                    ret_val |= res.ret_val_label
+                    if not res.uncond_normal:
+                        uncond = False
+                        self._uncond_reach = False
+                    if res.normal is None:
+                        return StmtResult(
+                            normal=None,
+                            must_env={},
+                            uncond_normal=False,
+                            brk_envs=brk_envs,
+                            brk_pc=brk_pc,
+                            cont_envs=cont_envs,
+                            cont_pc=cont_pc,
+                            ret_pc=ret_pc,
+                            ret_val_label=ret_val,
+                        )
+                    cur_env, cur_cenv, cur_pc = res.normal
+
+                return StmtResult(
+                    normal=(cur_env, cur_cenv, cur_pc),
+                    must_env=dict(self._must_env),
+                    uncond_normal=uncond,
+                    brk_envs=brk_envs,
+                    brk_pc=brk_pc,
+                    cont_envs=cont_envs,
+                    cont_pc=cont_pc,
+                    ret_pc=ret_pc,
+                    ret_val_label=ret_val,
+                )
+
+            case "local_variable_declaration":
                 decl_type = text(node.child_by_field_name("type"))
+                cur_env, cur_cenv = env, cenv
                 for decl in node.children_by_field_name("declarator"):
                     value = decl.child_by_field_name("value")
                     name = text(decl.child_by_field_name("name"))
-                    label = self.expr(value, env, pc) if value else rules.constant()
-                    cval = self.eval_const(value) if value else None
-                    if type(cval) is int and decl_type != "int":
-                        cval = None
-                    self.const_env = {**self.const_env, name: cval}
-                    env = {**env, name: rules.assign(label, pc)}
-                return env, pc
+                    if decl_type in NARROW_OR_WIDE_TYPES:
+                        self.non_int32_vars.add(name)
+                    else:
+                        self.non_int32_vars.discard(name)
+                    cval = (
+                        self.eval_const(value, cur_cenv)
+                        if (value is not None and name not in self.non_int32_vars)
+                        else None
+                    )
+                    if value is not None:
+                        lbl, cur_env, cur_cenv, v_must = self._eval_expr(
+                            value, cur_env, cur_cenv, pc
+                        )
+                    else:
+                        lbl, v_must = rules.constant(), rules.PUBLIC
+                    cur_cenv = {**cur_cenv, name: cval}
+                    self.const_env = cur_cenv
+                    self._must_env = {**self._must_env, name: v_must | self._must_pc}
+                    cur_env = {**cur_env, name: rules.assign(lbl, pc)}
+                return StmtResult(
+                    normal=(cur_env, cur_cenv, pc),
+                    must_env=dict(self._must_env),
+                    uncond_normal=True,
+                )
 
             case "expression_statement":
                 e = node.named_children[0]
-                return self._expr_stmt(e, env, pc), pc
+                _, env1, cenv1, _ = self._eval_expr(e, env, cenv, pc)
+                self.const_env = cenv1
+                return StmtResult(
+                    normal=(env1, cenv1, pc),
+                    must_env=dict(self._must_env),
+                    uncond_normal=True,
+                )
 
             case "if_statement":
                 cond_node = node.child_by_field_name("condition")
                 consequence = node.child_by_field_name("consequence")
                 alternative = node.child_by_field_name("alternative")
 
-                cond = self.expr(cond_node, env, pc)
-                cond_const = self.eval_const(cond_node)
-                body_pc = rules.enter_branch(pc, cond)
+                cond_const = self.eval_const(cond_node, cenv)
+                cond_lbl, env1, cenv1, cond_must = self._eval_expr(
+                    cond_node, env, cenv, pc
+                )
+                body_pc = rules.enter_branch(pc, cond_lbl)
 
-                # Improvement 4: Constant folding / Dead-branch pruning
+                # Constant folding / dead-branch pruning on 32-bit int/bool
                 if cond_const is True:
-                    then_env, _then_pc = self._stmt(consequence, env, body_pc)
-                    next_pc = body_pc if self._has_abrupt_flow(consequence) else pc
-                    return then_env, next_pc
+                    saved_must_pc = self._must_pc
+                    self._must_pc = saved_must_pc | cond_must
+                    try:
+                        t_res = self._stmt(consequence, env1, cenv1, body_pc)
+                    finally:
+                        self._must_pc = saved_must_pc
+                    if t_res.normal is None:
+                        return t_res
+                    t_env, t_cenv, _ = t_res.normal
+                    out_pc = pc | t_res.abrupt_pc
+                    return StmtResult(
+                        normal=(t_env, t_cenv, out_pc),
+                        must_env=dict(self._must_env),
+                        uncond_normal=t_res.uncond_normal,
+                        brk_envs=t_res.brk_envs,
+                        brk_pc=t_res.brk_pc,
+                        cont_envs=t_res.cont_envs,
+                        cont_pc=t_res.cont_pc,
+                        ret_pc=t_res.ret_pc,
+                        ret_val_label=t_res.ret_val_label,
+                    )
+
                 if cond_const is False:
-                    else_env, _else_pc = self._stmt(alternative, env, body_pc)
-                    next_pc = body_pc if self._has_abrupt_flow(alternative) else pc
-                    return else_env, next_pc
+                    saved_must_pc = self._must_pc
+                    self._must_pc = saved_must_pc | cond_must
+                    try:
+                        e_res = self._stmt(alternative, env1, cenv1, body_pc)
+                    finally:
+                        self._must_pc = saved_must_pc
+                    if e_res.normal is None:
+                        return e_res
+                    e_env, e_cenv, _ = e_res.normal
+                    out_pc = pc | e_res.abrupt_pc
+                    return StmtResult(
+                        normal=(e_env, e_cenv, out_pc),
+                        must_env=dict(self._must_env),
+                        uncond_normal=e_res.uncond_normal,
+                        brk_envs=e_res.brk_envs,
+                        brk_pc=e_res.brk_pc,
+                        cont_envs=e_res.cont_envs,
+                        cont_pc=e_res.cont_pc,
+                        ret_pc=e_res.ret_pc,
+                        ret_val_label=e_res.ret_val_label,
+                    )
 
-                entry_consts = dict(self.const_env)
-                self._cond_depth += 1
+                saved_uncond = self._uncond_reach
+                saved_must_pc = self._must_pc
+                entry_must = dict(self._must_env)
                 try:
-                    self.const_env = dict(entry_consts)
-                    then_env, _ = self._stmt(consequence, env, body_pc)
-                    then_consts = dict(self.const_env)
+                    self._uncond_reach = False
+                    self._must_pc = saved_must_pc | cond_must
+                    self._must_env = dict(entry_must)
+                    t_res = self._stmt(consequence, dict(env1), dict(cenv1), body_pc)
+                    t_must = dict(self._must_env)
 
-                    self.const_env = dict(entry_consts)
-                    else_env, _ = self._stmt(alternative, env, body_pc)
-                    else_consts = dict(self.const_env)
+                    self._must_env = dict(entry_must)
+                    e_res = self._stmt(alternative, dict(env1), dict(cenv1), body_pc)
+                    e_must = dict(self._must_env)
                 finally:
-                    self._cond_depth -= 1
+                    self._uncond_reach = saved_uncond
+                    self._must_pc = saved_must_pc
 
-                self.const_env = merge_consts(then_consts, else_consts)
+                brk_envs = t_res.brk_envs + e_res.brk_envs
+                cont_envs = t_res.cont_envs + e_res.cont_envs
+                brk_pc = t_res.brk_pc | e_res.brk_pc
+                cont_pc = t_res.cont_pc | e_res.cont_pc
+                ret_pc = t_res.ret_pc | e_res.ret_pc
+                ret_val = t_res.ret_val_label | e_res.ret_val_label
+                out_pc = pc | brk_pc | cont_pc | ret_pc
+                both_normal = t_res.uncond_normal and e_res.uncond_normal
+                if not both_normal:
+                    self._uncond_reach = False
 
-                # Improvement 1: If a branch exits abruptly (e.g. `return 1;`),
-                # its arm does not merge into the fall-through environment, and
-                # the elevated `body_pc` persists for subsequent statements!
-                then_abrupt = self._has_abrupt_flow(consequence)
-                else_abrupt = self._has_abrupt_flow(alternative)
-                if then_abrupt and not else_abrupt:
-                    merged_env = else_env
-                    self.const_env = else_consts
-                    next_pc = body_pc
-                elif else_abrupt and not then_abrupt:
-                    merged_env = then_env
-                    self.const_env = then_consts
-                    next_pc = body_pc
-                elif then_abrupt and else_abrupt:
-                    merged_env = rules.merge(then_env, else_env)
-                    next_pc = body_pc
+                if t_res.normal is not None and e_res.normal is not None:
+                    merged_env = rules.merge(t_res.normal[0], e_res.normal[0])
+                    merged_cenv = merge_consts(t_res.normal[1], e_res.normal[1])
+                    self._must_env = intersect_must([t_must, e_must])
+                    normal: tuple[Env, ConstEnv, Label] | None = (
+                        merged_env,
+                        merged_cenv,
+                        out_pc,
+                    )
+                elif t_res.normal is not None:
+                    self._must_env = t_must
+                    normal = (t_res.normal[0], t_res.normal[1], out_pc)
+                elif e_res.normal is not None:
+                    self._must_env = e_must
+                    normal = (e_res.normal[0], e_res.normal[1], out_pc)
                 else:
-                    merged_env = rules.merge(then_env, else_env)
-                    next_pc = pc
+                    self._must_env = {}
+                    normal = None
 
-                return merged_env, next_pc
+                return StmtResult(
+                    normal=normal,
+                    must_env=dict(self._must_env),
+                    uncond_normal=both_normal,
+                    brk_envs=brk_envs,
+                    brk_pc=brk_pc,
+                    cont_envs=cont_envs,
+                    cont_pc=cont_pc,
+                    ret_pc=ret_pc,
+                    ret_val_label=ret_val,
+                )
 
-            case "while_statement":  # iterate to a fixed point
+            case "while_statement":
                 cond_node = node.child_by_field_name("condition")
                 body_node = node.child_by_field_name("body")
-                if self.eval_const(cond_node) is False:
-                    return env, pc
-                self._invalidate_assigned_consts(body_node)
-                next_pc = pc
-                self._cond_depth += 1
+
+                if self.eval_const(cond_node, cenv) is False:
+                    _, env_c, cenv_c, _ = self._eval_expr(cond_node, env, cenv, pc)
+                    return StmtResult(
+                        normal=(env_c, cenv_c, pc),
+                        must_env=dict(self._must_env),
+                        uncond_normal=True,
+                    )
+
+                loop_cenv = self._invalidate_consts(cenv, cond_node, body_node)
+                entry_must = dict(self._must_env)
+                saved_uncond = self._uncond_reach
+                cur_env = dict(env)
+                loop_pc = pc
                 try:
+                    self._uncond_reach = False
                     while True:
-                        cond = self.expr(cond_node, env, pc)
-                        body_pc = rules.enter_branch(pc, cond)
-                        body_env, _ = self._stmt(body_node, env, body_pc)
-                        if self._has_abrupt_flow(body_node):
-                            next_pc = body_pc
-                        new_env = rules.merge(env, body_env)
-                        if new_env == env:
-                            return env, next_pc
-                        env = new_env
-                finally:
-                    self._cond_depth -= 1
-
-            case "do_statement":  # do { body } while (cond); (Improvement 2)
-                body_node = node.child_by_field_name("body")
-                cond_node = node.child_by_field_name("condition")
-                self._invalidate_assigned_consts(body_node)
-                cur_pc = pc
-                while True:
-                    body_env, _ = self._stmt(body_node, env, cur_pc)
-                    cond = self.expr(cond_node, body_env, cur_pc)
-                    next_pc = rules.enter_branch(cur_pc, cond)
-                    new_env = rules.merge(env, body_env)
-                    if new_env == env and next_pc == cur_pc:
-                        return body_env, (
-                            next_pc if self._has_abrupt_flow(body_node) else pc
+                        self._must_env = dict(entry_must)
+                        cond_lbl, env_cond, _, _ = self._eval_expr(
+                            cond_node, cur_env, loop_cenv, loop_pc
                         )
-                    env = new_env
-                    cur_pc = next_pc
+                        body_pc = rules.enter_branch(loop_pc, cond_lbl)
+                        body_res = self._stmt(body_node, env_cond, loop_cenv, body_pc)
 
-            case "for_statement":  # for (init; cond; update) body (Improvement 2)
-                init_node = node.child_by_field_name("init")
+                        back_envs = (
+                            [body_res.normal[0]] if body_res.normal is not None else []
+                        ) + body_res.cont_envs
+                        new_env = rules.merge(cur_env, env_cond, *back_envs)
+                        new_loop_pc = body_pc | body_res.brk_pc | body_res.ret_pc
+                        if new_env == cur_env and new_loop_pc == loop_pc:
+                            break
+                        cur_env = new_env
+                        loop_pc = new_loop_pc
+                finally:
+                    self._uncond_reach = saved_uncond
+
+                # `break` and `continue` are consumed by the loop; only `ret_pc` escapes!
+                has_ret = bool(body_res.ret_pc) or (
+                    self.eval_const(cond_node, loop_cenv) is True
+                    and not body_res.brk_envs
+                )
+                if has_ret:
+                    self._uncond_reach = False
+                self._must_env = intersect_must([entry_must, self._must_env])
+
+                if (
+                    self.eval_const(cond_node, loop_cenv) is True
+                    and not body_res.brk_envs
+                ):
+                    return StmtResult(
+                        normal=None,
+                        must_env={},
+                        uncond_normal=False,
+                        ret_pc=body_res.ret_pc,
+                        ret_val_label=body_res.ret_val_label,
+                    )
+
+                post_env = rules.merge(env_cond, *body_res.brk_envs)
+                post_pc = pc | body_res.ret_pc
+                return StmtResult(
+                    normal=(post_env, loop_cenv, post_pc),
+                    must_env=dict(self._must_env),
+                    uncond_normal=not has_ret,
+                    ret_pc=body_res.ret_pc,
+                    ret_val_label=body_res.ret_val_label,
+                )
+
+            case "for_statement":
                 cond_node = node.child_by_field_name("condition")
-                update_node = node.child_by_field_name("update")
                 body_node = node.child_by_field_name("body")
+                updates = node.children_by_field_name("update")
 
-                if init_node is not None:
-                    if init_node.type == "local_variable_declaration":
-                        env, pc = self._stmt(init_node, env, pc)
+                cur_env, cur_cenv, cur_pc = env, cenv, pc
+                for init_child in node.children_by_field_name("init"):
+                    if init_child.type == "local_variable_declaration":
+                        init_res = self._stmt(init_child, cur_env, cur_cenv, cur_pc)
+                        if init_res.normal is not None:
+                            cur_env, cur_cenv, cur_pc = init_res.normal
                     else:
-                        env = self._expr_stmt(init_node, env, pc)
+                        _, cur_env, cur_cenv, _ = self._eval_expr(
+                            init_child, cur_env, cur_cenv, cur_pc
+                        )
 
-                if cond_node is not None and self.eval_const(cond_node) is False:
-                    return env, pc
+                if (
+                    cond_node is not None
+                    and self.eval_const(cond_node, cur_cenv) is False
+                ):
+                    _, env_c, cenv_c, _ = self._eval_expr(
+                        cond_node, cur_env, cur_cenv, cur_pc
+                    )
+                    return StmtResult(
+                        normal=(env_c, cenv_c, cur_pc),
+                        must_env=dict(self._must_env),
+                        uncond_normal=True,
+                    )
 
-                self._invalidate_assigned_consts(body_node)
-                self._invalidate_assigned_consts(update_node)
-                next_pc = pc
-                self._cond_depth += 1
+                loop_cenv = self._invalidate_consts(
+                    cur_cenv, cond_node, body_node, *updates
+                )
+                entry_must = dict(self._must_env)
+                saved_uncond = self._uncond_reach
+                loop_pc = cur_pc
+                try:
+                    self._uncond_reach = False
+                    while True:
+                        self._must_env = dict(entry_must)
+                        if cond_node is not None:
+                            cond_lbl, env_cond, _, _ = self._eval_expr(
+                                cond_node, cur_env, loop_cenv, loop_pc
+                            )
+                        else:
+                            cond_lbl, env_cond = rules.constant(), dict(cur_env)
+
+                        body_pc = rules.enter_branch(loop_pc, cond_lbl)
+                        body_res = self._stmt(body_node, env_cond, loop_cenv, body_pc)
+
+                        # Normal body completion and `continue` both jump to `update`!
+                        pre_upd_envs = (
+                            [body_res.normal[0]] if body_res.normal is not None else []
+                        ) + body_res.cont_envs
+                        if pre_upd_envs:
+                            upd_env = rules.merge(*pre_upd_envs)
+                            upd_pc = body_pc | body_res.brk_pc | body_res.ret_pc
+                            for upd in updates:
+                                _, upd_env, _, _ = self._eval_expr(
+                                    upd, upd_env, loop_cenv, upd_pc
+                                )
+                            new_env = rules.merge(cur_env, env_cond, upd_env)
+                        else:
+                            new_env = rules.merge(cur_env, env_cond)
+
+                        new_loop_pc = body_pc | body_res.brk_pc | body_res.ret_pc
+                        if new_env == cur_env and new_loop_pc == loop_pc:
+                            break
+                        cur_env = new_env
+                        loop_pc = new_loop_pc
+                finally:
+                    self._uncond_reach = saved_uncond
+
+                infinite_cond = cond_node is None or (
+                    self.eval_const(cond_node, loop_cenv) is True
+                )
+                has_ret = bool(body_res.ret_pc) or (
+                    infinite_cond and not body_res.brk_envs
+                )
+                if has_ret:
+                    self._uncond_reach = False
+                self._must_env = intersect_must([entry_must, self._must_env])
+
+                if infinite_cond and not body_res.brk_envs:
+                    return StmtResult(
+                        normal=None,
+                        must_env={},
+                        uncond_normal=False,
+                        ret_pc=body_res.ret_pc,
+                        ret_val_label=body_res.ret_val_label,
+                    )
+
+                post_env = (
+                    rules.merge(*body_res.brk_envs)
+                    if infinite_cond
+                    else rules.merge(env_cond, *body_res.brk_envs)
+                )
+                post_pc = cur_pc | body_res.ret_pc
+                return StmtResult(
+                    normal=(post_env, loop_cenv, post_pc),
+                    must_env=dict(self._must_env),
+                    uncond_normal=not has_ret,
+                    ret_pc=body_res.ret_pc,
+                    ret_val_label=body_res.ret_val_label,
+                )
+
+            case "do_statement":
+                body_node = node.child_by_field_name("body")
+                cond_node = node.child_by_field_name("condition")
+
+                loop_cenv = self._invalidate_consts(cenv, body_node, cond_node)
+                entry_must = dict(self._must_env)
+                saved_uncond = self._uncond_reach
+                cur_env = dict(env)
+                loop_pc = pc
+                first_pass = True
                 try:
                     while True:
-                        cond = (
-                            self.expr(cond_node, env, pc)
-                            if cond_node is not None
-                            else rules.constant()
-                        )
-                        body_pc = rules.enter_branch(pc, cond)
-                        body_env, _ = self._stmt(body_node, env, body_pc)
-                        for upd in node.children_by_field_name("update"):
-                            body_env = self._expr_stmt(upd, body_env, body_pc)
-                        if self._has_abrupt_flow(body_node):
-                            next_pc = body_pc
-                        new_env = rules.merge(env, body_env)
-                        if new_env == env:
-                            return env, next_pc
-                        env = new_env
-                finally:
-                    self._cond_depth -= 1
+                        if not first_pass:
+                            self._uncond_reach = False
+                        self._must_env = dict(entry_must)
+                        body_res = self._stmt(body_node, cur_env, loop_cenv, loop_pc)
+                        first_pass = False
 
-            case (
-                "switch_expression" | "switch_statement"
-            ):  # switch (c) { ... } (Improvement 2)
+                        pre_cond_envs = (
+                            [body_res.normal[0]] if body_res.normal is not None else []
+                        ) + body_res.cont_envs
+                        if not pre_cond_envs:
+                            break
+
+                        cond_in_env = rules.merge(*pre_cond_envs)
+                        cond_in_pc = loop_pc | body_res.brk_pc | body_res.ret_pc
+                        cond_lbl, env_after_cond, _, _ = self._eval_expr(
+                            cond_node, cond_in_env, loop_cenv, cond_in_pc
+                        )
+                        if self.eval_const(cond_node, loop_cenv) is False:
+                            post_env = rules.merge(env_after_cond, *body_res.brk_envs)
+                            post_pc = pc | body_res.ret_pc
+                            return StmtResult(
+                                normal=(post_env, loop_cenv, post_pc),
+                                must_env=dict(self._must_env),
+                                uncond_normal=not bool(body_res.ret_pc),
+                                ret_pc=body_res.ret_pc,
+                                ret_val_label=body_res.ret_val_label,
+                            )
+
+                        new_loop_pc = rules.enter_branch(cond_in_pc, cond_lbl)
+                        new_env = rules.merge(cur_env, env_after_cond)
+                        if new_env == cur_env and new_loop_pc == loop_pc:
+                            break
+                        cur_env = new_env
+                        loop_pc = new_loop_pc
+                finally:
+                    self._uncond_reach = saved_uncond
+
+                self._must_env = intersect_must([entry_must, self._must_env])
+                if not pre_cond_envs and not body_res.brk_envs:
+                    self._uncond_reach = False
+                    return StmtResult(
+                        normal=None,
+                        must_env={},
+                        uncond_normal=False,
+                        ret_pc=body_res.ret_pc,
+                        ret_val_label=body_res.ret_val_label,
+                    )
+
+                if pre_cond_envs and self.eval_const(cond_node, loop_cenv) is True:
+                    if not body_res.brk_envs:
+                        self._uncond_reach = False
+                        return StmtResult(
+                            normal=None,
+                            must_env={},
+                            uncond_normal=False,
+                            ret_pc=body_res.ret_pc,
+                            ret_val_label=body_res.ret_val_label,
+                        )
+                    post_env = rules.merge(*body_res.brk_envs)
+                elif pre_cond_envs:
+                    post_env = rules.merge(env_after_cond, *body_res.brk_envs)
+                else:
+                    post_env = rules.merge(*body_res.brk_envs)
+
+                if body_res.ret_pc:
+                    self._uncond_reach = False
+                post_pc = pc | body_res.ret_pc
+                return StmtResult(
+                    normal=(post_env, loop_cenv, post_pc),
+                    must_env=dict(self._must_env),
+                    uncond_normal=not bool(body_res.ret_pc),
+                    ret_pc=body_res.ret_pc,
+                    ret_val_label=body_res.ret_val_label,
+                )
+
+            case "switch_expression" | "switch_statement":
                 cond_node = node.child_by_field_name("condition")
                 body_node = node.child_by_field_name("body")
-                cond = self.expr(cond_node, env, pc)
-                switch_pc = rules.enter_branch(pc, cond)
+                cond_lbl, env1, cenv1, _ = self._eval_expr(cond_node, env, cenv, pc)
+                switch_pc = rules.enter_branch(pc, cond_lbl)
                 if body_node is None:
-                    return env, pc
-                self._invalidate_assigned_consts(body_node)
-                arm_envs: list[Env] = []
-                any_abrupt = False
-                self._cond_depth += 1
+                    return StmtResult(
+                        normal=(env1, cenv1, pc),
+                        must_env=dict(self._must_env),
+                        uncond_normal=True,
+                    )
+
+                sw_cenv = self._invalidate_consts(cenv1, body_node)
+                entry_must = dict(self._must_env)
+                saved_uncond = self._uncond_reach
+
+                exit_envs: list[Env] = []
+                cont_envs: list[Env] = []
+                cont_pc = rules.PUBLIC
+                ret_pc = rules.PUBLIC
+                ret_val = rules.PUBLIC
+                has_default = False
+                fall_env: Env | None = None
+                fall_pc: Label = switch_pc
+
                 try:
+                    self._uncond_reach = False
                     for group in body_node.named_children:
-                        arm_env = dict(env)
-                        cur_pc = switch_pc
+                        arm_env = (
+                            rules.merge(env1, fall_env)
+                            if fall_env is not None
+                            else dict(env1)
+                        )
+                        cur_pc = fall_pc if fall_env is not None else switch_pc
+                        is_rule = group.type == "switch_rule"
+                        arm_open = True
+
                         for child in group.named_children:
                             if child.type == "switch_label":
+                                if "default" in text(child):
+                                    has_default = True
                                 for lchild in child.named_children:
-                                    cur_pc = rules.enter_branch(
-                                        cur_pc, self.expr(lchild, arm_env, cur_pc)
+                                    l_lbl, arm_env, _, _ = self._eval_expr(
+                                        lchild, arm_env, sw_cenv, cur_pc
                                     )
-                            else:
-                                arm_env, cur_pc = self._stmt(child, arm_env, cur_pc)
-                        if self._has_abrupt_flow(group):
-                            any_abrupt = True
-                        arm_envs.append(arm_env)
-                finally:
-                    self._cond_depth -= 1
-                merged = rules.merge(env, *arm_envs) if arm_envs else env
-                return merged, (switch_pc if any_abrupt else pc)
+                                    cur_pc = rules.enter_branch(cur_pc, l_lbl)
+                            elif arm_open:
+                                res = self._stmt(child, arm_env, sw_cenv, cur_pc)
+                                exit_envs.extend(res.brk_envs)
+                                cont_envs.extend(res.cont_envs)
+                                cont_pc |= res.cont_pc
+                                ret_pc |= res.ret_pc
+                                ret_val |= res.ret_val_label
+                                if res.normal is None:
+                                    arm_open = False
+                                else:
+                                    arm_env, _, cur_pc = res.normal
 
-            case "return_statement":  # a sink only with @Sec on the method
-                if node.named_children and self.method.return_clearance is not None:
-                    label = self.expr(node.named_children[0], env, pc)
-                    clearance = self.lattice.clearance(self.method.return_clearance)
-                    self.check(node, label, pc, clearance)
-                return env, pc
+                        if arm_open:
+                            if is_rule:
+                                # Java `case X -> stmt` does not fall through!
+                                exit_envs.append(arm_env)
+                                fall_env = None
+                            else:
+                                fall_env = arm_env
+                                fall_pc = cur_pc
+                        else:
+                            fall_env = None
+                finally:
+                    self._uncond_reach = saved_uncond
+
+                if fall_env is not None:
+                    exit_envs.append(fall_env)
+                if not has_default:
+                    exit_envs.append(env1)
+
+                self._must_env = entry_must
+                if not exit_envs:
+                    self._uncond_reach = False
+                    return StmtResult(
+                        normal=None,
+                        must_env={},
+                        uncond_normal=False,
+                        cont_envs=cont_envs,
+                        cont_pc=cont_pc,
+                        ret_pc=ret_pc,
+                        ret_val_label=ret_val,
+                    )
+
+                # `break` is consumed by `switch`; only `ret_pc` and loop `cont_pc` escape!
+                if ret_pc or cont_pc:
+                    self._uncond_reach = False
+                post_pc = pc | ret_pc | cont_pc
+                merged = rules.merge(*exit_envs)
+                return StmtResult(
+                    normal=(merged, sw_cenv, post_pc),
+                    must_env=dict(self._must_env),
+                    uncond_normal=not bool(ret_pc or cont_pc),
+                    cont_envs=cont_envs,
+                    cont_pc=cont_pc,
+                    ret_pc=ret_pc,
+                    ret_val_label=ret_val,
+                )
+
+            case "return_statement":
+                val_lbl = rules.PUBLIC
+                cur_env, cur_cenv = env, cenv
+                v_must = rules.PUBLIC
+                if node.named_children:
+                    val_lbl, cur_env, cur_cenv, v_must = self._eval_expr(
+                        node.named_children[0], env, cenv, pc
+                    )
+                    if self.method.return_clearance is not None:
+                        clearance = self.lattice.clearance(self.method.return_clearance)
+                        self.check(node, val_lbl, pc, clearance, expr_must=v_must)
+                ret_val_lbl = rules.assign(val_lbl, pc)
+                return StmtResult(
+                    normal=None,
+                    must_env={},
+                    uncond_normal=False,
+                    ret_pc=pc,
+                    ret_val_label=ret_val_lbl,
+                )
+
+            case "throw_statement":
+                if node.named_children:
+                    self._eval_expr(node.named_children[0], env, cenv, pc)
+                return StmtResult(
+                    normal=None,
+                    must_env={},
+                    uncond_normal=False,
+                    ret_pc=pc,
+                )
+
+            case "break_statement":
+                return StmtResult(
+                    normal=None,
+                    must_env={},
+                    uncond_normal=False,
+                    brk_envs=[dict(env)],
+                    brk_pc=pc,
+                )
+
+            case "continue_statement":
+                return StmtResult(
+                    normal=None,
+                    must_env={},
+                    uncond_normal=False,
+                    cont_envs=[dict(env)],
+                    cont_pc=pc,
+                )
 
             case _:
-                return env, pc
-
-    def _expr_stmt(self, e: tree_sitter.Node, env: Env, pc: Label) -> Env:
-        if e.type == "assignment_expression":  # x = e;  x += e;  arr[i] = x;
-            lhs = e.child_by_field_name("left")
-            rhs = e.child_by_field_name("right")
-            op = text(e.child_by_field_name("operator"))
-            label = self.expr(rhs, env, pc)
-            if lhs is not None and lhs.type == "array_access":
-                # Monolithic array write with index tainting:
-                # L(arr') = L(arr) ∪ L(x) ∪ L(i) ∪ pc
-                arr_name, idx_label = self._unwrap_array_target(lhs, env, pc)
-                arr_label = env.get(arr_name, rules.PUBLIC)
-                combined = rules.binary(arr_label, rules.binary(label, idx_label))
-                return self.write(e, arr_name, combined, env, pc, None)
-
-            name = text(lhs)
-            cval = self.eval_const(rhs)
-            if op != "=":
-                label = rules.binary(env.get(name, rules.PUBLIC), label)
-                old_c = self.const_env.get(name)
-                if type(old_c) is int and type(cval) is int:
-                    match op:
-                        case "+=":
-                            cval = i32(old_c + cval)
-                        case "-=":
-                            cval = i32(old_c - cval)
-                        case "*=":
-                            cval = i32(old_c * cval)
-                        case _:
-                            cval = None
-                elif isinstance(old_c, str) and isinstance(cval, str) and op == "+=":
-                    cval = old_c + cval
-                else:
-                    cval = None
-            return self.write(e, name, label, env, pc, cval)
-        if e.type == "update_expression":  # x++; or arr[i]++;
-            target = e.named_children[0]
-            if target.type == "array_access":
-                arr_name, idx_label = self._unwrap_array_target(target, env, pc)
-                arr_label = env.get(arr_name, rules.PUBLIC)
-                combined = rules.binary(arr_label, idx_label)
-                return self.write(e, arr_name, combined, env, pc, None)
-            name = text(target)
-            label = rules.binary(env.get(name, rules.PUBLIC), rules.constant())
-            old_c = self.const_env.get(name)
-            cval: ConstVal = None
-            if type(old_c) is int:
-                cval = i32(old_c + 1) if "++" in text(e) else i32(old_c - 1)
-            return self.write(e, name, label, env, pc, cval)
-        self.expr(e, env, pc)  # e.g. a call to a sink
-        return env
+                return StmtResult(
+                    normal=(env, cenv, pc),
+                    must_env=dict(self._must_env),
+                    uncond_normal=True,
+                )
 
 
 def predict_queries(analysis: Analysis) -> dict[str, str]:
-    """Improvement 5: Predict all JPAMB queries (`assertion error`, `ok`, `*`, etc.)
-    with calibrated probabilities instead of `50%` and `skip`."""
+    """Emit calibrated JPAMB symbolic categories for confidentiality queries
+    (`assertion error`, `ok`) and abstain honestly (`50%`, wager 0) on
+    runtime-error/termination queries not analyzed by the syntactic AST pass."""
     has_leak = bool(analysis.leaks)
     has_uncond_leak = bool(analysis.unconditional_leaks)
 
     preds: dict[str, str] = {}
     for query in jpamb.QUERIES:
         if query == "assertion error":
-            preds[query] = "90%" if has_leak else "10%"
+            if has_uncond_leak:
+                preds[query] = "definite-leak"
+            elif has_leak:
+                preds[query] = "possible-leak"
+            else:
+                preds[query] = "no-leak"
         elif query == "ok":
             if not has_leak:
-                preds[query] = "95%"
+                preds[query] = "ok-safe"
             elif not has_uncond_leak:
-                # Leak occurs only inside a conditional branch; the other branch returns ok!
-                preds[query] = "80%"
+                # Leak is conditional; safe paths can still finish `ok`!
+                preds[query] = "ok-maybe"
             else:
-                # Top-level unconditional leak fails on every input
-                preds[query] = "10%"
+                # Definite leak on every reaching path fails on every input
+                preds[query] = "no-ok"
         else:
-            preds[query] = "5%"
+            preds[query] = "50%"
     return preds
 
 
@@ -879,7 +1588,11 @@ def _method_policy_from_ast(
     """Fallback builder for `MethodSecurityPolicy` directly from the Java AST
     when a newly added source method has not yet been decompiled by `jpamb build`."""
     p_node = node.child_by_field_name("parameters")
-    params = p_node.named_children if p_node is not None else []
+    params = [
+        c
+        for c in (p_node.named_children if p_node is not None else [])
+        if c.type == "formal_parameter"
+    ]
     param_labels = []
     param_constraints = []
     for p in params:
@@ -900,6 +1613,28 @@ def _method_policy_from_ast(
         param_slots=tuple(range(len(params))),
         param_constraints=tuple(param_constraints),
     )
+
+
+def _jvm_type_to_java_name(t: jvm.Type) -> str:
+    match t.encode():
+        case "I":
+            return "int"
+        case "Z":
+            return "boolean"
+        case "B":
+            return "byte"
+        case "S":
+            return "short"
+        case "C":
+            return "char"
+        case "J":
+            return "long"
+        case "F":
+            return "float"
+        case "D":
+            return "double"
+        case other:
+            return other
 
 
 def main():
@@ -927,13 +1662,20 @@ def main():
         """,
     )
     matches = tree_sitter.QueryCursor(query).captures(tree.root_node)["method"]
+    expected_types = [_jvm_type_to_java_name(t) for t in methodid.extension.params]
     node = matches[0]
     for candidate in matches:
         p_node = candidate.child_by_field_name("parameters")
-        params = p_node.named_children if p_node is not None else []
+        params = [
+            c
+            for c in (p_node.named_children if p_node is not None else [])
+            if c.type == "formal_parameter"
+        ]
         if len(params) == len(methodid.extension.params):
             node = candidate
-            break
+            decl_types = [text(p.child_by_field_name("type")) for p in params]
+            if decl_types == expected_types:
+                break
 
     try:
         method = policy.method(methodid)
@@ -942,8 +1684,18 @@ def main():
 
     # Parameters have the fixed @Sec set (∅ without one), the pc starts at ∅.
     analysis = Analysis(policy, method, tree_root=tree.root_node)
-    params = node.child_by_field_name("parameters").named_children
+    p_node = node.child_by_field_name("parameters")
+    params = [
+        c
+        for c in (p_node.named_children if p_node is not None else [])
+        if c.type == "formal_parameter"
+    ]
     names = [text(p.child_by_field_name("name")) for p in params]
+    analysis.non_int32_vars = {
+        text(p.child_by_field_name("name"))
+        for p in params
+        if text(p.child_by_field_name("type")) in NARROW_OR_WIDE_TYPES
+    }
     analysis.fixed = dict(zip(names, analysis.lattice.param_labels(method)))
     env = dict(analysis.fixed)
 

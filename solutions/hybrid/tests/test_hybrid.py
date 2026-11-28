@@ -105,15 +105,23 @@ def test_untaken_secret_branch_caught_by_hybrid_pretaint():
 
 
 def test_advanced_leaks_nested_while_corner_cases():
-    # Deeply nested while loops with narrow corner conditions: syntactic catches the leak
-    # even when the fuzzer's bounded campaign only partially covers the loop body.
+    # Deeply nested while loops with narrow corner conditions: syntactic/hybrid-pretaint
+    # catches the leak even when the fuzzer's bounded campaign only partially covers the loop body.
     preds_weird = run_cli("jpamb.cases.AdvancedLeaks.nestedWhileWeirdCaseLeak:(III)V")
-    assert preds_weird["assertion error"] in ("confirmed-leak", "syntactic-deep-leak")
+    assert preds_weird["assertion error"] in (
+        "confirmed-leak",
+        "hybrid-pretaint-leak",
+        "syntactic-deep-leak",
+    )
 
     preds_triple = run_cli(
         "jpamb.cases.AdvancedLeaks.tripleNestedWhileCornerLeak:(IIII)V"
     )
-    assert preds_triple["assertion error"] in ("confirmed-leak", "syntactic-deep-leak")
+    assert preds_triple["assertion error"] in (
+        "confirmed-leak",
+        "hybrid-pretaint-leak",
+        "syntactic-deep-leak",
+    )
 
     preds_safe = run_cli("jpamb.cases.AdvancedLeaks.nestedWhileSafe:(III)V")
     assert preds_safe["assertion error"] in ("confirmed-safe", "not-found")

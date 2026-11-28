@@ -510,6 +510,7 @@ def analyze_hybrid(
         runs=runs,
         full_coverage=full_cov,
         limited_runs=statuses.get("step-limit", 0),
+        unsupported_runs=statuses.get("unsupported", 0),
     )
 
     return HybridReport(
@@ -534,6 +535,7 @@ def fuse_predictions(
     runs: int,
     full_coverage: bool,
     limited_runs: int = 0,
+    unsupported_runs: int = 0,
 ) -> dict[str, str]:
     """Fuse syntactic AST leak detection with dynamic concrete witnesses and coverage.
 
@@ -543,12 +545,14 @@ def fuse_predictions(
     has_dynamic_violation = bool(findings) or ("assertion error" in outcomes)
     has_hybrid_pretaint_violation = bool(hybrid_pre_taint_findings)
     has_dynamic_ok = "ok" in outcomes
+    all_unsupported = unsupported_runs == runs and runs > 0
+    all_limited = limited_runs == runs and runs > 0
 
     preds: dict[str, str] = {}
     for q in jpamb.QUERIES:
         if q == "*":
-            if limited_runs == runs and runs > 0:
-                preds[q] = "timeout"
+            if all_limited or all_unsupported:
+                preds[q] = "50%"
             else:
                 preds[q] = "not-found"
         elif q == "assertion error":
@@ -562,6 +566,9 @@ def fuse_predictions(
                 # A calibrated category for an unconfirmed warning with full
                 # instruction coverage; this does not prove a false positive.
                 preds[q] = "syntactic-false-positive"
+            elif has_syntactic_leak and has_hybrid_pretaint_violation:
+                # Untaken secret-guarded branch modified a local reaching a sink.
+                preds[q] = "hybrid-pretaint-leak"
             elif has_syntactic_leak and not full_coverage:
                 # A static warning remains unconfirmed under incomplete coverage.
                 preds[q] = "syntactic-deep-leak"
@@ -574,11 +581,24 @@ def fuse_predictions(
                 preds[q] = "confirmed-ok"
             elif has_dynamic_ok:
                 preds[q] = "partial-ok"
+            elif all_limited:
+                # Step-limit exhaustion provides no evidence about `ok`.
+                preds[q] = "50%"
+            elif all_unsupported:
+                # Fall back to syntactic summary when concrete monitor is unsupported (e.g. helpers)
+                if not has_syntactic_leak:
+                    preds[q] = "confirmed-ok"
+                elif syntactic.has_unconditional_leak:
+                    preds[q] = "not-found"
+                else:
+                    preds[q] = "partial-ok"
             else:
                 preds[q] = "not-found"
         else:
             if q in outcomes:
                 preds[q] = "found"
+            elif all_limited or all_unsupported:
+                preds[q] = "50%"
             elif full_coverage:
                 preds[q] = "covered-not-found"
             else:

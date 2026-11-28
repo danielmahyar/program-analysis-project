@@ -18,7 +18,7 @@
       "steps": 1800,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 19.199834001483396,
+      "warm_median_ms": 26.013000002421904,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -35,7 +35,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 4.476042005990166,
+      "warm_median_ms": 6.71409999995376,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.computedDeadBranchSafe:(I)V",
@@ -44,7 +44,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 3.5562089979066513
+      "warm_median_ms": 2.316699999937555
     },
     "total_opcodes": 19,
     "unbounded": {
@@ -57,7 +57,7 @@
       "pure_label_steps": 19,
       "status": "safe",
       "steps": 17,
-      "warm_median_ms": 1.2977080041309819
+      "warm_median_ms": 0.853000001370674
     }
   },
   "jpamb.cases.AdvancedLeaks.continueSkipsSink:(I)V": {
@@ -83,7 +83,7 @@
       "steps": 2148,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 20.182457999908365,
+      "warm_median_ms": 29.329900000448106,
       "witnesses": [
         "(0)"
       ]
@@ -103,7 +103,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 18.80287500534905,
+      "warm_median_ms": 26.128800000151386,
       "witnesses": [
         "(0)"
       ]
@@ -116,7 +116,7 @@
         "leak at line 248: publishLow(i)  ({High, Mid} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.5401670025312342
+      "warm_median_ms": 2.4702999980945606
     },
     "total_opcodes": 13,
     "unbounded": {
@@ -137,7 +137,7 @@
       "pure_label_steps": 16,
       "status": "violation",
       "steps": 27,
-      "warm_median_ms": 1.1784999951487407
+      "warm_median_ms": 1.7576999998709653
     }
   },
   "jpamb.cases.AdvancedLeaks.continueSkipsSinkSafe:(I)V": {
@@ -163,7 +163,7 @@
       "steps": 2216,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 21.928542002569884,
+      "warm_median_ms": 28.99989999787067,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -180,7 +180,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 4.654292002669536,
+      "warm_median_ms": 6.6597000004549045,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.continueSkipsSinkSafe:(I)V",
@@ -189,7 +189,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.8144589994335547
+      "warm_median_ms": 2.432000001135748
     },
     "total_opcodes": 13,
     "unbounded": {
@@ -202,7 +202,7 @@
       "pure_label_steps": 16,
       "status": "safe",
       "steps": 27,
-      "warm_median_ms": 1.2699580038315617
+      "warm_median_ms": 1.6770000001997687
     }
   },
   "jpamb.cases.AdvancedLeaks.doWhileLeak:(I)V": {
@@ -228,7 +228,7 @@
       "steps": 65777,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 564.5665830015787,
+      "warm_median_ms": 723.3790999998746,
       "witnesses": [
         "(2)"
       ]
@@ -248,7 +248,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 506.2292910006363,
+      "warm_median_ms": 673.9957999998296,
       "witnesses": [
         "(2)"
       ]
@@ -256,12 +256,12 @@
     "method": "jpamb.cases.AdvancedLeaks.doWhileLeak:(I)V",
     "short_name": "AdvancedLeaks.doWhileLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 106: publishLow(count)  ({High, Mid} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.4578330010408536
+      "warm_median_ms": 2.435500002320623
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -282,7 +282,7 @@
       "pure_label_steps": 22,
       "status": "violation",
       "steps": 30,
-      "warm_median_ms": 1.4909580058883876
+      "warm_median_ms": 1.9078999976045452
     }
   },
   "jpamb.cases.AdvancedLeaks.earlyReturnBeforeSink:(I)V": {
@@ -308,7 +308,7 @@
       "steps": 340,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 8.76766600413248,
+      "warm_median_ms": 7.921899999928428,
       "witnesses": [
         "(0)"
       ]
@@ -328,7 +328,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.662374995357823,
+      "warm_median_ms": 9.60789999953704,
       "witnesses": [
         "(0)"
       ]
@@ -336,12 +336,12 @@
     "method": "jpamb.cases.AdvancedLeaks.earlyReturnBeforeSink:(I)V",
     "short_name": "AdvancedLeaks.earlyReturnBeforeSink",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 39: publishLow(0)  ({High, Mid} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 3.794459000346251
+      "warm_median_ms": 2.2795000004407484
     },
     "total_opcodes": 6,
     "unbounded": {
@@ -362,7 +362,7 @@
       "pure_label_steps": 6,
       "status": "violation",
       "steps": 6,
-      "warm_median_ms": 0.5324169978848659
+      "warm_median_ms": 0.3194999990228098
     }
   },
   "jpamb.cases.AdvancedLeaks.earlyReturnSafe:(I)V": {
@@ -388,7 +388,7 @@
       "steps": 420,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 6.598540996492375,
+      "warm_median_ms": 9.300099998654332,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -405,7 +405,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.441958997223992,
+      "warm_median_ms": 3.8936000019020867,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.earlyReturnSafe:(I)V",
@@ -414,7 +414,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.3796249986626208
+      "warm_median_ms": 2.2437000006902963
     },
     "total_opcodes": 6,
     "unbounded": {
@@ -427,7 +427,7 @@
       "pure_label_steps": 6,
       "status": "safe",
       "steps": 6,
-      "warm_median_ms": 0.27691600553225726
+      "warm_median_ms": 0.31229999876813963
     }
   },
   "jpamb.cases.AdvancedLeaks.forLoopLeak:(I)V": {
@@ -453,7 +453,7 @@
       "steps": 68996,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 574.8329159978312,
+      "warm_median_ms": 756.5065999988292,
       "witnesses": [
         "(1)"
       ]
@@ -473,7 +473,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 495.58087500190595,
+      "warm_median_ms": 671.2105999977211,
       "witnesses": [
         "(1)"
       ]
@@ -481,12 +481,12 @@
     "method": "jpamb.cases.AdvancedLeaks.forLoopLeak:(I)V",
     "short_name": "AdvancedLeaks.forLoopLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 80: publishLow(sum)  ({High, Mid} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.5043750026961789
+      "warm_median_ms": 2.462699998432072
     },
     "total_opcodes": 13,
     "unbounded": {
@@ -507,7 +507,7 @@
       "pure_label_steps": 21,
       "status": "violation",
       "steps": 40,
-      "warm_median_ms": 1.8397079984424636
+      "warm_median_ms": 2.2833999973954633
     }
   },
   "jpamb.cases.AdvancedLeaks.forLoopSafe:(I)V": {
@@ -533,7 +533,7 @@
       "steps": 66421,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 601.8601249961648,
+      "warm_median_ms": 722.8073000005679,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -550,7 +550,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 5.185082998650614,
+      "warm_median_ms": 7.169200001953868,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.forLoopSafe:(I)V",
@@ -559,7 +559,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.4534579968312755
+      "warm_median_ms": 2.3806999997759704
     },
     "total_opcodes": 13,
     "unbounded": {
@@ -572,7 +572,7 @@
       "pure_label_steps": 21,
       "status": "safe",
       "steps": 38,
-      "warm_median_ms": 1.7982909994316287
+      "warm_median_ms": 2.200700000685174
     }
   },
   "jpamb.cases.AdvancedLeaks.nestedThresholdLeak:(II)V": {
@@ -602,7 +602,7 @@
       "steps": 995,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 12.345457995252218,
+      "warm_median_ms": 17.905799999425653,
       "witnesses": [
         "(401, 1)"
       ]
@@ -622,7 +622,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 12.489749999076594,
+      "warm_median_ms": 17.552199999045115,
       "witnesses": [
         "(401, 1)"
       ]
@@ -630,12 +630,12 @@
     "method": "jpamb.cases.AdvancedLeaks.nestedThresholdLeak:(II)V",
     "short_name": "AdvancedLeaks.nestedThresholdLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 148: publishMid(out)  ({High, Mid} -> {Mid})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.4471659960690886
+      "warm_median_ms": 2.345099997910438
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -656,7 +656,7 @@
       "pure_label_steps": 15,
       "status": "violation",
       "steps": 18,
-      "warm_median_ms": 0.7657909955014475
+      "warm_median_ms": 0.960600002144929
     }
   },
   "jpamb.cases.AdvancedLeaks.nestedWhileSafe:(III)V": {
@@ -682,7 +682,7 @@
       "steps": 11882,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 109.6806249988731,
+      "warm_median_ms": 150.56130000084522,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -699,7 +699,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.191583001054823,
+      "warm_median_ms": 8.955299999797717,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.nestedWhileSafe:(III)V",
@@ -708,7 +708,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.963458002137486
+      "warm_median_ms": 3.262000001996057
     },
     "total_opcodes": 46,
     "unbounded": {
@@ -721,7 +721,7 @@
       "pure_label_steps": 58,
       "status": "safe",
       "steps": 450,
-      "warm_median_ms": 30.285042004834395
+      "warm_median_ms": 37.979800003085984
     }
   },
   "jpamb.cases.AdvancedLeaks.nestedWhileWeirdCaseLeak:(III)V": {
@@ -751,7 +751,7 @@
       "steps": 11373,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 106.42654100229265,
+      "warm_median_ms": 143.343100000493,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -769,18 +769,18 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 82.35533299739473,
+      "warm_median_ms": 112.34150000018417,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.nestedWhileWeirdCaseLeak:(III)V",
     "short_name": "AdvancedLeaks.nestedWhileWeirdCaseLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 180: publishLow(badge)  ({High, Mid} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.8404590009595267
+      "warm_median_ms": 3.0345000013767276
     },
     "total_opcodes": 43,
     "unbounded": {
@@ -801,7 +801,7 @@
       "pure_label_steps": 94,
       "status": "violation",
       "steps": 205,
-      "warm_median_ms": 13.732792001974303
+      "warm_median_ms": 16.988799998216564
     }
   },
   "jpamb.cases.AdvancedLeaks.overwrittenAfterBranchSafe:(I)V": {
@@ -827,7 +827,7 @@
       "steps": 1120,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 12.76295800198568,
+      "warm_median_ms": 18.03680000011809,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -844,7 +844,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.345541001181118,
+      "warm_median_ms": 4.87980000252719,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.overwrittenAfterBranchSafe:(I)V",
@@ -853,7 +853,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.4702919943374582
+      "warm_median_ms": 2.4545000014768448
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -866,7 +866,7 @@
       "pure_label_steps": 13,
       "status": "safe",
       "steps": 16,
-      "warm_median_ms": 0.5524169973796234
+      "warm_median_ms": 0.7139999979699496
     }
   },
   "jpamb.cases.AdvancedLeaks.ternaryDeadBranchSafe:(I)V": {
@@ -888,7 +888,7 @@
       "steps": 1100,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 12.983084001461975,
+      "warm_median_ms": 17.535599999973783,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -905,7 +905,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.648957994300872,
+      "warm_median_ms": 4.880500000581378,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.ternaryDeadBranchSafe:(I)V",
@@ -914,7 +914,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.4119170009507798
+      "warm_median_ms": 2.2791999981564004
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -927,7 +927,7 @@
       "pure_label_steps": 16,
       "status": "safe",
       "steps": 10,
-      "warm_median_ms": 0.34891699760919437
+      "warm_median_ms": 0.41419999979552813
     }
   },
   "jpamb.cases.AdvancedLeaks.ternaryImplicitLeak:(I)V": {
@@ -953,7 +953,7 @@
       "steps": 740,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 9.949708000931423,
+      "warm_median_ms": 13.522900000680238,
       "witnesses": [
         "(0)"
       ]
@@ -972,7 +972,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.706415999971796,
+      "warm_median_ms": 13.773399998171953,
       "witnesses": [
         "(0)"
       ]
@@ -985,7 +985,7 @@
         "leak at line 59: publishLow(x)  ({High, Mid} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.5162920026341453
+      "warm_median_ms": 2.287600000272505
     },
     "total_opcodes": 10,
     "unbounded": {
@@ -1006,7 +1006,7 @@
       "pure_label_steps": 10,
       "status": "violation",
       "steps": 14,
-      "warm_median_ms": 0.5070420011179522
+      "warm_median_ms": 0.6245000004128087
     }
   },
   "jpamb.cases.AdvancedLeaks.tripleNestedWhileCornerLeak:(IIII)V": {
@@ -1036,7 +1036,7 @@
       "steps": 10189,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 104.06029199657496,
+      "warm_median_ms": 136.34730000194395,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -1054,18 +1054,18 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 76.12758300092537,
+      "warm_median_ms": 103.08829999848967,
       "witnesses": []
     },
     "method": "jpamb.cases.AdvancedLeaks.tripleNestedWhileCornerLeak:(IIII)V",
     "short_name": "AdvancedLeaks.tripleNestedWhileCornerLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 212: publishLow(result)  ({High, Mid} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 2.4397500019404106
+      "warm_median_ms": 4.139100001339102
     },
     "total_opcodes": 64,
     "unbounded": {
@@ -1086,7 +1086,7 @@
       "pure_label_steps": 142,
       "status": "violation",
       "steps": 490,
-      "warm_median_ms": 40.60895800648723
+      "warm_median_ms": 49.81739999857382
     }
   },
   "jpamb.cases.BasicLeaks.explicitArithmetic:(I)V": {
@@ -1108,7 +1108,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 9.399750000739004,
+      "warm_median_ms": 9.509299998171628,
       "witnesses": [
         "(0)"
       ]
@@ -1127,7 +1127,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 7.376292000117246,
+      "warm_median_ms": 10.451800000737421,
       "witnesses": [
         "(0)"
       ]
@@ -1140,7 +1140,7 @@
         "leak at line 51: publish(secret + 1)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 3.3135830017272383
+      "warm_median_ms": 1.961099998879945
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -1161,7 +1161,7 @@
       "pure_label_steps": 5,
       "status": "violation",
       "steps": 5,
-      "warm_median_ms": 0.37200000224402174
+      "warm_median_ms": 0.22320000061881728
     }
   },
   "jpamb.cases.BasicLeaks.explicitConstantSafe:(I)V": {
@@ -1183,7 +1183,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 8.508291997713968,
+      "warm_median_ms": 11.966200003371341,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -1200,7 +1200,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.4756660059210844,
+      "warm_median_ms": 3.6978999996790662,
       "witnesses": []
     },
     "method": "jpamb.cases.BasicLeaks.explicitConstantSafe:(I)V",
@@ -1209,7 +1209,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.1939589967369102
+      "warm_median_ms": 2.03499999770429
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -1222,7 +1222,7 @@
       "pure_label_steps": 5,
       "status": "safe",
       "steps": 5,
-      "warm_median_ms": 0.12329200399108231
+      "warm_median_ms": 0.15939999866532162
     }
   },
   "jpamb.cases.BasicLeaks.explicitCopy:(I)V": {
@@ -1244,7 +1244,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.163209000078496,
+      "warm_median_ms": 8.812199997919379,
       "witnesses": [
         "(0)"
       ]
@@ -1263,7 +1263,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.53779099957319,
+      "warm_median_ms": 9.40199999968172,
       "witnesses": [
         "(0)"
       ]
@@ -1276,7 +1276,7 @@
         "leak at line 38: publish(x)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2975000063306652
+      "warm_median_ms": 1.9769999998970889
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -1297,7 +1297,7 @@
       "pure_label_steps": 5,
       "status": "violation",
       "steps": 5,
-      "warm_median_ms": 0.12587499804794788
+      "warm_median_ms": 0.1722999986668583
     }
   },
   "jpamb.cases.BasicLeaks.explicitDirect:(I)V": {
@@ -1319,7 +1319,7 @@
       "steps": 200,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 4.591542005073279,
+      "warm_median_ms": 6.650799998169532,
       "witnesses": [
         "(0)"
       ]
@@ -1338,7 +1338,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 5.360709001251962,
+      "warm_median_ms": 7.828100002370775,
       "witnesses": [
         "(0)"
       ]
@@ -1351,7 +1351,7 @@
         "leak at line 25: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.1769999982789159
+      "warm_median_ms": 1.9310999996378087
     },
     "total_opcodes": 3,
     "unbounded": {
@@ -1372,7 +1372,7 @@
       "pure_label_steps": 3,
       "status": "violation",
       "steps": 3,
-      "warm_median_ms": 0.0775419975980185
+      "warm_median_ms": 0.11420000009820797
     }
   },
   "jpamb.cases.BasicLeaks.explicitDirectSafe:(I)V": {
@@ -1394,7 +1394,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 7.734041995718144,
+      "warm_median_ms": 9.630100001231767,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -1411,7 +1411,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.487125006155111,
+      "warm_median_ms": 3.2671000008122064,
       "witnesses": []
     },
     "method": "jpamb.cases.BasicLeaks.explicitDirectSafe:(I)V",
@@ -1420,7 +1420,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.171957999758888
+      "warm_median_ms": 1.9425000027695205
     },
     "total_opcodes": 3,
     "unbounded": {
@@ -1433,7 +1433,7 @@
       "pure_label_steps": 3,
       "status": "safe",
       "steps": 3,
-      "warm_median_ms": 0.08266700024250895
+      "warm_median_ms": 0.10430000111227855
     }
   },
   "jpamb.cases.BasicLeaks.explicitMixed:(II)V": {
@@ -1455,7 +1455,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.728583000949584,
+      "warm_median_ms": 9.723499999381602,
       "witnesses": [
         "(0, 0)"
       ]
@@ -1474,7 +1474,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 7.1004169949446805,
+      "warm_median_ms": 9.957300000678515,
       "witnesses": [
         "(0, 0)"
       ]
@@ -1487,7 +1487,7 @@
         "leak at line 57: publish(open + secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2651670040213503
+      "warm_median_ms": 1.9212999977753498
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -1508,7 +1508,7 @@
       "pure_label_steps": 5,
       "status": "violation",
       "steps": 5,
-      "warm_median_ms": 0.23387500550597906
+      "warm_median_ms": 0.2889000024879351
     }
   },
   "jpamb.cases.BasicLeaks.explicitMixedSafe:(II)V": {
@@ -1530,7 +1530,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.137000000919215,
+      "warm_median_ms": 13.054700000793673,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -1547,7 +1547,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.631499999552034,
+      "warm_median_ms": 4.045099998620572,
       "witnesses": []
     },
     "method": "jpamb.cases.BasicLeaks.explicitMixedSafe:(II)V",
@@ -1556,7 +1556,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.2521669996203855
+      "warm_median_ms": 1.9647000008262694
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -1569,7 +1569,7 @@
       "pure_label_steps": 5,
       "status": "safe",
       "steps": 5,
-      "warm_median_ms": 0.17875000048661605
+      "warm_median_ms": 0.221800000872463
     }
   },
   "jpamb.cases.BasicLeaks.explicitReturn:(I)I": {
@@ -1591,7 +1591,7 @@
       "steps": 200,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 4.109959001652896,
+      "warm_median_ms": 6.032699999195756,
       "witnesses": [
         "(0)"
       ]
@@ -1610,7 +1610,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 4.997707997972611,
+      "warm_median_ms": 7.024899998214096,
       "witnesses": [
         "(0)"
       ]
@@ -1623,7 +1623,7 @@
         "leak at line 70: return secret;  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2530410022009164
+      "warm_median_ms": 2.1149999993212987
     },
     "total_opcodes": 2,
     "unbounded": {
@@ -1644,7 +1644,7 @@
       "pure_label_steps": 2,
       "status": "violation",
       "steps": 2,
-      "warm_median_ms": 0.06283300172071904
+      "warm_median_ms": 0.08040000102482736
     }
   },
   "jpamb.cases.BasicLeaks.explicitReturnSafe:(I)I": {
@@ -1666,7 +1666,7 @@
       "steps": 200,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 3.6384579943842255,
+      "warm_median_ms": 5.474500001582783,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -1683,7 +1683,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 1.9094579984084703,
+      "warm_median_ms": 2.8772999976354185,
       "witnesses": []
     },
     "method": "jpamb.cases.BasicLeaks.explicitReturnSafe:(I)I",
@@ -1692,7 +1692,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.1697500012814999
+      "warm_median_ms": 1.9060000013269018
     },
     "total_opcodes": 2,
     "unbounded": {
@@ -1705,7 +1705,7 @@
       "pure_label_steps": 2,
       "status": "safe",
       "steps": 2,
-      "warm_median_ms": 0.058833000366576016
+      "warm_median_ms": 0.08819999857223593
     }
   },
   "jpamb.cases.BasicLeaks.implicitAfterBranchSafe:(II)V": {
@@ -1731,7 +1731,7 @@
       "steps": 904,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 11.692291998770088,
+      "warm_median_ms": 15.3372999993735,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -1748,7 +1748,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.1711670017102733,
+      "warm_median_ms": 4.422599999088561,
       "witnesses": []
     },
     "method": "jpamb.cases.BasicLeaks.implicitAfterBranchSafe:(II)V",
@@ -1757,7 +1757,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.2291660023038276
+      "warm_median_ms": 1.9990999971923884
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -1770,7 +1770,7 @@
       "pure_label_steps": 12,
       "status": "safe",
       "steps": 12,
-      "warm_median_ms": 0.45720899652224034
+      "warm_median_ms": 0.565199999982724
     }
   },
   "jpamb.cases.BasicLeaks.implicitIf:(I)V": {
@@ -1796,7 +1796,7 @@
       "steps": 800,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 11.636583003564738,
+      "warm_median_ms": 13.876299999537878,
       "witnesses": [
         "(1)"
       ]
@@ -1816,7 +1816,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 10.05687500583008,
+      "warm_median_ms": 13.920000001235167,
       "witnesses": [
         "(1)"
       ]
@@ -1824,12 +1824,12 @@
     "method": "jpamb.cases.BasicLeaks.implicitIf:(I)V",
     "short_name": "BasicLeaks.implicitIf",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 91: publish(x)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2741249956889078
+      "warm_median_ms": 1.9777000015892554
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -1850,7 +1850,7 @@
       "pure_label_steps": 12,
       "status": "violation",
       "steps": 12,
-      "warm_median_ms": 0.4630839976016432
+      "warm_median_ms": 0.5625000012514647
     }
   },
   "jpamb.cases.BasicLeaks.implicitIfElse:(I)V": {
@@ -1876,7 +1876,7 @@
       "steps": 660,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 8.775832997343969,
+      "warm_median_ms": 12.061599998560268,
       "witnesses": [
         "(0)"
       ]
@@ -1895,7 +1895,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 8.879000000888482,
+      "warm_median_ms": 12.787299998308299,
       "witnesses": [
         "(0)"
       ]
@@ -1908,7 +1908,7 @@
         "leak at line 116: publish(x)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2650830030906945
+      "warm_median_ms": 2.0557999996526632
     },
     "total_opcodes": 10,
     "unbounded": {
@@ -1929,7 +1929,7 @@
       "pure_label_steps": 10,
       "status": "violation",
       "steps": 13,
-      "warm_median_ms": 0.4620830004569143
+      "warm_median_ms": 0.6874999999126885
     }
   },
   "jpamb.cases.BasicLeaks.implicitIfSafe:(I)V": {
@@ -1955,7 +1955,7 @@
       "steps": 920,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 11.503125002491288,
+      "warm_median_ms": 16.156800000317162,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -1972,7 +1972,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.0530000003636815,
+      "warm_median_ms": 4.430900000443216,
       "witnesses": []
     },
     "method": "jpamb.cases.BasicLeaks.implicitIfSafe:(I)V",
@@ -1981,7 +1981,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.3002920022699982
+      "warm_median_ms": 2.0160999993095174
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -1994,7 +1994,7 @@
       "pure_label_steps": 9,
       "status": "safe",
       "steps": 12,
-      "warm_median_ms": 0.42083399603143334
+      "warm_median_ms": 0.5386000011640135
     }
   },
   "jpamb.cases.BasicLeaks.implicitReturn:(I)I": {
@@ -2020,7 +2020,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.188667000969872,
+      "warm_median_ms": 8.619100000942126,
       "witnesses": [
         "(0)",
         "(1)"
@@ -2040,7 +2040,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.695541997032706,
+      "warm_median_ms": 9.558800000377232,
       "witnesses": [
         "(0)",
         "(1)"
@@ -2049,13 +2049,13 @@
     "method": "jpamb.cases.BasicLeaks.implicitReturn:(I)I",
     "short_name": "BasicLeaks.implicitReturn",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 160: return 1;  ({High} -> \u2205)",
         "leak at line 162: return 0;  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2067089992342517
+      "warm_median_ms": 1.8875999994634185
     },
     "total_opcodes": 6,
     "unbounded": {
@@ -2083,7 +2083,7 @@
       "pure_label_steps": 6,
       "status": "violation",
       "steps": 6,
-      "warm_median_ms": 0.2595000041765161
+      "warm_median_ms": 0.3346999983477872
     }
   },
   "jpamb.cases.BasicLeaks.implicitSinkInBranch:(I)V": {
@@ -2109,7 +2109,7 @@
       "steps": 360,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.1479590003727935,
+      "warm_median_ms": 8.307300002343254,
       "witnesses": [
         "(1)"
       ]
@@ -2129,7 +2129,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.56108399562072,
+      "warm_median_ms": 9.328600001026643,
       "witnesses": [
         "(1)"
       ]
@@ -2142,7 +2142,7 @@
         "leak at line 125: publish(0)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2767919979523867
+      "warm_median_ms": 2.137600000423845
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -2163,7 +2163,7 @@
       "pure_label_steps": 5,
       "status": "violation",
       "steps": 6,
-      "warm_median_ms": 0.25129199639195576
+      "warm_median_ms": 0.3986999981862027
     }
   },
   "jpamb.cases.BasicLeaks.implicitWhile:(I)V": {
@@ -2189,7 +2189,7 @@
       "steps": 67233,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 581.5767500025686,
+      "warm_median_ms": 727.4410999998508,
       "witnesses": [
         "(1)"
       ]
@@ -2209,7 +2209,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 499.44145799963735,
+      "warm_median_ms": 663.1575999999768,
       "witnesses": [
         "(1)"
       ]
@@ -2217,12 +2217,12 @@
     "method": "jpamb.cases.BasicLeaks.implicitWhile:(I)V",
     "short_name": "BasicLeaks.implicitWhile",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 151: publish(i)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2447500048438087
+      "warm_median_ms": 2.0656999986385927
     },
     "total_opcodes": 13,
     "unbounded": {
@@ -2243,7 +2243,7 @@
       "pure_label_steps": 23,
       "status": "violation",
       "steps": 35,
-      "warm_median_ms": 1.4197920027072541
+      "warm_median_ms": 1.8258999989484437
     }
   },
   "jpamb.cases.BasicLeaks.leakAfterBackEdge:(II)V": {
@@ -2269,7 +2269,7 @@
       "steps": 1167,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 14.619207999203354,
+      "warm_median_ms": 17.73250000042026,
       "witnesses": [
         "(0, 2)"
       ]
@@ -2289,7 +2289,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 12.838333001127467,
+      "warm_median_ms": 16.60749999791733,
       "witnesses": [
         "(0, 2)"
       ]
@@ -2302,7 +2302,7 @@
         "leak at line 196: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.273082998523023
+      "warm_median_ms": 2.046200002951082
     },
     "total_opcodes": 14,
     "unbounded": {
@@ -2323,7 +2323,7 @@
       "pure_label_steps": 16,
       "status": "violation",
       "steps": 22,
-      "warm_median_ms": 0.9852919974946417
+      "warm_median_ms": 1.245399998879293
     }
   },
   "jpamb.cases.BasicLeaks.skippedLoop:(I)V": {
@@ -2345,7 +2345,7 @@
       "steps": 500,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 6.434458002331667,
+      "warm_median_ms": 8.880200002749916,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -2362,7 +2362,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.335791999939829,
+      "warm_median_ms": 3.359700000146404,
       "witnesses": []
     },
     "method": "jpamb.cases.BasicLeaks.skippedLoop:(I)V",
@@ -2371,7 +2371,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.2680829968303442
+      "warm_median_ms": 1.9586999987950549
     },
     "total_opcodes": 10,
     "unbounded": {
@@ -2384,7 +2384,7 @@
       "pure_label_steps": 12,
       "status": "safe",
       "steps": 5,
-      "warm_median_ms": 0.22883399651618674
+      "warm_median_ms": 0.2939000005426351
     }
   },
   "jpamb.cases.BasicLeaks.staticFlagsButDynamicDoesnt:(I)V": {
@@ -2410,7 +2410,7 @@
       "steps": 1120,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 13.264334003906697,
+      "warm_median_ms": 17.718499999318738,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -2427,7 +2427,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.162875000271015,
+      "warm_median_ms": 4.947199999151053,
       "witnesses": []
     },
     "method": "jpamb.cases.BasicLeaks.staticFlagsButDynamicDoesnt:(I)V",
@@ -2436,7 +2436,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.22824999561999
+      "warm_median_ms": 1.9534999992174562
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -2449,7 +2449,7 @@
       "pure_label_steps": 13,
       "status": "safe",
       "steps": 16,
-      "warm_median_ms": 0.556166996830143
+      "warm_median_ms": 0.6923000000824686
     }
   },
   "jpamb.cases.Clearance.flowDownOneLevel:(I)V": {
@@ -2471,7 +2471,7 @@
       "steps": 200,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 7.877916999859735,
+      "warm_median_ms": 6.651399999100249,
       "witnesses": [
         "(0)"
       ]
@@ -2490,7 +2490,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 5.776791003881954,
+      "warm_median_ms": 7.404399999359157,
       "witnesses": [
         "(0)"
       ]
@@ -2503,7 +2503,7 @@
         "leak at line 36: confidentialChannel(x)  ({Confidential, Restricted, Secret} -> {Confidential, Restricted})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 2.870999996957835
+      "warm_median_ms": 1.6064999981608707
     },
     "total_opcodes": 3,
     "unbounded": {
@@ -2524,7 +2524,7 @@
       "pure_label_steps": 3,
       "status": "violation",
       "steps": 3,
-      "warm_median_ms": 0.17512500198790804
+      "warm_median_ms": 0.10789999942062423
     }
   },
   "jpamb.cases.Clearance.flowUpTwoLevels:(I)V": {
@@ -2546,7 +2546,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 6.933500000741333,
+      "warm_median_ms": 9.551600000122562,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -2563,7 +2563,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.0141669956501573,
+      "warm_median_ms": 3.061900002649054,
       "witnesses": []
     },
     "method": "jpamb.cases.Clearance.flowUpTwoLevels:(I)V",
@@ -2572,7 +2572,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 0.9497499995632097
+      "warm_median_ms": 1.566599999932805
     },
     "total_opcodes": 3,
     "unbounded": {
@@ -2585,7 +2585,7 @@
       "pure_label_steps": 3,
       "status": "safe",
       "steps": 3,
-      "warm_median_ms": 0.07866699888836592
+      "warm_median_ms": 0.10620000102790073
     }
   },
   "jpamb.cases.Clearance.joinBecomesSecret:(II)V": {
@@ -2607,7 +2607,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.799666000006255,
+      "warm_median_ms": 9.24460000169347,
       "witnesses": [
         "(0, 0)"
       ]
@@ -2626,7 +2626,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.826458004070446,
+      "warm_median_ms": 9.756499999639345,
       "witnesses": [
         "(0, 0)"
       ]
@@ -2639,7 +2639,7 @@
         "leak at line 56: confidentialChannel(a + b)  ({Confidential, Restricted, Secret} -> {Confidential, Restricted})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 0.9477499988861382
+      "warm_median_ms": 1.5852999968046788
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -2660,7 +2660,7 @@
       "pure_label_steps": 5,
       "status": "violation",
       "steps": 5,
-      "warm_median_ms": 0.2916250014095567
+      "warm_median_ms": 0.2918999998655636
     }
   },
   "jpamb.cases.Clearance.joinStaysConfidential:(II)V": {
@@ -2682,7 +2682,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.229499999491964,
+      "warm_median_ms": 12.54279999920982,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -2699,7 +2699,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.407708998362068,
+      "warm_median_ms": 4.073800002515782,
       "witnesses": []
     },
     "method": "jpamb.cases.Clearance.joinStaysConfidential:(II)V",
@@ -2708,7 +2708,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 0.9580420010024682
+      "warm_median_ms": 1.6628999983367976
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -2721,7 +2721,7 @@
       "pure_label_steps": 5,
       "status": "safe",
       "steps": 5,
-      "warm_median_ms": 0.22733300284016877
+      "warm_median_ms": 0.280100000964012
     }
   },
   "jpamb.cases.Clearance.nestedBranches:(II)V": {
@@ -2751,7 +2751,7 @@
       "steps": 941,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 11.641416000202298,
+      "warm_median_ms": 15.788299999258015,
       "witnesses": [
         "(1, 0)"
       ]
@@ -2771,7 +2771,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 11.07554200279992,
+      "warm_median_ms": 15.220599998428952,
       "witnesses": [
         "(1, 0)"
       ]
@@ -2779,12 +2779,12 @@
     "method": "jpamb.cases.Clearance.nestedBranches:(II)V",
     "short_name": "Clearance.nestedBranches",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 74: confidentialChannel(x)  ({Confidential, Restricted, Secret} -> {Confidential, Restricted})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0543750031501986
+      "warm_median_ms": 1.7622000013943762
     },
     "total_opcodes": 14,
     "unbounded": {
@@ -2805,7 +2805,7 @@
       "pure_label_steps": 17,
       "status": "violation",
       "steps": 17,
-      "warm_median_ms": 0.7155830026022159
+      "warm_median_ms": 0.8913000019674655
     }
   },
   "jpamb.cases.Clearance.secretBranchInLoop:(II)V": {
@@ -2835,7 +2835,7 @@
       "steps": 17508,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 155.67812500376021,
+      "warm_median_ms": 200.1081999987946,
       "witnesses": [
         "(1, 1)"
       ]
@@ -2855,7 +2855,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 66.58866600628244,
+      "warm_median_ms": 87.66889999969862,
       "witnesses": [
         "(1, 1)"
       ]
@@ -2863,12 +2863,12 @@
     "method": "jpamb.cases.Clearance.secretBranchInLoop:(II)V",
     "short_name": "Clearance.secretBranchInLoop",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 108: confidentialChannel(acc)  ({Confidential, Restricted, Secret} -> {Confidential, Restricted})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.123499998357147
+      "warm_median_ms": 1.8734000004769769
     },
     "total_opcodes": 22,
     "unbounded": {
@@ -2889,7 +2889,7 @@
       "pure_label_steps": 57,
       "status": "violation",
       "steps": 117,
-      "warm_median_ms": 7.163458998547867
+      "warm_median_ms": 8.288299999549054
     }
   },
   "jpamb.cases.Clearance.sequentialBranches:(II)V": {
@@ -2915,7 +2915,7 @@
       "steps": 1406,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 15.583584005071316,
+      "warm_median_ms": 21.229000001767417,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -2932,7 +2932,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.703959002450574,
+      "warm_median_ms": 5.1582000014605,
       "witnesses": []
     },
     "method": "jpamb.cases.Clearance.sequentialBranches:(II)V",
@@ -2941,7 +2941,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.0504169986234047
+      "warm_median_ms": 1.7716000002110377
     },
     "total_opcodes": 15,
     "unbounded": {
@@ -2954,7 +2954,7 @@
       "pure_label_steps": 25,
       "status": "safe",
       "steps": 25,
-      "warm_median_ms": 1.1695409993990324
+      "warm_median_ms": 1.4690999996673781
     }
   },
   "jpamb.cases.Clearance.topSecretBroadcast:(I)V": {
@@ -2976,7 +2976,7 @@
       "steps": 200,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 4.696084004535805,
+      "warm_median_ms": 6.872599999041995,
       "witnesses": [
         "(0)"
       ]
@@ -2995,7 +2995,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.62949999968987,
+      "warm_median_ms": 7.525100001657847,
       "witnesses": [
         "(0)"
       ]
@@ -3008,7 +3008,7 @@
         "leak at line 42: broadcast(x)  ({Confidential, Restricted, Secret, TopSecret} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0340830049244687
+      "warm_median_ms": 1.6347999990102835
     },
     "total_opcodes": 3,
     "unbounded": {
@@ -3029,7 +3029,7 @@
       "pure_label_steps": 3,
       "status": "violation",
       "steps": 3,
-      "warm_median_ms": 0.09416700049769133
+      "warm_median_ms": 0.11889999950653873
     }
   },
   "jpamb.cases.Compartments.explicitDominatesImplicit:(II)V": {
@@ -3055,7 +3055,7 @@
       "steps": 800,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 13.04220800375333,
+      "warm_median_ms": 14.255000001867302,
       "witnesses": [
         "(1, 0)"
       ]
@@ -3075,7 +3075,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.84233299823245,
+      "warm_median_ms": 13.816599999699974,
       "witnesses": [
         "(1, 0)"
       ]
@@ -3083,12 +3083,12 @@
     "method": "jpamb.cases.Compartments.explicitDominatesImplicit:(II)V",
     "short_name": "Compartments.explicitDominatesImplicit",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 102: alphaBravoSink(x)  ({Alpha, Charlie} -> {Alpha, Bravo})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 3.3563329998287372
+      "warm_median_ms": 1.7226999989361502
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -3109,7 +3109,7 @@
       "pure_label_steps": 12,
       "status": "violation",
       "steps": 12,
-      "warm_median_ms": 1.2827909959014505
+      "warm_median_ms": 0.5674000021826942
     }
   },
   "jpamb.cases.Compartments.implicitOutsideSink:(II)V": {
@@ -3135,7 +3135,7 @@
       "steps": 800,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 10.103749998961575,
+      "warm_median_ms": 14.434000000619562,
       "witnesses": [
         "(1, 0)"
       ]
@@ -3155,7 +3155,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.794791003514547,
+      "warm_median_ms": 13.872199997422285,
       "witnesses": [
         "(1, 0)"
       ]
@@ -3163,12 +3163,12 @@
     "method": "jpamb.cases.Compartments.implicitOutsideSink:(II)V",
     "short_name": "Compartments.implicitOutsideSink",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 115: bravoCharlieSink(x)  ({Alpha, Charlie} -> {Bravo, Charlie})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0874579966184683
+      "warm_median_ms": 1.7184000025736168
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -3189,7 +3189,7 @@
       "pure_label_steps": 12,
       "status": "violation",
       "steps": 12,
-      "warm_median_ms": 0.4787500001839362
+      "warm_median_ms": 0.5861999998160172
     }
   },
   "jpamb.cases.Compartments.implicitWithinSink:(II)V": {
@@ -3215,7 +3215,7 @@
       "steps": 904,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 11.293042000033893,
+      "warm_median_ms": 15.158999998675426,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -3232,7 +3232,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.8265410001040436,
+      "warm_median_ms": 4.314499998145038,
       "witnesses": []
     },
     "method": "jpamb.cases.Compartments.implicitWithinSink:(II)V",
@@ -3241,7 +3241,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.0816669964697212
+      "warm_median_ms": 1.7781999995349906
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -3254,7 +3254,7 @@
       "pure_label_steps": 12,
       "status": "safe",
       "steps": 12,
-      "warm_median_ms": 0.46070800453890115
+      "warm_median_ms": 0.5918000024394132
     }
   },
   "jpamb.cases.Compartments.incomparableSink:(I)V": {
@@ -3276,7 +3276,7 @@
       "steps": 200,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 4.599666004651226,
+      "warm_median_ms": 6.930799998372095,
       "witnesses": [
         "(0)"
       ]
@@ -3295,7 +3295,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 5.306749997544102,
+      "warm_median_ms": 7.430999998177867,
       "witnesses": [
         "(0)"
       ]
@@ -3308,7 +3308,7 @@
         "leak at line 69: alphaCharlieSink(b)  ({Bravo} -> {Alpha, Charlie})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0265000018989667
+      "warm_median_ms": 1.7707999977574218
     },
     "total_opcodes": 3,
     "unbounded": {
@@ -3329,7 +3329,7 @@
       "pure_label_steps": 3,
       "status": "violation",
       "steps": 3,
-      "warm_median_ms": 0.07891700079198927
+      "warm_median_ms": 0.11789999916800298
     }
   },
   "jpamb.cases.Compartments.joinIsLeastUpperBound:(II)V": {
@@ -3351,7 +3351,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 8.360625004570466,
+      "warm_median_ms": 9.459099997911835,
       "witnesses": [
         "(0, 0)"
       ]
@@ -3370,7 +3370,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 7.374082997557707,
+      "warm_median_ms": 9.715500000311295,
       "witnesses": [
         "(0, 0)"
       ]
@@ -3383,7 +3383,7 @@
         "leak at line 77: alphaCharlieSink(ab + c)  ({Alpha, Bravo, Charlie} -> {Alpha, Charlie})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.1478340020403266
+      "warm_median_ms": 1.7824000024120323
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -3404,7 +3404,7 @@
       "pure_label_steps": 5,
       "status": "violation",
       "steps": 5,
-      "warm_median_ms": 0.24162499903468415
+      "warm_median_ms": 0.30219999825931154
     }
   },
   "jpamb.cases.Compartments.joinOfThree:(III)V": {
@@ -3426,7 +3426,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 10.463124999660067,
+      "warm_median_ms": 12.207000003400026,
       "witnesses": [
         "(0, 0, 0)"
       ]
@@ -3445,7 +3445,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 8.984000000054948,
+      "warm_median_ms": 12.39239999995334,
       "witnesses": [
         "(0, 0, 0)"
       ]
@@ -3458,7 +3458,7 @@
         "leak at line 55: alphaBravoSink(a + b + c)  ({Alpha, Bravo, Charlie} -> {Alpha, Bravo})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.1108749968116172
+      "warm_median_ms": 1.6130000003613532
     },
     "total_opcodes": 7,
     "unbounded": {
@@ -3479,7 +3479,7 @@
       "pure_label_steps": 7,
       "status": "violation",
       "steps": 7,
-      "warm_median_ms": 0.38445899554062635
+      "warm_median_ms": 0.4764000004797708
     }
   },
   "jpamb.cases.Compartments.joinOfThreeToTop:(III)V": {
@@ -3501,7 +3501,7 @@
       "steps": 800,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 11.41170800110558,
+      "warm_median_ms": 15.93989999673795,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -3518,7 +3518,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.7143749975948595,
+      "warm_median_ms": 3.9050000013958197,
       "witnesses": []
     },
     "method": "jpamb.cases.Compartments.joinOfThreeToTop:(III)V",
@@ -3527,7 +3527,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.1104169971076772
+      "warm_median_ms": 1.7516999978397507
     },
     "total_opcodes": 7,
     "unbounded": {
@@ -3540,7 +3540,7 @@
       "pure_label_steps": 7,
       "status": "safe",
       "steps": 7,
-      "warm_median_ms": 0.40262500260723755
+      "warm_median_ms": 0.46180000208551064
     }
   },
   "jpamb.cases.Compartments.joinOfTwo:(II)V": {
@@ -3562,7 +3562,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.187374998873565,
+      "warm_median_ms": 12.934099999256432,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -3579,7 +3579,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.4799579987302423,
+      "warm_median_ms": 3.6421000004338566,
       "witnesses": []
     },
     "method": "jpamb.cases.Compartments.joinOfTwo:(II)V",
@@ -3588,7 +3588,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.1085419973824173
+      "warm_median_ms": 1.5617000026395544
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -3601,7 +3601,7 @@
       "pure_label_steps": 5,
       "status": "safe",
       "steps": 5,
-      "warm_median_ms": 0.23695800337009132
+      "warm_median_ms": 0.2897000013035722
     }
   },
   "jpamb.cases.Compartments.loopGuardAddsCompartment:(II)V": {
@@ -3627,7 +3627,7 @@
       "steps": 13516,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 116.06462499912595,
+      "warm_median_ms": 151.83780000006664,
       "witnesses": [
         "(1, 0)"
       ]
@@ -3647,7 +3647,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 45.30562500440283,
+      "warm_median_ms": 59.37429999903543,
       "witnesses": [
         "(1, 0)"
       ]
@@ -3655,12 +3655,12 @@
     "method": "jpamb.cases.Compartments.loopGuardAddsCompartment:(II)V",
     "short_name": "Compartments.loopGuardAddsCompartment",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 130: alphaCharlieSink(acc)  ({Alpha, Bravo} -> {Alpha, Charlie})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.1828749993583187
+      "warm_median_ms": 1.8056999979307875
     },
     "total_opcodes": 19,
     "unbounded": {
@@ -3681,7 +3681,7 @@
       "pure_label_steps": 33,
       "status": "violation",
       "steps": 49,
-      "warm_median_ms": 2.5400829981663264
+      "warm_median_ms": 3.316000002087094
     }
   },
   "jpamb.cases.FuzzingChallenges.neutralTarget19:(II)V": {
@@ -3707,7 +3707,7 @@
       "steps": 700,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 8.59404199582059,
+      "warm_median_ms": 11.933600002521416,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -3725,7 +3725,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.44629200239433,
+      "warm_median_ms": 13.190199999371544,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.neutralTarget19:(II)V",
@@ -3736,7 +3736,7 @@
         "leak at line 124: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.614916000107769
+      "warm_median_ms": 2.1464999990712386
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -3757,7 +3757,7 @@
       "pure_label_steps": 9,
       "status": "violation",
       "steps": 9,
-      "warm_median_ms": 0.44637500104727224
+      "warm_median_ms": 0.518600001669256
     }
   },
   "jpamb.cases.FuzzingChallenges.neutralTarget23:(II)V": {
@@ -3783,7 +3783,7 @@
       "steps": 700,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 8.301624999148771,
+      "warm_median_ms": 11.82640000115498,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -3801,7 +3801,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.315707997302525,
+      "warm_median_ms": 13.412100001005456,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.neutralTarget23:(II)V",
@@ -3812,7 +3812,7 @@
         "leak at line 135: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3513329977286048
+      "warm_median_ms": 2.0407999982126057
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -3833,7 +3833,7 @@
       "pure_label_steps": 9,
       "status": "violation",
       "steps": 9,
-      "warm_median_ms": 0.42549999488983303
+      "warm_median_ms": 0.4840000001422595
     }
   },
   "jpamb.cases.FuzzingChallenges.neutralTarget31:(II)V": {
@@ -3859,7 +3859,7 @@
       "steps": 700,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 8.531291998224333,
+      "warm_median_ms": 11.763099999370752,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -3877,7 +3877,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.399665999808349,
+      "warm_median_ms": 13.06730000214884,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.neutralTarget31:(II)V",
@@ -3888,7 +3888,7 @@
         "leak at line 146: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3406250000116415
+      "warm_median_ms": 1.9729000014194753
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -3909,7 +3909,7 @@
       "pure_label_steps": 9,
       "status": "violation",
       "steps": 9,
-      "warm_median_ms": 0.3996660016127862
+      "warm_median_ms": 0.48149999929592013
     }
   },
   "jpamb.cases.FuzzingChallenges.neutralTargetSafe:(II)V": {
@@ -3935,7 +3935,7 @@
       "steps": 700,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 8.027083000342827,
+      "warm_median_ms": 11.241500000323867,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -3952,7 +3952,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.593208002508618,
+      "warm_median_ms": 4.178200000751531,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.neutralTargetSafe:(II)V",
@@ -3961,7 +3961,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.3563750035245903
+      "warm_median_ms": 2.012799999647541
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -3974,7 +3974,7 @@
       "pure_label_steps": 9,
       "status": "safe",
       "steps": 9,
-      "warm_median_ms": 0.4055419994983822
+      "warm_median_ms": 0.47930000073392875
     }
   },
   "jpamb.cases.FuzzingChallenges.opaquePair17:(III)V": {
@@ -4000,7 +4000,7 @@
       "steps": 900,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 11.28808400244452,
+      "warm_median_ms": 15.400299998873379,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4018,7 +4018,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 12.379499996313825,
+      "warm_median_ms": 16.6215999997803,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.opaquePair17:(III)V",
@@ -4029,7 +4029,7 @@
         "leak at line 83: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3363749967538752
+      "warm_median_ms": 2.0450000010896474
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -4050,7 +4050,7 @@
       "pure_label_steps": 11,
       "status": "violation",
       "steps": 11,
-      "warm_median_ms": 0.6114580028224736
+      "warm_median_ms": 0.7339000003412366
     }
   },
   "jpamb.cases.FuzzingChallenges.opaquePair29:(III)V": {
@@ -4076,7 +4076,7 @@
       "steps": 900,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 11.344708000251558,
+      "warm_median_ms": 15.65649999974994,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4094,7 +4094,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 12.165374995674938,
+      "warm_median_ms": 16.705799996998394,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.opaquePair29:(III)V",
@@ -4105,7 +4105,7 @@
         "leak at line 92: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.4448750007431954
+      "warm_median_ms": 2.173099997889949
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -4126,7 +4126,7 @@
       "pure_label_steps": 11,
       "status": "violation",
       "steps": 11,
-      "warm_median_ms": 0.6133749993750826
+      "warm_median_ms": 0.7304999999178108
     }
   },
   "jpamb.cases.FuzzingChallenges.opaquePair53:(III)V": {
@@ -4152,7 +4152,7 @@
       "steps": 900,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 11.712499996065162,
+      "warm_median_ms": 15.529899999819463,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4170,7 +4170,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 12.176292002550326,
+      "warm_median_ms": 16.766500000812812,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.opaquePair53:(III)V",
@@ -4181,7 +4181,7 @@
         "leak at line 101: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2712500029010698
+      "warm_median_ms": 1.979399999981979
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -4202,7 +4202,7 @@
       "pure_label_steps": 11,
       "status": "violation",
       "steps": 11,
-      "warm_median_ms": 0.6190410058479756
+      "warm_median_ms": 0.7439000000886153
     }
   },
   "jpamb.cases.FuzzingChallenges.opaquePairSafe:(III)V": {
@@ -4228,7 +4228,7 @@
       "steps": 900,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 11.418290996516589,
+      "warm_median_ms": 15.591600000334438,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4245,7 +4245,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.1850420054979622,
+      "warm_median_ms": 4.696199997852091,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.opaquePairSafe:(III)V",
@@ -4254,7 +4254,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.274333000765182
+      "warm_median_ms": 2.0688000004156493
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -4267,7 +4267,7 @@
       "pure_label_steps": 11,
       "status": "safe",
       "steps": 11,
-      "warm_median_ms": 0.6137079981272109
+      "warm_median_ms": 0.7334000001719687
     }
   },
   "jpamb.cases.FuzzingChallenges.productTarget1031:(II)V": {
@@ -4293,7 +4293,7 @@
       "steps": 1000,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 10.7047919955221,
+      "warm_median_ms": 14.31830000001355,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4311,7 +4311,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 11.610791996645276,
+      "warm_median_ms": 16.145800000231247,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.productTarget1031:(II)V",
@@ -4322,7 +4322,7 @@
         "leak at line 192: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2987919981242158
+      "warm_median_ms": 1.988399999390822
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -4343,7 +4343,7 @@
       "pure_label_steps": 12,
       "status": "violation",
       "steps": 12,
-      "warm_median_ms": 0.5000829987693578
+      "warm_median_ms": 0.6203000011737458
     }
   },
   "jpamb.cases.FuzzingChallenges.productTarget257:(II)V": {
@@ -4369,7 +4369,7 @@
       "steps": 1000,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 10.687458001484629,
+      "warm_median_ms": 14.774600000237115,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4387,7 +4387,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 12.31620800535893,
+      "warm_median_ms": 16.668599997501587,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.productTarget257:(II)V",
@@ -4398,7 +4398,7 @@
         "leak at line 170: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.393874998029787
+      "warm_median_ms": 2.0156000027782284
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -4419,7 +4419,7 @@
       "pure_label_steps": 12,
       "status": "violation",
       "steps": 12,
-      "warm_median_ms": 0.5010000022593886
+      "warm_median_ms": 0.6098000012570992
     }
   },
   "jpamb.cases.FuzzingChallenges.productTarget509:(II)V": {
@@ -4445,7 +4445,7 @@
       "steps": 1000,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 10.984291999193374,
+      "warm_median_ms": 15.200500001810724,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4463,7 +4463,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 15.173624997260049,
+      "warm_median_ms": 16.427099999418715,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.productTarget509:(II)V",
@@ -4474,7 +4474,7 @@
         "leak at line 181: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.2940419983351603
+      "warm_median_ms": 2.018299997871509
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -4495,7 +4495,7 @@
       "pure_label_steps": 12,
       "status": "violation",
       "steps": 12,
-      "warm_median_ms": 0.5043329947511666
+      "warm_median_ms": 0.6143000027805101
     }
   },
   "jpamb.cases.FuzzingChallenges.productTargetSafe:(II)V": {
@@ -4521,7 +4521,7 @@
       "steps": 1000,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 16.812499998195563,
+      "warm_median_ms": 14.691799999127397,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4538,7 +4538,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.363083000294864,
+      "warm_median_ms": 4.3504000022949185,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.productTargetSafe:(II)V",
@@ -4547,7 +4547,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.494458003435284
+      "warm_median_ms": 1.9911999988835305
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -4560,7 +4560,7 @@
       "pure_label_steps": 12,
       "status": "safe",
       "steps": 12,
-      "warm_median_ms": 0.8030829994822852
+      "warm_median_ms": 0.6063999971956946
     }
   },
   "jpamb.cases.FuzzingChallenges.stagedMask3:(IIII)V": {
@@ -4586,7 +4586,7 @@
       "steps": 705,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 10.12674999947194,
+      "warm_median_ms": 13.70419999875594,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4604,7 +4604,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 11.127165998914279,
+      "warm_median_ms": 14.671199998701923,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.stagedMask3:(IIII)V",
@@ -4615,7 +4615,7 @@
         "leak at line 31: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3851670009898953
+      "warm_median_ms": 2.1072999988973606
     },
     "total_opcodes": 18,
     "unbounded": {
@@ -4636,7 +4636,7 @@
       "pure_label_steps": 18,
       "status": "violation",
       "steps": 18,
-      "warm_median_ms": 0.9121670009335503
+      "warm_median_ms": 1.1106999991170596
     }
   },
   "jpamb.cases.FuzzingChallenges.stagedMask4:(IIII)V": {
@@ -4662,7 +4662,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.032666996063199,
+      "warm_median_ms": 12.300499998673331,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4680,7 +4680,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 10.194374997809064,
+      "warm_median_ms": 13.704400000278838,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.stagedMask4:(IIII)V",
@@ -4691,7 +4691,7 @@
         "leak at line 44: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.4750420014024712
+      "warm_median_ms": 2.098099997965619
     },
     "total_opcodes": 18,
     "unbounded": {
@@ -4712,7 +4712,7 @@
       "pure_label_steps": 18,
       "status": "violation",
       "steps": 18,
-      "warm_median_ms": 0.9301250029238872
+      "warm_median_ms": 1.1591000002226792
     }
   },
   "jpamb.cases.FuzzingChallenges.stagedMask5:(IIII)V": {
@@ -4738,7 +4738,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.235124998667743,
+      "warm_median_ms": 12.096799997380003,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4756,7 +4756,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 10.661000000254717,
+      "warm_median_ms": 14.49289999800385,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.stagedMask5:(IIII)V",
@@ -4767,7 +4767,7 @@
         "leak at line 57: publishLow(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3980000003357418
+      "warm_median_ms": 2.2273000031418633
     },
     "total_opcodes": 18,
     "unbounded": {
@@ -4788,7 +4788,7 @@
       "pure_label_steps": 18,
       "status": "violation",
       "steps": 18,
-      "warm_median_ms": 0.9795829973882064
+      "warm_median_ms": 1.330499999312451
     }
   },
   "jpamb.cases.FuzzingChallenges.stagedMaskSafe:(IIII)V": {
@@ -4814,7 +4814,7 @@
       "steps": 705,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 10.024208997492678,
+      "warm_median_ms": 13.39680000091903,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4831,7 +4831,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.6873340029851533,
+      "warm_median_ms": 3.780799997912254,
       "witnesses": []
     },
     "method": "jpamb.cases.FuzzingChallenges.stagedMaskSafe:(IIII)V",
@@ -4840,7 +4840,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.396249994286336
+      "warm_median_ms": 2.2067000027163886
     },
     "total_opcodes": 18,
     "unbounded": {
@@ -4853,7 +4853,7 @@
       "pure_label_steps": 18,
       "status": "safe",
       "steps": 18,
-      "warm_median_ms": 0.9030000001075678
+      "warm_median_ms": 1.2583000025188085
     }
   },
   "jpamb.cases.Hospital.adminCombinesDepartments:(II)V": {
@@ -4875,7 +4875,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.181291999993846,
+      "warm_median_ms": 12.183999999251682,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -4892,7 +4892,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.6585419982438907,
+      "warm_median_ms": 3.557899999577785,
       "witnesses": []
     },
     "method": "jpamb.cases.Hospital.adminCombinesDepartments:(II)V",
@@ -4901,7 +4901,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.0520420037209988
+      "warm_median_ms": 1.6064000010374002
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -4914,7 +4914,7 @@
       "pure_label_steps": 5,
       "status": "safe",
       "steps": 5,
-      "warm_median_ms": 0.242959002207499
+      "warm_median_ms": 0.2870999996957835
     }
   },
   "jpamb.cases.Hospital.combinedToOneDepartment:(II)V": {
@@ -4936,7 +4936,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.794458000513259,
+      "warm_median_ms": 9.967099998902995,
       "witnesses": [
         "(0, 0)"
       ]
@@ -4955,7 +4955,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.919166000443511,
+      "warm_median_ms": 9.838199999649078,
       "witnesses": [
         "(0, 0)"
       ]
@@ -4968,7 +4968,7 @@
         "leak at line 76: oncologyRecords(oncoPatients + psychPatients)  ({Oncology, Psych} -> {Oncology})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.014333000057377
+      "warm_median_ms": 1.6256000017165206
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -4989,7 +4989,7 @@
       "pure_label_steps": 5,
       "status": "violation",
       "steps": 5,
-      "warm_median_ms": 0.23041699751047418
+      "warm_median_ms": 0.2907999987655785
     }
   },
   "jpamb.cases.Hospital.compartmentLeak:(I)V": {
@@ -5011,7 +5011,7 @@
       "steps": 200,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 4.658249999920372,
+      "warm_median_ms": 6.638499999098713,
       "witnesses": [
         "(0)"
       ]
@@ -5030,7 +5030,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 5.1804999966407195,
+      "warm_median_ms": 7.277500000782311,
       "witnesses": [
         "(0)"
       ]
@@ -5043,7 +5043,7 @@
         "leak at line 45: oncologyRecords(psych)  ({Psych} -> {Oncology})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0585829950287007
+      "warm_median_ms": 1.7358000004605856
     },
     "total_opcodes": 3,
     "unbounded": {
@@ -5064,7 +5064,7 @@
       "pure_label_steps": 3,
       "status": "violation",
       "steps": 3,
-      "warm_median_ms": 0.07824999920558184
+      "warm_median_ms": 0.10739999925135635
     }
   },
   "jpamb.cases.Hospital.deadBranchLeak:(I)V": {
@@ -5086,7 +5086,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 7.030666005448438,
+      "warm_median_ms": 10.516999998799292,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -5103,7 +5103,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.2252919952734374,
+      "warm_median_ms": 3.2194000013987534,
       "witnesses": []
     },
     "method": "jpamb.cases.Hospital.deadBranchLeak:(I)V",
@@ -5112,7 +5112,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.0201670011156239
+      "warm_median_ms": 1.5783999988343567
     },
     "total_opcodes": 8,
     "unbounded": {
@@ -5125,7 +5125,7 @@
       "pure_label_steps": 8,
       "status": "safe",
       "steps": 6,
-      "warm_median_ms": 0.20795899763470516
+      "warm_median_ms": 0.2539999986765906
     }
   },
   "jpamb.cases.Hospital.implicitCompartmentLeak:(I)V": {
@@ -5151,7 +5151,7 @@
       "steps": 900,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 11.287291003100108,
+      "warm_median_ms": 15.142000000196276,
       "witnesses": [
         "(31)"
       ]
@@ -5171,7 +5171,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 10.889875004068017,
+      "warm_median_ms": 14.78080000015325,
       "witnesses": [
         "(31)"
       ]
@@ -5179,12 +5179,12 @@
     "method": "jpamb.cases.Hospital.implicitCompartmentLeak:(I)V",
     "short_name": "Hospital.implicitCompartmentLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 94: oncologyRecords(flag)  ({Psych} -> {Oncology})"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0428329987917095
+      "warm_median_ms": 1.685799998085713
     },
     "total_opcodes": 10,
     "unbounded": {
@@ -5205,7 +5205,7 @@
       "pure_label_steps": 13,
       "status": "violation",
       "steps": 13,
-      "warm_median_ms": 0.5330420026439242
+      "warm_median_ms": 0.5735000013373792
     }
   },
   "jpamb.cases.Hospital.oncologyOnly:(II)V": {
@@ -5231,7 +5231,7 @@
       "steps": 1472,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 16.94479199795751,
+      "warm_median_ms": 22.676299999147886,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -5248,7 +5248,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.6660000041592866,
+      "warm_median_ms": 5.129599998326739,
       "witnesses": []
     },
     "method": "jpamb.cases.Hospital.oncologyOnly:(II)V",
@@ -5257,7 +5257,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.366582997434307
+      "warm_median_ms": 1.8453999982739333
     },
     "total_opcodes": 19,
     "unbounded": {
@@ -5270,7 +5270,7 @@
       "pure_label_steps": 29,
       "status": "safe",
       "steps": 33,
-      "warm_median_ms": 1.755459001287818
+      "warm_median_ms": 1.865199999883771
     }
   },
   "jpamb.cases.Hospital.process:(II)V": {
@@ -5296,7 +5296,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.245540993404575,
+      "warm_median_ms": 8.783900000707945,
       "witnesses": [
         "(0, 0)"
       ]
@@ -5315,7 +5315,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.612709003093187,
+      "warm_median_ms": 9.372699998493772,
       "witnesses": [
         "(0, 0)"
       ]
@@ -5330,7 +5330,7 @@
         "leak at line 39: publicDashboard(temp)  ({Oncology} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.1038750017178245
+      "warm_median_ms": 1.7041999999491964
     },
     "total_opcodes": 14,
     "unbounded": {
@@ -5365,7 +5365,7 @@
       "pure_label_steps": 17,
       "status": "violation",
       "steps": 17,
-      "warm_median_ms": 0.6432500013033859
+      "warm_median_ms": 0.7937000009405892
     }
   },
   "jpamb.cases.Hospital.psychSessionCount:(I)V": {
@@ -5391,7 +5391,7 @@
       "steps": 68856,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 556.6681670024991,
+      "warm_median_ms": 739.2548999996507,
       "witnesses": [
         "(1)"
       ]
@@ -5411,7 +5411,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 503.7954169965815,
+      "warm_median_ms": 705.1511000026949,
       "witnesses": [
         "(1)"
       ]
@@ -5419,12 +5419,12 @@
     "method": "jpamb.cases.Hospital.psychSessionCount:(I)V",
     "short_name": "Hospital.psychSessionCount",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 107: publicDashboard(count)  ({Psych} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.1148749981657602
+      "warm_median_ms": 1.7499999994470272
     },
     "total_opcodes": 18,
     "unbounded": {
@@ -5445,7 +5445,7 @@
       "pure_label_steps": 31,
       "status": "violation",
       "steps": 55,
-      "warm_median_ms": 2.409375003480818
+      "warm_median_ms": 3.1023000010463875
     }
   },
   "jpamb.cases.Hospital.publicRiskScore:(I)I": {
@@ -5467,7 +5467,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.612625002162531,
+      "warm_median_ms": 9.253800002625212,
       "witnesses": [
         "(0)"
       ]
@@ -5486,7 +5486,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.943375003174879,
+      "warm_median_ms": 10.025499999755993,
       "witnesses": [
         "(0)"
       ]
@@ -5499,7 +5499,7 @@
         "leak at line 83: return tumorSizeMm / 10;  ({Oncology} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.165083005616907
+      "warm_median_ms": 1.7058000012184493
     },
     "total_opcodes": 4,
     "unbounded": {
@@ -5520,7 +5520,7 @@
       "pure_label_steps": 4,
       "status": "violation",
       "steps": 4,
-      "warm_median_ms": 0.16887500532902777
+      "warm_median_ms": 0.20959999892511405
     }
   },
   "jpamb.cases.Hospital.sameValueBothBranches:(I)V": {
@@ -5546,7 +5546,7 @@
       "steps": 660,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 9.031916000822093,
+      "warm_median_ms": 12.281600000278559,
       "witnesses": [
         "(0)"
       ]
@@ -5565,7 +5565,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 8.728790999157354,
+      "warm_median_ms": 13.109100000292528,
       "witnesses": [
         "(0)"
       ]
@@ -5578,7 +5578,7 @@
         "leak at line 131: publicDashboard(out)  ({Psych} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.089334000425879
+      "warm_median_ms": 1.9481999988784082
     },
     "total_opcodes": 10,
     "unbounded": {
@@ -5599,7 +5599,7 @@
       "pure_label_steps": 10,
       "status": "violation",
       "steps": 13,
-      "warm_median_ms": 0.458249996881932
+      "warm_median_ms": 0.584299999900395
     }
   },
   "jpamb.cases.InfoFlow.deadBranchLeak:(I)V": {
@@ -5625,7 +5625,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 7.095916997059248,
+      "warm_median_ms": 10.073599998577265,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -5642,7 +5642,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.1114580013090745,
+      "warm_median_ms": 3.200499999366002,
       "witnesses": []
     },
     "method": "jpamb.cases.InfoFlow.deadBranchLeak:(I)V",
@@ -5651,7 +5651,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.214208001329098
+      "warm_median_ms": 1.6570000007050112
     },
     "total_opcodes": 8,
     "unbounded": {
@@ -5664,7 +5664,7 @@
       "pure_label_steps": 8,
       "status": "safe",
       "steps": 6,
-      "warm_median_ms": 0.2165000041713938
+      "warm_median_ms": 0.25910000113071874
     }
   },
   "jpamb.cases.InfoFlow.explicitLeak:(I)V": {
@@ -5690,7 +5690,7 @@
       "steps": 200,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 4.602000000886619,
+      "warm_median_ms": 7.014399998297449,
       "witnesses": [
         "(0)"
       ]
@@ -5709,7 +5709,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 5.075208995549474,
+      "warm_median_ms": 7.414499999867985,
       "witnesses": [
         "(0)"
       ]
@@ -5722,7 +5722,7 @@
         "leak at line 17: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 0.9972499974537641
+      "warm_median_ms": 1.6017000016290694
     },
     "total_opcodes": 3,
     "unbounded": {
@@ -5743,7 +5743,7 @@
       "pure_label_steps": 3,
       "status": "violation",
       "steps": 3,
-      "warm_median_ms": 0.07858299795771018
+      "warm_median_ms": 0.11060000178986229
     }
   },
   "jpamb.cases.InfoFlow.explicitSafe:(I)V": {
@@ -5769,7 +5769,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.131874998274725,
+      "warm_median_ms": 12.97119999799179,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -5786,7 +5786,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.448084000207018,
+      "warm_median_ms": 3.506299999571638,
       "witnesses": []
     },
     "method": "jpamb.cases.InfoFlow.explicitSafe:(I)V",
@@ -5795,7 +5795,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 0.981459001195617
+      "warm_median_ms": 1.5163999996730126
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -5808,7 +5808,7 @@
       "pure_label_steps": 5,
       "status": "safe",
       "steps": 5,
-      "warm_median_ms": 0.16699999832781032
+      "warm_median_ms": 0.2213000007031951
     }
   },
   "jpamb.cases.InfoFlow.implicitLeak:(Z)V": {
@@ -5834,7 +5834,7 @@
       "steps": 800,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 10.169790999498218,
+      "warm_median_ms": 14.557499998772983,
       "witnesses": [
         "(true)"
       ]
@@ -5854,7 +5854,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.590541994839441,
+      "warm_median_ms": 13.819100000546314,
       "witnesses": [
         "(true)"
       ]
@@ -5862,12 +5862,12 @@
     "method": "jpamb.cases.InfoFlow.implicitLeak:(Z)V",
     "short_name": "InfoFlow.implicitLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 53: publish(x)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0189580061705783
+      "warm_median_ms": 1.6075000021373853
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -5888,7 +5888,7 @@
       "pure_label_steps": 12,
       "status": "violation",
       "steps": 12,
-      "warm_median_ms": 0.40904199704527855
+      "warm_median_ms": 0.6245999975362793
     }
   },
   "jpamb.cases.InfoFlow.implicitReturn:(I)I": {
@@ -5914,7 +5914,7 @@
       "steps": 400,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 6.382166997354943,
+      "warm_median_ms": 8.890799999790033,
       "witnesses": [
         "(0)",
         "(1)"
@@ -5934,7 +5934,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.497209004010074,
+      "warm_median_ms": 9.35369999933755,
       "witnesses": [
         "(0)",
         "(1)"
@@ -5943,13 +5943,13 @@
     "method": "jpamb.cases.InfoFlow.implicitReturn:(I)I",
     "short_name": "InfoFlow.implicitReturn",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 73: return 1;  ({High} -> \u2205)",
         "leak at line 75: return 0;  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0612499972921796
+      "warm_median_ms": 1.5843999972275924
     },
     "total_opcodes": 6,
     "unbounded": {
@@ -5977,7 +5977,7 @@
       "pure_label_steps": 6,
       "status": "violation",
       "steps": 6,
-      "warm_median_ms": 0.3224160027457401
+      "warm_median_ms": 0.363799998012837
     }
   },
   "jpamb.cases.InfoFlow.launderedThroughArithmetic:(I)V": {
@@ -6003,7 +6003,7 @@
       "steps": 600,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 8.214125002268702,
+      "warm_median_ms": 11.440599999332335,
       "witnesses": [
         "(0)"
       ]
@@ -6022,7 +6022,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 8.063374996709172,
+      "warm_median_ms": 11.726000000635395,
       "witnesses": [
         "(0)"
       ]
@@ -6035,7 +6035,7 @@
         "leak at line 33: publish(x)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 0.9783329951460473
+      "warm_median_ms": 1.5626000022166409
     },
     "total_opcodes": 7,
     "unbounded": {
@@ -6056,7 +6056,7 @@
       "pure_label_steps": 7,
       "status": "violation",
       "steps": 7,
-      "warm_median_ms": 0.22258300305111334
+      "warm_median_ms": 0.2898999991884921
     }
   },
   "jpamb.cases.InfoFlow.loopCountLeak:(I)V": {
@@ -6082,7 +6082,7 @@
       "steps": 68856,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 561.8697079989943,
+      "warm_median_ms": 747.2484999998414,
       "witnesses": [
         "(1)"
       ]
@@ -6102,7 +6102,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 504.04387500020675,
+      "warm_median_ms": 689.4037999991269,
       "witnesses": [
         "(1)"
       ]
@@ -6110,12 +6110,12 @@
     "method": "jpamb.cases.InfoFlow.loopCountLeak:(I)V",
     "short_name": "InfoFlow.loopCountLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 101: publish(count)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.0831670006155036
+      "warm_median_ms": 1.6781000012997538
     },
     "total_opcodes": 18,
     "unbounded": {
@@ -6136,7 +6136,7 @@
       "pure_label_steps": 31,
       "status": "violation",
       "steps": 55,
-      "warm_median_ms": 2.3680000012973323
+      "warm_median_ms": 2.9342999987420626
     }
   },
   "jpamb.cases.InfoFlow.loopThenConstant:(I)V": {
@@ -6162,7 +6162,7 @@
       "steps": 66712,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 538.3620409993455,
+      "warm_median_ms": 709.6282999991672,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6179,7 +6179,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 4.750082996906713,
+      "warm_median_ms": 6.893599998875288,
       "witnesses": []
     },
     "method": "jpamb.cases.InfoFlow.loopThenConstant:(I)V",
@@ -6188,7 +6188,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.102250003896188
+      "warm_median_ms": 1.713400000880938
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -6201,7 +6201,7 @@
       "pure_label_steps": 21,
       "status": "safe",
       "steps": 21,
-      "warm_median_ms": 0.8334160011145286
+      "warm_median_ms": 1.069500001904089
     }
   },
   "jpamb.cases.InfoFlow.overwrittenBeforeSink:(I)V": {
@@ -6227,7 +6227,7 @@
       "steps": 800,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.856042001047172,
+      "warm_median_ms": 13.62390000213054,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6244,7 +6244,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.4847919994499534,
+      "warm_median_ms": 3.5777000011876225,
       "witnesses": []
     },
     "method": "jpamb.cases.InfoFlow.overwrittenBeforeSink:(I)V",
@@ -6253,7 +6253,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 0.9794580037123524
+      "warm_median_ms": 1.6104999995150138
     },
     "total_opcodes": 7,
     "unbounded": {
@@ -6266,7 +6266,7 @@
       "pure_label_steps": 7,
       "status": "safe",
       "steps": 7,
-      "warm_median_ms": 0.17962499987334013
+      "warm_median_ms": 0.2629000009619631
     }
   },
   "jpamb.cases.InfoFlow.pcRestoredAfterBranch:(I)V": {
@@ -6292,7 +6292,7 @@
       "steps": 1132,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 12.931249999382999,
+      "warm_median_ms": 18.046100001811283,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6309,7 +6309,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.9874999963794835,
+      "warm_median_ms": 4.274200000509154,
       "witnesses": []
     },
     "method": "jpamb.cases.InfoFlow.pcRestoredAfterBranch:(I)V",
@@ -6318,7 +6318,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.0199160024058074
+      "warm_median_ms": 1.6378000000258908
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -6331,7 +6331,7 @@
       "pure_label_steps": 16,
       "status": "safe",
       "steps": 16,
-      "warm_median_ms": 0.5612500026472844
+      "warm_median_ms": 0.7234999975480605
     }
   },
   "jpamb.cases.InfoFlow.sinkUnderSecretBranch:(Z)V": {
@@ -6357,7 +6357,7 @@
       "steps": 347,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 5.763374996604398,
+      "warm_median_ms": 8.267000001069391,
       "witnesses": [
         "(true)"
       ]
@@ -6377,7 +6377,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.077792000724003,
+      "warm_median_ms": 8.292200000141747,
       "witnesses": [
         "(true)"
       ]
@@ -6390,7 +6390,7 @@
         "leak at line 62: publish(0)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 0.9764580026967451
+      "warm_median_ms": 1.5586999979859684
     },
     "total_opcodes": 5,
     "unbounded": {
@@ -6411,7 +6411,7 @@
       "pure_label_steps": 5,
       "status": "violation",
       "steps": 6,
-      "warm_median_ms": 0.23220799630507827
+      "warm_median_ms": 0.3099999994446989
     }
   },
   "jpamb.cases.PrecisionBenchmarks.bitwiseMaskBoundSafe:(II)V": {
@@ -6437,7 +6437,7 @@
       "steps": 800,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 12.138166996010114,
+      "warm_median_ms": 12.931500001286622,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6454,7 +6454,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 10.507375001907349,
+      "warm_median_ms": 14.844900000753114,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.bitwiseMaskBoundSafe:(II)V",
@@ -6465,7 +6465,7 @@
         "leak at line 173: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 2.2874580026837066
+      "warm_median_ms": 2.0098000022699125
     },
     "total_opcodes": 10,
     "unbounded": {
@@ -6478,7 +6478,7 @@
       "pure_label_steps": 10,
       "status": "safe",
       "steps": 8,
-      "warm_median_ms": 0.4867910029133782
+      "warm_median_ms": 0.4158000010647811
     }
   },
   "jpamb.cases.PrecisionBenchmarks.bitwiseOrNonZeroSafe:(II)V": {
@@ -6504,7 +6504,7 @@
       "steps": 500,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 6.825208001828287,
+      "warm_median_ms": 12.140000002546003,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6521,7 +6521,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 8.08429099561181,
+      "warm_median_ms": 13.662499997735722,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.bitwiseOrNonZeroSafe:(II)V",
@@ -6532,7 +6532,7 @@
         "leak at line 118: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.319667004281655
+      "warm_median_ms": 2.280199998494936
     },
     "total_opcodes": 7,
     "unbounded": {
@@ -6553,7 +6553,7 @@
       "pure_label_steps": 7,
       "status": "violation",
       "steps": 7,
-      "warm_median_ms": 0.34920799953397363
+      "warm_median_ms": 0.6294999984675087
     }
   },
   "jpamb.cases.PrecisionBenchmarks.contradictoryRangeSafe:(II)V": {
@@ -6579,7 +6579,7 @@
       "steps": 478,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 6.443457998102531,
+      "warm_median_ms": 9.599900000466732,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6596,7 +6596,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 7.460084001650102,
+      "warm_median_ms": 11.532800002896693,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.contradictoryRangeSafe:(II)V",
@@ -6607,7 +6607,7 @@
         "leak at line 133: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3806670031044632
+      "warm_median_ms": 2.075299998978153
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -6620,7 +6620,7 @@
       "pure_label_steps": 9,
       "status": "safe",
       "steps": 8,
-      "warm_median_ms": 0.35437499900581315
+      "warm_median_ms": 0.4434000002220273
     }
   },
   "jpamb.cases.PrecisionBenchmarks.correlatedBranchSafe:(II)V": {
@@ -6646,7 +6646,7 @@
       "steps": 948,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 10.212416993454099,
+      "warm_median_ms": 15.061400001286529,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6663,7 +6663,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 11.25004200002877,
+      "warm_median_ms": 16.75430000250344,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.correlatedBranchSafe:(II)V",
@@ -6674,7 +6674,7 @@
         "leak at line 69: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3700419949600473
+      "warm_median_ms": 2.5445000028412323
     },
     "total_opcodes": 14,
     "unbounded": {
@@ -6695,7 +6695,7 @@
       "pure_label_steps": 14,
       "status": "violation",
       "steps": 20,
-      "warm_median_ms": 0.9654589957790449
+      "warm_median_ms": 1.3074000016786158
     }
   },
   "jpamb.cases.PrecisionBenchmarks.helperPassthroughLeak:(I)V": {
@@ -6717,7 +6717,7 @@
       "steps": 100,
       "unsupported_runs": 100,
       "verdict": "unknown",
-      "warm_median_ms": 3.694291001011152,
+      "warm_median_ms": 6.554899999173358,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6734,18 +6734,18 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 6.354249999276362,
+      "warm_median_ms": 9.258000001864275,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.helperPassthroughLeak:(I)V",
     "short_name": "PrecisionBenchmarks.helperPassthroughLeak",
     "syntactic": {
-      "has_unconditional_leak": true,
+      "has_unconditional_leak": false,
       "leaks": [
         "leak at line 249: publish(forwarded)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 2.6419589994475245
+      "warm_median_ms": 3.323900000395952
     },
     "total_opcodes": 6,
     "unbounded": {
@@ -6766,7 +6766,7 @@
       "pure_label_steps": 2,
       "status": "unsupported",
       "steps": 2,
-      "warm_median_ms": 0.08916699880501255
+      "warm_median_ms": 0.11230000018258579
     }
   },
   "jpamb.cases.PrecisionBenchmarks.helperPassthroughSafe:(II)V": {
@@ -6788,7 +6788,7 @@
       "steps": 100,
       "unsupported_runs": 100,
       "verdict": "unknown",
-      "warm_median_ms": 3.68437499855645,
+      "warm_median_ms": 6.037999999534804,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6805,7 +6805,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 3.2867499976418912,
+      "warm_median_ms": 4.340100000263192,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.helperPassthroughSafe:(II)V",
@@ -6814,7 +6814,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 2.488999998604413
+      "warm_median_ms": 4.161000000749482
     },
     "total_opcodes": 6,
     "unbounded": {
@@ -6835,7 +6835,7 @@
       "pure_label_steps": 2,
       "status": "unsupported",
       "steps": 2,
-      "warm_median_ms": 0.09212500299327075
+      "warm_median_ms": 0.1205000007757917
     }
   },
   "jpamb.cases.PrecisionBenchmarks.intervalHullHoleSafe:(II)V": {
@@ -6861,7 +6861,7 @@
       "steps": 867,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.650749998399988,
+      "warm_median_ms": 14.093199999479111,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6878,7 +6878,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 10.661042004358023,
+      "warm_median_ms": 15.433100001246203,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.intervalHullHoleSafe:(II)V",
@@ -6889,7 +6889,7 @@
         "leak at line 80: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3220840046415105
+      "warm_median_ms": 2.168099999835249
     },
     "total_opcodes": 12,
     "unbounded": {
@@ -6910,7 +6910,7 @@
       "pure_label_steps": 12,
       "status": "violation",
       "steps": 17,
-      "warm_median_ms": 0.7210000039776787
+      "warm_median_ms": 0.9530999996059109
     }
   },
   "jpamb.cases.PrecisionBenchmarks.largeLoopWideningSafe:(I)V": {
@@ -6926,13 +6926,13 @@
       "completed_runs": 0,
       "coverage_fraction": 0.625,
       "covered_offsets": 10,
-      "executions": 98,
+      "executions": 77,
       "findings_count": 0,
-      "limited_runs": 98,
-      "steps": 245000,
+      "limited_runs": 77,
+      "steps": 192500,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 2008.4630830024253,
+      "warm_median_ms": 2013.0386000018916,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -6943,13 +6943,13 @@
       "category": "syntactic-deep-leak",
       "coverage_fraction": 0.625,
       "covered_offsets": 10,
-      "executions": 80,
+      "executions": 73,
       "has_pretaint_only": false,
       "has_warning": true,
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 1807.7869589978945,
+      "warm_median_ms": 2235.0886999993236,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.largeLoopWideningSafe:(I)V",
@@ -6960,7 +6960,7 @@
         "leak at line 232: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3750830039498396
+      "warm_median_ms": 2.5984999992942903
     },
     "total_opcodes": 16,
     "unbounded": {
@@ -6973,7 +6973,7 @@
       "pure_label_steps": 19,
       "status": "safe",
       "steps": 30,
-      "warm_median_ms": 1.2404169974615797
+      "warm_median_ms": 1.7499000023235567
     }
   },
   "jpamb.cases.PrecisionBenchmarks.loopExitBoundSafe:(I)V": {
@@ -6995,7 +6995,7 @@
       "steps": 8900,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 75.2783330026432,
+      "warm_median_ms": 102.02949999802513,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -7012,7 +7012,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 67.93929100240348,
+      "warm_median_ms": 95.14599999965867,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.loopExitBoundSafe:(I)V",
@@ -7023,7 +7023,7 @@
         "leak at line 162: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3587909998022951
+      "warm_median_ms": 2.1557000000029802
     },
     "total_opcodes": 16,
     "unbounded": {
@@ -7036,7 +7036,7 @@
       "pure_label_steps": 19,
       "status": "safe",
       "steps": 30,
-      "warm_median_ms": 1.255582996236626
+      "warm_median_ms": 1.4979000006860588
     }
   },
   "jpamb.cases.PrecisionBenchmarks.overflowDeadBranchSafe:(I)V": {
@@ -7058,7 +7058,7 @@
       "steps": 900,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.631624998291954,
+      "warm_median_ms": 13.71849999850383,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -7075,7 +7075,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 2.813792001688853,
+      "warm_median_ms": 4.263800001353957,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.overflowDeadBranchSafe:(I)V",
@@ -7084,7 +7084,7 @@
       "has_unconditional_leak": false,
       "leaks": [],
       "verdict": "safe",
-      "warm_median_ms": 1.3069589986116625
+      "warm_median_ms": 2.0153000004938804
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -7097,7 +7097,7 @@
       "pure_label_steps": 11,
       "status": "safe",
       "steps": 9,
-      "warm_median_ms": 0.3296249997220002
+      "warm_median_ms": 0.41680000140331686
     }
   },
   "jpamb.cases.PrecisionBenchmarks.overflowPrunedBySyntacticLeak:(I)V": {
@@ -7119,7 +7119,7 @@
       "steps": 1000,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 11.708541998814326,
+      "warm_median_ms": 15.537400002358481,
       "witnesses": [
         "(0)"
       ]
@@ -7138,7 +7138,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 11.45287500548875,
+      "warm_median_ms": 15.51629999812576,
       "witnesses": [
         "(0)"
       ]
@@ -7151,7 +7151,7 @@
         "leak at line 188: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3441249975585379
+      "warm_median_ms": 2.1550000019487925
     },
     "total_opcodes": 11,
     "unbounded": {
@@ -7172,7 +7172,7 @@
       "pure_label_steps": 11,
       "status": "violation",
       "steps": 11,
-      "warm_median_ms": 0.36595800338545814
+      "warm_median_ms": 0.4707000007329043
     }
   },
   "jpamb.cases.PrecisionBenchmarks.paritySafe:(II)V": {
@@ -7198,7 +7198,7 @@
       "steps": 1182,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 13.122582997311838,
+      "warm_median_ms": 18.289399999048328,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -7215,7 +7215,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 14.77183399401838,
+      "warm_median_ms": 20.39179999701446,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.paritySafe:(II)V",
@@ -7226,7 +7226,7 @@
         "leak at line 92: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.378290995489806
+      "warm_median_ms": 2.1140999997442123
     },
     "total_opcodes": 17,
     "unbounded": {
@@ -7247,7 +7247,7 @@
       "pure_label_steps": 17,
       "status": "violation",
       "steps": 19,
-      "warm_median_ms": 0.9341249970020726
+      "warm_median_ms": 1.1799000021710526
     }
   },
   "jpamb.cases.PrecisionBenchmarks.recursiveCountdownLeak:(II)V": {
@@ -7273,7 +7273,7 @@
       "steps": 694,
       "unsupported_runs": 47,
       "verdict": "witness",
-      "warm_median_ms": 11.30462499713758,
+      "warm_median_ms": 13.784599999780767,
       "witnesses": [
         "(0, 0)"
       ]
@@ -7293,7 +7293,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 11.333249996823724,
+      "warm_median_ms": 16.238700001849793,
       "witnesses": [
         "(0, 0)"
       ]
@@ -7306,7 +7306,7 @@
         "leak at line 270: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 2.637792000314221
+      "warm_median_ms": 4.487400001380593
     },
     "total_opcodes": 16,
     "unbounded": {
@@ -7334,7 +7334,7 @@
       "pure_label_steps": 15,
       "status": "unsupported",
       "steps": 15,
-      "warm_median_ms": 0.454624998383224
+      "warm_median_ms": 0.6299999986367766
     }
   },
   "jpamb.cases.PrecisionBenchmarks.relationalAlwaysLeak:(II)V": {
@@ -7360,7 +7360,7 @@
       "steps": 700,
       "unsupported_runs": 0,
       "verdict": "witness",
-      "warm_median_ms": 8.82666699908441,
+      "warm_median_ms": 12.328700002399273,
       "witnesses": [
         "(0, 0)"
       ]
@@ -7379,7 +7379,7 @@
       "has_witness": true,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.220083004038315,
+      "warm_median_ms": 12.804300000425428,
       "witnesses": [
         "(0, 0)"
       ]
@@ -7392,7 +7392,7 @@
         "leak at line 214: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.432999997632578
+      "warm_median_ms": 2.022299999225652
     },
     "total_opcodes": 8,
     "unbounded": {
@@ -7413,7 +7413,7 @@
       "pure_label_steps": 8,
       "status": "violation",
       "steps": 8,
-      "warm_median_ms": 0.45045799924992025
+      "warm_median_ms": 0.5497999991348479
     }
   },
   "jpamb.cases.PrecisionBenchmarks.relationalOrderSafe:(II)V": {
@@ -7439,7 +7439,7 @@
       "steps": 750,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 9.75533299788367,
+      "warm_median_ms": 12.533900000562426,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -7456,7 +7456,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 10.321249996195547,
+      "warm_median_ms": 14.393000001291512,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.relationalOrderSafe:(II)V",
@@ -7467,7 +7467,7 @@
         "leak at line 54: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.4829159990767948
+      "warm_median_ms": 2.1768999977211934
     },
     "total_opcodes": 15,
     "unbounded": {
@@ -7488,7 +7488,7 @@
       "pure_label_steps": 15,
       "status": "violation",
       "steps": 16,
-      "warm_median_ms": 0.7248330002767034
+      "warm_median_ms": 0.8897000006982125
     }
   },
   "jpamb.cases.PrecisionBenchmarks.relationalSelfCancelSafe:(II)V": {
@@ -7514,7 +7514,7 @@
       "steps": 700,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 8.083291999355424,
+      "warm_median_ms": 11.34269999965909,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -7531,7 +7531,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 9.179334003420081,
+      "warm_median_ms": 12.968099999852711,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.relationalSelfCancelSafe:(II)V",
@@ -7542,7 +7542,7 @@
         "leak at line 42: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.4205839979695156
+      "warm_median_ms": 2.084899999317713
     },
     "total_opcodes": 9,
     "unbounded": {
@@ -7563,7 +7563,7 @@
       "pure_label_steps": 9,
       "status": "violation",
       "steps": 9,
-      "warm_median_ms": 0.4771250023622997
+      "warm_median_ms": 0.585900001169648
     }
   },
   "jpamb.cases.PrecisionBenchmarks.signHoleRangeSafe:(II)V": {
@@ -7593,7 +7593,7 @@
       "steps": 622,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 7.773249999445397,
+      "warm_median_ms": 10.930899999948451,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -7610,7 +7610,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 8.787124999798834,
+      "warm_median_ms": 12.741599999571918,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.signHoleRangeSafe:(II)V",
@@ -7621,7 +7621,7 @@
         "leak at line 147: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.4347080068546347
+      "warm_median_ms": 2.0464000008360017
     },
     "total_opcodes": 10,
     "unbounded": {
@@ -7634,7 +7634,7 @@
       "pure_label_steps": 10,
       "status": "safe",
       "steps": 10,
-      "warm_median_ms": 0.4835420040762983
+      "warm_median_ms": 0.6400000020221341
     }
   },
   "jpamb.cases.PrecisionBenchmarks.wideningOvershootSafe:(I)V": {
@@ -7656,7 +7656,7 @@
       "steps": 7100,
       "unsupported_runs": 0,
       "verdict": "unresolved",
-      "warm_median_ms": 61.29937499645166,
+      "warm_median_ms": 81.13589999993565,
       "witnesses": []
     },
     "expected_outcomes": [
@@ -7673,7 +7673,7 @@
       "has_witness": false,
       "pretaint_count": 0,
       "pretaint_inputs": [],
-      "warm_median_ms": 58.76166700181784,
+      "warm_median_ms": 75.77669999955106,
       "witnesses": []
     },
     "method": "jpamb.cases.PrecisionBenchmarks.wideningOvershootSafe:(I)V",
@@ -7684,7 +7684,7 @@
         "leak at line 108: publish(secret)  ({High} -> \u2205)"
       ],
       "verdict": "violation",
-      "warm_median_ms": 1.3739589994656853
+      "warm_median_ms": 2.126999999745749
     },
     "total_opcodes": 22,
     "unbounded": {
@@ -7705,7 +7705,7 @@
       "pure_label_steps": 25,
       "status": "violation",
       "steps": 85,
-      "warm_median_ms": 3.7529580004047602
+      "warm_median_ms": 4.891300002782373
     }
   }
 }

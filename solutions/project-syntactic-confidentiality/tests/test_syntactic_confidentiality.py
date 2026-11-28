@@ -1,4 +1,4 @@
-"""Run the analysis on a few security cases, as `jpamb analyse` would.
+"""Run the analysis on security cases and unit snippets (int/boolean, if/while/for).
 
 Run from the repository root (needs `uv run jpamb build` first):
 
@@ -46,26 +46,33 @@ def test_info():
 def test_direct_leak_is_found():
     # Secret parameter passed to a Confidential sink.
     preds = run("jpamb.cases.Clearance.flowDownOneLevel:(I)V")
-    assert preds["assertion error"] == "90%"
-    assert preds["ok"] == "10%"
+    assert preds["assertion error"] == "definite-leak"
+    assert preds["ok"] == "no-ok"
 
 
 def test_flow_up_is_not_a_leak():
     # Restricted parameter passed to a Secret sink.
     preds = run("jpamb.cases.Clearance.flowUpTwoLevels:(I)V")
-    assert preds["assertion error"] == "10%"
-    assert preds["ok"] == "95%"
+    assert preds["assertion error"] == "no-leak"
+    assert preds["ok"] == "ok-safe"
 
 
 def test_dead_branch_leak_pruned_statically():
     # Constant propagation folds `int mode = 0; if (mode == 1)` to False and prunes the dead branch!
     preds_hospital = run("jpamb.cases.Hospital.deadBranchLeak:(I)V")
-    assert preds_hospital["assertion error"] == "10%"
-    assert preds_hospital["ok"] == "95%"
+    assert preds_hospital["assertion error"] == "no-leak"
+    assert preds_hospital["ok"] == "ok-safe"
 
     preds_infoflow = run("jpamb.cases.InfoFlow.deadBranchLeak:(I)V")
-    assert preds_infoflow["assertion error"] == "10%"
-    assert preds_infoflow["ok"] == "95%"
+    assert preds_infoflow["assertion error"] == "no-leak"
+    assert preds_infoflow["ok"] == "ok-safe"
+
+
+def test_conditional_leak_keeps_positive_ok_prediction():
+    # `Hospital.implicitCompartmentLeak` leaks only when `score > 30`; `score <= 30` returns `ok`!
+    preds = run("jpamb.cases.Hospital.implicitCompartmentLeak:(I)V")
+    assert preds["assertion error"] == "possible-leak"
+    assert preds["ok"] == "ok-maybe"
 
 
 # --- the rules on small snippets, with the Hospital policy ---------------------
@@ -120,7 +127,7 @@ def test_locals_are_inferred_including_increment():
     assert leaks == []
 
 
-def test_improvement_1_early_return_propagates_pc():
+def test_early_return_propagates_pc():
     # Reaching `publicDashboard(0)` after `if (onco > 0) { return; }` leaks `onco > 0`!
     _env, leaks = analyse(
         "if (onco > 0) { return; } publicDashboard(0);",
@@ -130,7 +137,43 @@ def test_improvement_1_early_return_propagates_pc():
     assert "publicDashboard(0)" in leaks[0]
 
 
-def test_improvement_2_for_do_ternary_switch():
+def test_early_return_inside_public_while_loop_propagates_pc_after_loop():
+    # Soundness fix: `return` inside `if (onco > 0)` nested in a public `while` loop
+    # jumps to method EXIT, so `publicDashboard(0)` after the loop is control-dependent on `onco`!
+    _, leaks_while = analyse(
+        "int i = open; while (i > 0) { if (onco > 0) { return; } i = i - 1; } publicDashboard(0);",
+        {"onco": ONCO, "open": frozenset()},
+    )
+    assert len(leaks_while) == 1
+    assert "publicDashboard(0)" in leaks_while[0]
+
+    # Same for `for` loops:
+    _, leaks_for = analyse(
+        "for (int i = 0; i < open; i++) { if (onco > 0) { return; } } publicDashboard(0);",
+        {"onco": ONCO, "open": frozenset()},
+    )
+    assert len(leaks_for) == 1
+    assert "publicDashboard(0)" in leaks_for[0]
+
+
+def test_break_in_loop_taints_loop_vars_without_leaking_pc_after_loop():
+    # `break` merges right after the loop (so `publicDashboard(0)` after the loop is safe),
+    # whereas `x++` skipped by `break` IS tainted!
+    env, leaks_safe = analyse(
+        "int i = 0; while (i < 2) { if (onco > 0) { break; } i++; } publicDashboard(0);",
+        {"onco": ONCO},
+    )
+    assert env["i"] == ONCO
+    assert leaks_safe == []
+
+    _, leaks_var = analyse(
+        "int i = 0; while (i < 2) { if (onco > 0) { break; } i++; } publicDashboard(i);",
+        {"onco": ONCO},
+    )
+    assert len(leaks_var) == 1
+
+
+def test_for_do_ternary_and_switch_break_scoping():
     # 1. for loop
     env, leaks = analyse(
         "int acc = 0; for (int i = 0; i < onco; i++) { acc += 1; } publicDashboard(acc);",
@@ -140,13 +183,13 @@ def test_improvement_2_for_do_ternary_switch():
     assert len(leaks) == 1
 
     # 2. do-while loop
-    env, leaks = analyse(
+    _, leaks = analyse(
         "int x = 0; do { x += 1; } while (psych > 0); oncologyRecords(x);",
         {"psych": PSYCH},
     )
     assert len(leaks) == 1
 
-    # 3. ternary expression with sink in branch
+    # 3. ternary expression
     env, leaks = analyse(
         "int y = (onco > 0) ? 1 : 0; publicDashboard(y);",
         {"onco": ONCO},
@@ -154,17 +197,43 @@ def test_improvement_2_for_do_ternary_switch():
     assert env["y"] == ONCO
     assert len(leaks) == 1
 
-    # 4. switch statement
-    env, leaks = analyse(
-        "int z = 0; switch (onco) { case 1: z = 10; break; default: z = 20; } publicDashboard(z);",
+    # 4. switch `break` exits only the switch (does NOT taint `publicDashboard(0)` after switch)
+    env, leaks_switch_safe = analyse(
+        "int z = 0; switch (onco) { case 1: z = 10; break; default: z = 20; } publicDashboard(0);",
         {"onco": ONCO},
     )
     assert env["z"] == ONCO
+    assert leaks_switch_safe == []
+
+
+def test_side_effects_in_conditions_and_short_circuit_operators():
+    # 1. Assignment inside `if` condition updates `x` soundly
+    env, leaks = analyse(
+        "int x = 0; if ((x = onco) > 0) { } publicDashboard(x);",
+        {"onco": ONCO},
+    )
+    assert env["x"] == ONCO
     assert len(leaks) == 1
 
+    # 2. Post-increment inside `while` condition updates `i` under secret loop guard
+    env2, leaks2 = analyse(
+        "int i = 0; while (i++ < onco) { } publicDashboard(i);",
+        {"onco": ONCO},
+    )
+    assert env2["i"] == ONCO
+    assert len(leaks2) == 1
 
-def test_improvement_3_interprocedural_helper_calls():
-    # Calling a non-sink helper method that internally calls a sink
+    # 3. Short-circuit `&&` evaluates RHS under elevated `pc`
+    env3, leaks3 = analyse(
+        "int x = 0; boolean b = (onco > 0) && ((x = 1) == 1); publicDashboard(x);",
+        {"onco": ONCO},
+    )
+    assert env3["x"] == ONCO
+    assert len(leaks3) == 1
+
+
+def test_interprocedural_helper_return_pc_and_recursion():
+    # 1. Helper calling sink
     _, leaks = analyse(
         "helperPublish(onco);",
         {"onco": ONCO},
@@ -173,62 +242,39 @@ def test_improvement_3_interprocedural_helper_calls():
     assert len(leaks) == 1
     assert "publicDashboard(v)" in leaks[0]
 
+    # 2. Helper with implicit return (`if (s > 0) return 1; return 0;`)
+    #    and unused secret parameter in a separate helper (`return pub;`)
+    env2, leaks2 = analyse(
+        "int a = implicitHelper(onco); int b = ignoreFirst(onco, 7); publicDashboard(b);",
+        {"onco": ONCO},
+        extra_methods=(
+            "static int implicitHelper(int s) { if (s > 0) { return 1; } return 0; } "
+            "static int ignoreFirst(int unusedSecret, int pub) { return pub; }"
+        ),
+    )
+    assert env2["a"] == ONCO
+    assert env2["b"] == frozenset()
+    assert leaks2 == []
 
-def test_improvement_4_constant_propagation_prunes_dead_branches():
+    # 3. Recursive helper swapping arguments (`rec(open, onco)` -> `rec(onco, open)`)
+    _, leaks3 = analyse(
+        "recSwap(0, onco);",
+        {"onco": ONCO},
+        extra_methods=(
+            "static void recSwap(int pub, int sec) { "
+            "publicDashboard(pub); if (sec > 0) { recSwap(sec, pub); } }"
+        ),
+    )
+    assert len(leaks3) == 1
+
+
+def test_narrow_integer_types_not_misfolded_as_int32():
+    # On the JVM, `short s = 32767; s += 1;` wraps to -32768 (< 0).
+    # Excluding `short` from 32-bit `int` constant folding avoids pruning the live leak branch!
     _, leaks = analyse(
-        "int mode = 0; if (mode == 1) { publicDashboard(onco); }",
+        "short s = 32767; s += 1; if (s < 0) { publicDashboard(onco); }",
         {"onco": ONCO},
     )
-    assert leaks == []
-
-
-def test_novel_datatype_strings():
-    # 1. String literal has label ∅; concatenation s1 + s2 propagates L(s1) ∪ L(s2) ∪ pc
-    env, leaks = analyse(
-        'String rev = "Reviewed"; String msg = patientDept + ": " + rev; int n = msg.length(); publicDashboard(n);',
-        {"patientDept": ONCO},
-    )
-    assert env["rev"] == frozenset()
-    assert env["msg"] == ONCO
-    assert env["n"] == ONCO
-    assert len(leaks) == 1
-    assert "publicDashboard(n)" in leaks[0]
-
-    # 2. Branching on `if (patientDept.equals("Oncology"))` raises pc to L(patientDept)
-    env, leaks = analyse(
-        'int out = 0; if (patientDept.equals("Oncology")) { out = 1; } publicDashboard(out);',
-        {"patientDept": ONCO},
-    )
-    assert env["out"] == ONCO
-    assert len(leaks) == 1
-
-
-def test_novel_datatype_arrays_monolithic_and_index_tainting():
-    # 1. Report motivating example: `notes[psych] = "Reviewed"` where `notes` is a fixed Public parameter (∅)
-    #    and `psych` is {Psych}: L(notes) ∪ L("Reviewed") ∪ L(psych) ∪ pc = {Psych} ⊈ ∅ -> immediate violation!
-    env, leaks = analyse(
-        'notes[psych] = "Reviewed";',
-        {"notes": frozenset(), "psych": PSYCH},
-    )
-    assert env["notes"] == frozenset()  # fixed parameter keeps its fixed label
-    assert len(leaks) == 1
-    assert 'notes[psych] = "Reviewed"' in leaks[0]
-
-    # 2. Local array write `arr[i] = x` updates monolithic label L(arr') = L(arr) ∪ L(x) ∪ L(i) ∪ pc
-    env, leaks = analyse(
-        "int[] arr = new int[4]; arr[psych] = 0; int v = arr[0]; oncologyRecords(v);",
-        {"psych": PSYCH},
-    )
-    assert env["arr"] == PSYCH
-    assert env["v"] == PSYCH
-    assert len(leaks) == 1  # Psych cannot flow to Oncology sink
-
-    # 3. Array read `x = arr[i]` folds L(arr) ∪ L(i) ∪ pc
-    env, leaks = analyse(
-        "int[] pubArr = new int[4]; int x = pubArr[onco]; publicDashboard(x);",
-        {"onco": ONCO},
-    )
-    assert env["x"] == ONCO
     assert len(leaks) == 1
 
 
@@ -237,9 +283,9 @@ def test_constant_folding_uses_32bit_jvm_overflow():
     preds_leak = run(
         "jpamb.cases.PrecisionBenchmarks.overflowPrunedBySyntacticLeak:(I)V"
     )
-    assert preds_leak["assertion error"] == "90%"
-    assert preds_leak["ok"] == "10%"
+    assert preds_leak["assertion error"] == "definite-leak"
+    assert preds_leak["ok"] == "no-ok"
 
     preds_safe = run("jpamb.cases.PrecisionBenchmarks.overflowDeadBranchSafe:(I)V")
-    assert preds_safe["assertion error"] == "10%"
-    assert preds_safe["ok"] == "95%"
+    assert preds_safe["assertion error"] == "no-leak"
+    assert preds_safe["ok"] == "ok-safe"

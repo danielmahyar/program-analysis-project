@@ -94,7 +94,7 @@ jpamb.cases.PrecisionBenchmarks.correlatedBranchSafe:(II)V,PrecisionBenchmarks.c
 jpamb.cases.PrecisionBenchmarks.helperPassthroughLeak:(I)V,PrecisionBenchmarks.helperPassthroughLeak,True,violation,unsupported,2,unsupported,unknown,100,0.1667,syntactic-deep-leak,80,False,False
 jpamb.cases.PrecisionBenchmarks.helperPassthroughSafe:(II)V,PrecisionBenchmarks.helperPassthroughSafe,False,safe,unsupported,2,unsupported,unknown,100,0.1667,not-found,12,False,False
 jpamb.cases.PrecisionBenchmarks.intervalHullHoleSafe:(II)V,PrecisionBenchmarks.intervalHullHoleSafe,False,violation,violation,17,violation,unresolved,100,0.8333,syntactic-deep-leak,80,False,False
-jpamb.cases.PrecisionBenchmarks.largeLoopWideningSafe:(I)V,PrecisionBenchmarks.largeLoopWideningSafe,False,violation,safe,30,violation,unresolved,98,0.625,syntactic-deep-leak,80,False,False
+jpamb.cases.PrecisionBenchmarks.largeLoopWideningSafe:(I)V,PrecisionBenchmarks.largeLoopWideningSafe,False,violation,safe,30,violation,unresolved,77,0.625,syntactic-deep-leak,73,False,False
 jpamb.cases.PrecisionBenchmarks.loopExitBoundSafe:(I)V,PrecisionBenchmarks.loopExitBoundSafe,False,violation,safe,30,violation,unresolved,100,0.875,syntactic-deep-leak,80,False,False
 jpamb.cases.PrecisionBenchmarks.overflowDeadBranchSafe:(I)V,PrecisionBenchmarks.overflowDeadBranchSafe,False,safe,safe,9,violation,unresolved,100,0.8182,not-found,12,False,False
 jpamb.cases.PrecisionBenchmarks.overflowPrunedBySyntacticLeak:(I)V,PrecisionBenchmarks.overflowPrunedBySyntacticLeak,True,violation,violation,11,violation,witness,100,0.9091,confirmed-leak,80,True,False

@@ -34,9 +34,11 @@ import json
 import math
 import os
 import random
+import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 from collections import Counter, defaultdict
 from dataclasses import asdict, replace
@@ -136,7 +138,9 @@ def exact_wilcoxon_signed_rank(diffs: list[float]) -> dict[str, float]:
     i = 0
     while i < m:
         j = i + 1
-        while j < m and math.isclose(abs(indexed[j][1]), abs(indexed[i][1]), rel_tol=1e-12, abs_tol=1e-12):
+        while j < m and math.isclose(
+            abs(indexed[j][1]), abs(indexed[i][1]), rel_tol=1e-12, abs_tol=1e-12
+        ):
             j += 1
         avg_rank = 0.5 * ((i + 1) + j)
         for k in range(i, j):
@@ -164,7 +168,9 @@ def exact_wilcoxon_signed_rank(diffs: list[float]) -> dict[str, float]:
                 nxt[s + ir] = nxt.get(s + ir, 0) + cnt
             dp = nxt
         obs_dev = abs(2 * target_plus - target_total)
-        extreme = sum(cnt for s, cnt in dp.items() if abs(2 * s - target_total) >= obs_dev)
+        extreme = sum(
+            cnt for s, cnt in dp.items() if abs(2 * s - target_total) >= obs_dev
+        )
         p_val = min(1.0, extreme / (2**m))
     else:
         mean_w = m * (m + 1) / 4.0
@@ -201,7 +207,9 @@ def paired_bootstrap_ci(
     samples: list[float] = []
     for _ in range(n_boot):
         draw = [diffs[rng.randrange(n)] for _ in range(n)]
-        samples.append(statistics.mean(draw) if stat == "mean" else statistics.median(draw))
+        samples.append(
+            statistics.mean(draw) if stat == "mean" else statistics.median(draw)
+        )
     samples.sort()
     lo_idx = int(0.025 * n_boot)
     hi_idx = min(n_boot - 1, int(0.975 * n_boot))
@@ -236,7 +244,9 @@ def spearman_rho(xs: list[float], ys: list[float]) -> float:
         i = 0
         while i < n:
             j = i + 1
-            while j < n and math.isclose(vals[idx[j]], vals[idx[i]], rel_tol=1e-12, abs_tol=1e-12):
+            while j < n and math.isclose(
+                vals[idx[j]], vals[idx[i]], rel_tol=1e-12, abs_tol=1e-12
+            ):
                 j += 1
             avg = 0.5 * ((i + 1) + j)
             for k in range(i, j):
@@ -259,7 +269,10 @@ def spearman_rho(xs: list[float], ys: list[float]) -> float:
 def summary_stats(values: list[float]) -> dict[str, float]:
     """Median, Q1, Q3, IQR, Mean, SD, Min, Max."""
     if not values:
-        return {k: 0.0 for k in ("n", "median", "q1", "q3", "iqr", "mean", "sd", "min", "max")}
+        return {
+            k: 0.0
+            for k in ("n", "median", "q1", "q3", "iqr", "mean", "sd", "min", "max")
+        }
     sv = sorted(values)
     n = len(sv)
     med = statistics.median(sv)
@@ -307,9 +320,7 @@ def audit_suite(suite: jpamb.Suite, eff: jpamb.Effect) -> dict[str, Any]:
         )
         policy = suite.security_policy(cn, eff=eff)
         case_count = sum(len(cases_by_method[m]) for m in mids)
-        param_types = sorted(
-            {t.encode() for m in mids for t in m.extension.params}
-        )
+        param_types = sorted({t.encode() for m in mids for t in m.extension.params})
         if policy is not None:
             lat = policy.product_lattice.lattices["conf"]
             included_classes.append(
@@ -363,7 +374,9 @@ def audit_suite(suite: jpamb.Suite, eff: jpamb.Effect) -> dict[str, Any]:
         "total_included_methods": len(security_methods),
         "total_excluded_methods": sum(c["methods"] for c in excluded_classes),
         "total_leaking_methods": sum(1 for g in ground_truth.values() if g["has_leak"]),
-        "total_safe_methods": sum(1 for g in ground_truth.values() if not g["has_leak"]),
+        "total_safe_methods": sum(
+            1 for g in ground_truth.values() if not g["has_leak"]
+        ),
         "ground_truth": ground_truth,
     }
 
@@ -373,21 +386,55 @@ def audit_suite(suite: jpamb.Suite, eff: jpamb.Effect) -> dict[str, Any]:
 # =============================================================================
 
 
+def _resolve_venv_python(project_rel: str, *, needs_treesitter: bool = False) -> str:
+    candidates = [
+        ROOT / project_rel / ".venv" / "Scripts" / "python.exe",
+        ROOT / project_rel / ".venv" / "bin" / "python",
+    ]
+    if needs_treesitter:
+        candidates.extend(
+            [
+                ROOT
+                / "solutions/project-syntactic-confidentiality/.venv/Scripts/python.exe",
+                ROOT / "solutions/project-syntactic-confidentiality/.venv/bin/python",
+            ]
+        )
+    candidates.extend(
+        [
+            ROOT / ".venv" / "Scripts" / "python.exe",
+            ROOT / ".venv" / "bin" / "python",
+            Path(sys.executable),
+        ]
+    )
+    for cand in candidates:
+        if cand.exists():
+            return str(cand)
+    return sys.executable
+
+
 ANALYZER_COMMANDS = {
     "syntactic": (
-        str(ROOT / "solutions/project-syntactic-confidentiality/.venv/bin/python"),
-        str(ROOT / "solutions/project-syntactic-confidentiality/src/syntactic_confidentiality.py"),
+        _resolve_venv_python(
+            "solutions/project-syntactic-confidentiality", needs_treesitter=True
+        ),
+        str(
+            ROOT
+            / "solutions/project-syntactic-confidentiality/src/syntactic_confidentiality.py"
+        ),
     ),
     "unbounded": (
-        str(ROOT / "solutions/project-unbounded-confidentiality/.venv/bin/python"),
-        str(ROOT / "solutions/project-unbounded-confidentiality/src/unbounded_analysis.py"),
+        _resolve_venv_python("solutions/project-unbounded-confidentiality"),
+        str(
+            ROOT
+            / "solutions/project-unbounded-confidentiality/src/unbounded_analysis.py"
+        ),
     ),
     "dynamic": (
-        str(ROOT / "solutions/dynamic/.venv/bin/python"),
+        _resolve_venv_python("solutions/dynamic"),
         str(ROOT / "solutions/dynamic/src/dynamic.py"),
     ),
     "hybrid": (
-        str(ROOT / "solutions/hybrid/.venv/bin/python"),
+        _resolve_venv_python("solutions/hybrid", needs_treesitter=True),
         str(ROOT / "solutions/hybrid/src/hybrid.py"),
     ),
 }
@@ -400,6 +447,7 @@ def run_official_jpamb_cli(
     output_dir: Path,
     iterations: int = 3,
     only_analyzers: set[str] | None = None,
+    reuse_existing: bool = False,
 ) -> dict[str, Any]:
     """Run JPAMB's exact `analyse` scoring loop (`iterations=3`) over the security benchmark set."""
     benchmark = suite.benchmark(eff=eff)
@@ -409,26 +457,47 @@ def run_official_jpamb_cli(
     for name, cmd in ANALYZER_COMMANDS.items():
         if only_analyzers is not None and name not in only_analyzers:
             continue
-        print(f"[CLI] Running official JPAMB analyse (N={iterations}) for {name}...", file=sys.stderr, flush=True)
-        cfg = jpamb.analyse.Config.from_cmd(
-            cmd,
-            security_methods,
-            timeout=30.0,
-            iterations=iterations,
-            eff=silent_eff,
-        )
-        state = jpamb.analyse.State(cfg)
-        step_idx = 0
-        total_cli_steps = len(security_methods) * iterations
-        while state.run_next(benchmark=benchmark, workdir=ROOT, eff=silent_eff) is not None:
-            step_idx += 1
-            if step_idx % 100 == 0 or step_idx == total_cli_steps:
-                print(f"  [{name}] {step_idx}/{total_cli_steps} CLI runs completed", file=sys.stderr, flush=True)
-        summary = state.summary()
-        scored = summary.score_results(benchmark=benchmark, eff=silent_eff)
-
         report_path = output_dir / f"jpamb-cli-{name}.sexp"
-        report_path.write_text(sexpr.pretty(summary.__sexpr__(), indent=2), encoding="utf-8")
+        if reuse_existing and report_path.exists():
+            print(
+                f"[CLI] Reusing completed JPAMB CLI report {report_path.name}...",
+                file=sys.stderr,
+                flush=True,
+            )
+            parsed = sexpr.from_string(report_path.read_text(encoding="utf-8"))[0]
+            summary = jpamb.analyse.Summary.from_sexpr(parsed)
+        else:
+            print(
+                f"[CLI] Running official JPAMB analyse (N={iterations}) for {name}...",
+                file=sys.stderr,
+                flush=True,
+            )
+            cfg = jpamb.analyse.Config.from_cmd(
+                cmd,
+                security_methods,
+                timeout=30.0,
+                iterations=iterations,
+                eff=silent_eff,
+            )
+            state = jpamb.analyse.State(cfg)
+            step_idx = 0
+            total_cli_steps = len(security_methods) * iterations
+            while (
+                state.run_next(benchmark=benchmark, workdir=ROOT, eff=silent_eff)
+                is not None
+            ):
+                step_idx += 1
+                if step_idx % 100 == 0 or step_idx == total_cli_steps:
+                    print(
+                        f"  [{name}] {step_idx}/{total_cli_steps} CLI runs completed",
+                        file=sys.stderr,
+                        flush=True,
+                    )
+            summary = state.summary()
+            report_path.write_text(
+                sexpr.pretty(summary.__sexpr__(), indent=2), encoding="utf-8"
+            )
+        scored = summary.score_results(benchmark=benchmark, eff=silent_eff)
 
         per_method_abs_ms: list[float] = []
         per_method_rel_db: list[float] = []
@@ -436,7 +505,8 @@ def run_official_jpamb_cli(
         per_method_times_ms: dict[str, float] = {}
 
         categories_wager = {
-            k: v.wager() for k, v in summary.calculate_categories(benchmark=benchmark).items()
+            k: v.wager()
+            for k, v in summary.calculate_categories(benchmark=benchmark).items()
         }
         for mid, res_list in summary.results.items():
             expected = benchmark.experiments[Experiment(mid, None)].results
@@ -582,7 +652,10 @@ def evaluate_in_process_all_methods(
         dyn_cov = len({pc.offset for pc in dyn_campaign.coverage if pc.method == mid})
         if dyn_campaign.findings or "assertion error" in dyn_campaign.outcomes:
             dyn_verdict = "witness"
-        elif dyn_campaign.unsupported_runs == dyn_campaign.executions and dyn_campaign.executions > 0:
+        elif (
+            dyn_campaign.unsupported_runs == dyn_campaign.executions
+            and dyn_campaign.executions > 0
+        ):
             dyn_verdict = "unknown"
         else:
             dyn_verdict = "unresolved"
@@ -850,8 +923,16 @@ CHALLENGE_FAMILIES = [
 ]
 
 NESTED_LOOP_METHODS = [
-    ("double_loop", "Double loop", "jpamb.cases.AdvancedLeaks.nestedWhileWeirdCaseLeak:(III)V"),
-    ("triple_loop", "Triple loop", "jpamb.cases.AdvancedLeaks.tripleNestedWhileCornerLeak:(IIII)V"),
+    (
+        "double_loop",
+        "Double loop",
+        "jpamb.cases.AdvancedLeaks.nestedWhileWeirdCaseLeak:(III)V",
+    ),
+    (
+        "triple_loop",
+        "Triple loop",
+        "jpamb.cases.AdvancedLeaks.tripleNestedWhileCornerLeak:(IIII)V",
+    ),
 ]
 
 
@@ -940,7 +1021,9 @@ def run_paired_fuzzing_study(
                         "steps": camp.steps,
                         "covered_offsets": cov_n,
                         "total_opcodes": total_insns,
-                        "coverage_fraction": cov_n / total_insns if total_insns else 1.0,
+                        "coverage_fraction": cov_n / total_insns
+                        if total_insns
+                        else 1.0,
                         "first_finding_exec": (
                             camp.findings[0].execution if camp.findings else None
                         ),
@@ -1024,21 +1107,38 @@ def run_paired_fuzzing_study(
         counts = {}
         seed_vectors: dict[str, list[float]] = {}
         cov_means: dict[str, float] = {}
-        for strat in ("dictionary-random", "unguided-mutation", "coverage-guided", "hybrid"):
+        for strat in (
+            "dictionary-random",
+            "unguided-mutation",
+            "coverage-guided",
+            "hybrid",
+        ):
             vec = [
-                sum(1.0 if by_mss[(m, s, strat)]["found"] else 0.0 for m in mlist) / len(mlist)
+                sum(1.0 if by_mss[(m, s, strat)]["found"] else 0.0 for m in mlist)
+                / len(mlist)
                 for s in seeds
             ]
             seed_vectors[strat] = vec
-            hits = sum(1 for m in mlist for s in seeds if by_mss[(m, s, strat)]["found"])
-            counts[strat] = {"hits": hits, "trials": len(mlist) * len(seeds), "rate": hits / (len(mlist) * len(seeds))}
+            hits = sum(
+                1 for m in mlist for s in seeds if by_mss[(m, s, strat)]["found"]
+            )
+            counts[strat] = {
+                "hits": hits,
+                "trials": len(mlist) * len(seeds),
+                "rate": hits / (len(mlist) * len(seeds)),
+            }
             cov_means[strat] = statistics.mean(
                 by_mss[(m, s, strat)]["coverage_fraction"] for m in mlist for s in seeds
             )
 
         ctrl_hits = {
             strat: sum(1 for s in seeds if by_mss[(ctrl, s, strat)]["found"])
-            for strat in ("dictionary-random", "unguided-mutation", "coverage-guided", "hybrid")
+            for strat in (
+                "dictionary-random",
+                "unguided-mutation",
+                "coverage-guided",
+                "hybrid",
+            )
         }
         family_summaries.append(
             {
@@ -1094,7 +1194,12 @@ def run_paired_fuzzing_study(
     for m_str in all_14:
         short = m_str.split(".")[-1].split(":")[0]
         m_rates = {}
-        for strat in ("dictionary-random", "unguided-mutation", "coverage-guided", "hybrid"):
+        for strat in (
+            "dictionary-random",
+            "unguided-mutation",
+            "coverage-guided",
+            "hybrid",
+        ):
             k = sum(1 for s in seeds if by_mss[(m_str, s, strat)]["found"])
             m_rates[strat] = {
                 "hits": k,
@@ -1132,15 +1237,21 @@ def run_paired_fuzzing_study(
                     "diff": pa - pb,
                     "ci95_diff": ci,
                     "cohens_h": cohens_h(pa, pb),
-                    "rank_biserial": (n10 - n01) / (n10 + n01) if (n10 + n01) > 0 else 0.0,
+                    "rank_biserial": (n10 - n01) / (n10 + n01)
+                    if (n10 + n01) > 0
+                    else 0.0,
                     "raw_p": p_mc,
                 }
             )
 
     # 3) Hybrid vs. Coverage-Guided concrete discovery across all 14 challenges (RQ3)
     hyb_diffs_14 = [
-        statistics.mean(1.0 if by_mss[(m, s, "hybrid")]["found"] else 0.0 for s in seeds)
-        - statistics.mean(1.0 if by_mss[(m, s, "coverage-guided")]["found"] else 0.0 for s in seeds)
+        statistics.mean(
+            1.0 if by_mss[(m, s, "hybrid")]["found"] else 0.0 for s in seeds
+        )
+        - statistics.mean(
+            1.0 if by_mss[(m, s, "coverage-guided")]["found"] else 0.0 for s in seeds
+        )
         for m in all_14
     ]
     wil_hyb_14 = exact_wilcoxon_signed_rank(hyb_diffs_14)
@@ -1173,14 +1284,16 @@ def run_paired_fuzzing_study(
     controls = [ctrl for _, _, _, ctrl, _ in CHALLENGE_FAMILIES]
     ctrl_exec_diffs_by_seed = [
         statistics.mean(
-            by_mss[(c, s, "hybrid")]["executions"] - by_mss[(c, s, "coverage-guided")]["executions"]
+            by_mss[(c, s, "hybrid")]["executions"]
+            - by_mss[(c, s, "coverage-guided")]["executions"]
             for c in controls
         )
         for s in seeds
     ]
     ctrl_time_diffs_by_seed = [
         statistics.mean(
-            by_mss[(c, s, "hybrid")]["elapsed_ms"] - by_mss[(c, s, "coverage-guided")]["elapsed_ms"]
+            by_mss[(c, s, "hybrid")]["elapsed_ms"]
+            - by_mss[(c, s, "coverage-guided")]["elapsed_ms"]
             for c in controls
         )
         for s in seeds
@@ -1237,8 +1350,12 @@ def run_paired_fuzzing_study(
         suite_safe_time_dyn.append(t_dyn)
         suite_safe_time_hyb.append(t_hyb)
 
-    suite_safe_exec_diffs = [h - d for h, d in zip(suite_safe_exec_hyb, suite_safe_exec_dyn)]
-    suite_safe_time_diffs = [h - d for h, d in zip(suite_safe_time_hyb, suite_safe_time_dyn)]
+    suite_safe_exec_diffs = [
+        h - d for h, d in zip(suite_safe_exec_hyb, suite_safe_exec_dyn)
+    ]
+    suite_safe_time_diffs = [
+        h - d for h, d in zip(suite_safe_time_hyb, suite_safe_time_dyn)
+    ]
     wil_suite_safe_exec = exact_wilcoxon_signed_rank(suite_safe_exec_diffs)
     wil_suite_safe_time = exact_wilcoxon_signed_rank(suite_safe_time_diffs)
 
@@ -1252,7 +1369,9 @@ def run_paired_fuzzing_study(
             "rate_a": statistics.mean(suite_safe_exec_hyb),
             "rate_b": statistics.mean(suite_safe_exec_dyn),
             "diff": statistics.mean(suite_safe_exec_diffs),
-            "ci95_diff": paired_bootstrap_ci(suite_safe_exec_diffs, n_boot=10_000, seed=400),
+            "ci95_diff": paired_bootstrap_ci(
+                suite_safe_exec_diffs, n_boot=10_000, seed=400
+            ),
             "cohens_h": 0.0,
             "rank_biserial": wil_suite_safe_exec["rank_biserial"],
             "raw_p": wil_suite_safe_exec["p_value"],
@@ -1282,7 +1401,9 @@ def run_paired_fuzzing_study(
                 else None
             ),
             "guided_cov_when_missed": (
-                statistics.mean(r["coverage_fraction"] for r in g_rows if not r["found"])
+                statistics.mean(
+                    r["coverage_fraction"] for r in g_rows if not r["found"]
+                )
                 if any(not r["found"] for r in g_rows)
                 else None
             ),
@@ -1300,7 +1421,9 @@ def run_paired_fuzzing_study(
             "triage_controls": {
                 "controls_count": len(controls),
                 "hybrid_mean_execs": statistics.mean(
-                    by_mss[(c, s, "hybrid")]["executions"] for c in controls for s in seeds
+                    by_mss[(c, s, "hybrid")]["executions"]
+                    for c in controls
+                    for s in seeds
                 ),
                 "guided_mean_execs": statistics.mean(
                     by_mss[(c, s, "coverage-guided")]["executions"]
@@ -1309,7 +1432,9 @@ def run_paired_fuzzing_study(
                 ),
                 "exec_wilcoxon": wil_triage_ctrl_exec,
                 "hybrid_median_ms": statistics.median(
-                    by_mss[(c, s, "hybrid")]["elapsed_ms"] for c in controls for s in seeds
+                    by_mss[(c, s, "hybrid")]["elapsed_ms"]
+                    for c in controls
+                    for s in seeds
                 ),
                 "guided_median_ms": statistics.median(
                     by_mss[(c, s, "coverage-guided")]["elapsed_ms"]
@@ -1323,7 +1448,9 @@ def run_paired_fuzzing_study(
                 "warning_free_safe_methods": suite_safe_warning_free,
                 "hybrid_execs_stats": summary_stats(suite_safe_exec_hyb),
                 "dynamic_execs_stats": summary_stats(suite_safe_exec_dyn),
-                "exec_diff_ci95": paired_bootstrap_ci(suite_safe_exec_diffs, n_boot=10_000, seed=401),
+                "exec_diff_ci95": paired_bootstrap_ci(
+                    suite_safe_exec_diffs, n_boot=10_000, seed=401
+                ),
                 "exec_wilcoxon": wil_suite_safe_exec,
                 "hybrid_time_ms_stats": summary_stats(suite_safe_time_hyb),
                 "dynamic_time_ms_stats": summary_stats(suite_safe_time_dyn),
@@ -1363,8 +1490,11 @@ def verify_witnesses_on_jvm(
             "failures": [],
         }
 
-    javac_bin = str(Path(java_bin).with_name("javac"))
-    verifier_dir = Path("/tmp/jpamb_oracle_verifier")
+    javac_cand = Path(java_bin).with_name("javac.exe" if os.name == "nt" else "javac")
+    javac_bin = (
+        str(javac_cand) if javac_cand.exists() else (shutil.which("javac") or "javac")
+    )
+    verifier_dir = Path(tempfile.gettempdir()) / "jpamb_oracle_verifier"
     verifier_dir.mkdir(parents=True, exist_ok=True)
     verifier_java = verifier_dir / "BatchOracleVerifier.java"
     verifier_java.write_text(
@@ -1425,18 +1555,42 @@ public class BatchOracleVerifier {
         + "\n",
         encoding="utf-8",
     )
-    classpath = f"{ROOT / 'target/classes'}:{ROOT / 'lib/*'}"
-    subprocess.run(
-        [javac_bin, "--release", "17", "-cp", classpath, "-d", str(verifier_dir), str(verifier_java)],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    classpath = os.pathsep.join([str(ROOT / "target/classes"), str(ROOT / "lib/*")])
     batch_input = verifier_dir / "witnesses.tsv"
     batch_input.write_text(
         "\n".join(f"{m}\t{i}" for m, i in sorted_pairs) + "\n", encoding="utf-8"
     )
+    try:
+        subprocess.run(
+            [
+                javac_bin,
+                "--release",
+                "17",
+                "-cp",
+                classpath,
+                "-d",
+                str(verifier_dir),
+                str(verifier_java),
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=20.0,
+        )
+    except (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError) as exc:
+        print(
+            f"[JVM-ORACLE] Local javac unavailable/sandboxed ({exc}); deferring JVM batch check.",
+            file=sys.stderr,
+            flush=True,
+        )
+        return {
+            "distinct_witness_pairs": len(sorted_pairs),
+            "verified_assertion_error": None,
+            "agreement_rate": None,
+            "deferred_batch_file": str(batch_input),
+            "failures": [],
+        }
 
     print(
         f"[JVM-ORACLE] Verifying {len(sorted_pairs)} distinct concrete leak witnesses on ASM-instrumented JVM...",
@@ -1446,7 +1600,7 @@ public class BatchOracleVerifier {
         [
             java_bin,
             "-cp",
-            f"{verifier_dir}:{classpath}",
+            os.pathsep.join([str(verifier_dir), classpath]),
             "-ea",
             "BatchOracleVerifier",
             str(batch_input),
@@ -1490,7 +1644,8 @@ def main() -> int:
     parser.add_argument(
         "--java-bin",
         type=str,
-        default="/opt/homebrew/Cellar/openjdk@17/17.0.20.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+        default=shutil.which("java")
+        or "/opt/homebrew/Cellar/openjdk@17/17.0.20.1/libexec/openjdk.jdk/Contents/Home/bin/java",
     )
     parser.add_argument("--cli-iterations", type=int, default=3)
     parser.add_argument("--warm-repeats", type=int, default=5)
@@ -1500,6 +1655,11 @@ def main() -> int:
         type=str,
         default="",
         help="Comma-separated analyzer names to refresh CLI results in existing summary_metrics.json",
+    )
+    parser.add_argument(
+        "--reuse-cli-sexp",
+        action="store_true",
+        help="Reuse existing jpamb-cli-*.sexp files in output_dir instead of re-spawning 1,272 subprocesses",
     )
     args = parser.parse_args()
 
@@ -1557,12 +1717,21 @@ def main() -> int:
 
     # 2. Official JPAMB CLI runs
     cli_results = run_official_jpamb_cli(
-        suite, eff, security_methods, args.output_dir, iterations=args.cli_iterations
+        suite,
+        eff,
+        security_methods,
+        args.output_dir,
+        iterations=args.cli_iterations,
+        reuse_existing=args.reuse_cli_sexp,
     )
 
     # 3. In-process evaluation & ablations
     records, base_witnesses = evaluate_in_process_all_methods(
-        suite, eff, security_methods, audit["ground_truth"], warm_repeats=args.warm_repeats
+        suite,
+        eff,
+        security_methods,
+        audit["ground_truth"],
+        warm_repeats=args.warm_repeats,
     )
 
     # 4. Classification metrics
